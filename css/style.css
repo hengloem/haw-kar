@@ -34,7 +34,7 @@ html {
 }
 
 body {
-    font-family: "Kantumruy Regular";
+    font-family: "Khmer OS Muol Pali";
     background: linear-gradient(135deg, #028a0f 0%, #fff 100%);
     color: #333;
     line-height: 1.6;
@@ -291,6 +291,7 @@ h2 {
     font-size: 1.4rem;
     color: rgb(245, 184, 15);
     margin-bottom: 20px;
+    line-height: 1.9;
 }
 
 .invitation-text {
@@ -313,12 +314,17 @@ h2 {
 
 /* Countdown */
 .event-countdown {
+    min-height: 600px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-end;
     align-items: center;
     gap: 30px;
     margin-bottom: 50px;
+    background-image: url("../assets/images/H\ &\ L\ Event\ Countdown.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
 }
 
 .countdown {

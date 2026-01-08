@@ -1,4 +1,4 @@
-# Interactive Engagement Invitation Box
+# E-Engagement Invitation
 
 A beautiful, interactive digital invitation box that mimics the experience of opening a physical engagement invitation. The box opens to reveal an elegant invitation card with event details and RSVP functionality.
 
