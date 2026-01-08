@@ -90,8 +90,8 @@ const image = document.getElementById("khqrImage");
 const buttons = toggle.querySelectorAll(".khqr-btn");
 
 const qrImages = {
-    usd: "assets/images/Loem-Heng-2015.jpg",
-    khr: "assets/images/khqr.png"
+    usd: "assets/images/usd.png",
+    khr: "assets/images/riel.png"
 };
 
 toggle.addEventListener("click", (e) => {
