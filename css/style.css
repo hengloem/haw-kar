@@ -915,7 +915,7 @@ button,
 
 @media (max-width: 480px) {
     .header {
-        min-height: 65vh;
+        min-height: 100vh;
     }
 
     h1 {
@@ -924,6 +924,14 @@ button,
 
     h2 {
         font-size: 1.3rem;
+    }
+
+    .date {
+        font-size: 0.75rem;
+    }
+
+    .address {
+        font-size: 0.75rem;
     }
 
     .btn-frame {
