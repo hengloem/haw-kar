@@ -34,7 +34,7 @@ html {
 }
 
 body {
-    font-family: "Khmer OS Muol Pali";
+    font-family: "Kantumruy Regular";
     background: linear-gradient(135deg, #028a0f 0%, #fff 100%);
     color: #ffffff;
     line-height: 1.6;
@@ -171,7 +171,7 @@ body {
 h1 {
     font-family: "Khmer OS Muol Light";
     font-size: 2.2rem;
-    color: rgb(245, 184, 15);
+    color: #fff;
     text-shadow: rgb(0, 0, 0) 1px 2px 4px;
     margin-bottom: 10px;
     line-height: 1;
@@ -238,7 +238,8 @@ h2 {
 
 /* Date Box */
 .date-box {
-    color: rgb(245, 184, 15);
+    /* color: rgb(245, 184, 15); */
+    color: #fff;
     margin-bottom: 15px;
     text-align: center;
 }
@@ -430,6 +431,7 @@ h2 {
 /* Agenda */
 .agenda-item {
     display: flex;
+    justify-content: center;
     margin-bottom: 28px;
     position: relative;
     font-family: "Khmer OS Muol Pali";
@@ -445,7 +447,7 @@ h2 {
 }
 
 .agenda-time-icon {
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: rgb(245, 184, 15);
 }
 
@@ -460,7 +462,7 @@ h2 {
 }
 
 .agenda-desc {
-    color: #7f8c8d;
+    color: #fff;
     font-size: 0.95rem;
     line-height: 2rem;
 }
@@ -544,7 +546,7 @@ h2 {
 }
 
 .khqr-btn {
-    font-family: "Khmer OS Muol Pali";
+    font-family: "Kantumruy Regular";
     position: relative;
     z-index: 1;
     padding: 8px 18px;
@@ -915,7 +917,7 @@ button,
 
 @media (max-width: 480px) {
     .header {
-        min-height: 100vh;
+        min-height: 90vh;
     }
 
     h1 {
