@@ -11,7 +11,7 @@ A modern, mobile‑first **Khmer engagement ceremony invitation website**, optim
 This project is a **single‑page invitation website** for the engagement ceremony of:
 
 * **លឹម ហេង (Loem Heng)**
-* **រី គឹមលី (Rie Kimly)**
+* **រី គឹមលី (Ry Kimly)**
 
 📅 **Date:** Sunday, 01 March 2026
 📍 **Location:** Prasat Bakong District, Siem Reap Province, Cambodia
