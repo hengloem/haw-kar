@@ -13,12 +13,45 @@ const music = document.getElementById('bgMusic');
 toggleBtn.addEventListener('click', () => {
     if (music.paused) {
         music.play();
-        toggleBtn.innerHTML = '<i class="fa-solid fa-music"></i>';
+        toggleBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
     } else {
         music.pause();
         toggleBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
     }
 });
+
+function setMusicPlayer() {
+    const music = document.getElementById('bgMusic');
+    let started = false;
+
+    music.volume = 0;
+    music.muted = true;
+
+    const startMusic = () => {
+        if (started) return;
+        started = true;
+
+        music.muted = false;
+        music.play().catch(() => { });
+
+        let volume = 0;
+        const targetVolume = 0.25;
+        const fadeInterval = setInterval(() => {
+            volume += 0.02;
+            if (volume >= targetVolume) {
+                music.volume = targetVolume;
+                clearInterval(fadeInterval);
+            } else {
+                music.volume = volume;
+            }
+        }, 100);
+    };
+
+    // Start music on first user interaction
+    ['click', 'touchstart', 'keydown'].forEach(event => {
+        document.addEventListener(event, startMusic, { once: true });
+    });
+}
 
 // Create floating hearts
 function createFloatingHearts() {
@@ -300,38 +333,7 @@ if (guest) {
 
 // Initialize everything when page loads
 document.addEventListener('DOMContentLoaded', function () {
-    const music = document.getElementById('bgMusic');
-    let started = false;
-
-    music.volume = 0;
-    music.muted = true;
-
-    const startMusic = () => {
-        if (started) return;
-        started = true;
-
-        music.muted = false;
-        music.play().catch(() => { });
-
-        let volume = 0;
-        const targetVolume = 0.25; // 👈 comfortable sound
-        const fadeInterval = setInterval(() => {
-            volume += 0.02;
-            if (volume >= targetVolume) {
-                music.volume = targetVolume;
-                clearInterval(fadeInterval);
-            } else {
-                music.volume = volume;
-            }
-        }, 100);
-    };
-
-    // Start music on first user interaction
-    ['click', 'touchstart', 'keydown'].forEach(event => {
-        document.addEventListener(event, startMusic, { once: true });
-    });
-
-    // Necessaries Load
+    setMusicPlayer();
     createFloatingHearts();
     updateCountdown();
     setupBottomNav();

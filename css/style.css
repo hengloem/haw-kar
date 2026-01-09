@@ -36,7 +36,7 @@ html {
 body {
     font-family: "Khmer OS Muol Pali";
     background: linear-gradient(135deg, #028a0f 0%, #fff 100%);
-    color: #333;
+    color: #ffffff;
     line-height: 1.6;
     overflow-x: hidden;
     overscroll-behavior-y: contain;
@@ -123,10 +123,12 @@ body {
 }
 
 #musicToggle i {
-  transition: transform 0.2s ease;
+    color: #7f8c8d;
+    transition: transform 0.2s ease;
 }
+
 #musicToggle:active i {
-  transform: scale(0.9);
+    transform: scale(0.9);
 }
 
 /* Header Section */
@@ -141,6 +143,7 @@ body {
     background: url("./../assets/images/hl-engaged-cover.png");
     background-size: cover;
     background-repeat: no-repeat;
+    background-position: center;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     position: relative;
     overflow: hidden;
@@ -332,7 +335,9 @@ h2 {
 
 /* Countdown */
 .event-countdown {
-    min-height: 600px;
+    min-height: 500px;
+    padding: 25px;
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -378,6 +383,7 @@ h2 {
 
 /* Sections */
 .section {
+    min-height: 500px;
     padding: 25px;
     position: relative;
 }
@@ -918,16 +924,6 @@ button,
 
     h2 {
         font-size: 1.3rem;
-    }
-
-    .video {
-        width: 100vw;
-        height: 100svh;
-        object-fit: fill;
-    }
-
-    .event-countdown {
-        min-height: 520px;
     }
 
     .btn-frame {
