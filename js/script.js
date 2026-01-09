@@ -6,6 +6,20 @@ if (window.location.search.includes('guest=')) {
     document.head.appendChild(meta);
 }
 
+// Music Toggled
+const toggleBtn = document.getElementById('musicToggle');
+const music = document.getElementById('bgMusic');
+
+toggleBtn.addEventListener('click', () => {
+    if (music.paused) {
+        music.play();
+        toggleBtn.innerHTML = '<i class="fa-solid fa-music"></i>';
+    } else {
+        music.pause();
+        toggleBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+    }
+});
+
 // Create floating hearts
 function createFloatingHearts() {
     const container = document.getElementById('floatingHearts');
@@ -286,6 +300,38 @@ if (guest) {
 
 // Initialize everything when page loads
 document.addEventListener('DOMContentLoaded', function () {
+    const music = document.getElementById('bgMusic');
+    let started = false;
+
+    music.volume = 0;
+    music.muted = true;
+
+    const startMusic = () => {
+        if (started) return;
+        started = true;
+
+        music.muted = false;
+        music.play().catch(() => { });
+
+        let volume = 0;
+        const targetVolume = 0.25; // 👈 comfortable sound
+        const fadeInterval = setInterval(() => {
+            volume += 0.02;
+            if (volume >= targetVolume) {
+                music.volume = targetVolume;
+                clearInterval(fadeInterval);
+            } else {
+                music.volume = volume;
+            }
+        }, 100);
+    };
+
+    // Start music on first user interaction
+    ['click', 'touchstart', 'keydown'].forEach(event => {
+        document.addEventListener(event, startMusic, { once: true });
+    });
+
+    // Necessaries Load
     createFloatingHearts();
     updateCountdown();
     setupBottomNav();

@@ -109,6 +109,26 @@ body {
     background-color: #1a2a4f;
 }
 
+#musicToggle {
+    position: fixed;
+    bottom: 90px;
+    right: 16px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    z-index: 999;
+}
+
+#musicToggle i {
+  transition: transform 0.2s ease;
+}
+#musicToggle:active i {
+  transform: scale(0.9);
+}
+
 /* Header Section */
 .header {
     display: flex;
@@ -768,15 +788,15 @@ h2 {
 }
 
 .visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 /* Bottom Navigation */
