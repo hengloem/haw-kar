@@ -170,82 +170,54 @@ toggle.addEventListener("click", (e) => {
 function setupBottomNav() {
     const navItems = document.querySelectorAll('.nav-item');
     const sections = document.querySelectorAll('section');
-    let ticking = false;
-    let scrollTimeout;
 
     function updateActiveNav() {
-        let currentSection = '';
-        const scrollPos = window.pageYOffset || document.documentElement.scrollTop;
+        let currentSectionId = null;
+        const viewportMiddle = window.innerHeight / 2;
 
         sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
+            const rect = section.getBoundingClientRect();
 
-            if (scrollPos >= (sectionTop - 150)) {
-                currentSection = section.getAttribute('id');
+            if (rect.top <= viewportMiddle && rect.bottom >= viewportMiddle) {
+                currentSectionId = section.id;
             }
         });
 
         navItems.forEach(item => {
-            const isActive = item.getAttribute('href') === `#${currentSection}`;
-            item.classList.toggle('active', isActive);
+            item.classList.toggle(
+                'active',
+                item.getAttribute('href') === `#${currentSectionId}`
+            );
         });
     }
 
-    function onScroll() {
-        clearTimeout(scrollTimeout);
+    // Scroll listener
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
 
-        if (!ticking) {
-            window.requestAnimationFrame(() => {
-                updateActiveNav();
-                ticking = false;
-            });
-            ticking = true;
-        }
-
-        scrollTimeout = setTimeout(() => {
-            updateActiveNav();
-        }, 150);
-    }
-
-    document.addEventListener('touchend', () => {
-        setTimeout(updateActiveNav, 100);
-    }, { passive: true });
-
+    // Click handling
     navItems.forEach(item => {
         item.addEventListener('click', function (e) {
             e.preventDefault();
-            e.stopPropagation();
 
             const targetId = this.getAttribute('href');
             const targetSection = document.querySelector(targetId);
-
             if (!targetSection) return;
-
-            navItems.forEach(nav => {
-                nav.classList.toggle('active', nav === this);
-            });
 
             window.scrollTo({
                 top: targetSection.offsetTop - 20,
                 behavior: 'smooth'
             });
 
-            setTimeout(updateActiveNav, 600);
+            // Temporary active state (feels instant)
+            navItems.forEach(nav =>
+                nav.classList.toggle('active', nav === this)
+            );
         });
-
-        item.addEventListener('touchstart', function () {
-            this.style.opacity = '0.7';
-        }, { passive: true });
-
-        item.addEventListener('touchend', function () {
-            this.style.opacity = '1';
-        }, { passive: true });
     });
 
-    window.addEventListener('scroll', onScroll, { passive: true });
     updateActiveNav();
 }
+
 
 // RSVP Form Submission
 function setupRSVPForm() {
