@@ -1,3 +1,11 @@
+// Prevent Google from indexing guest URLs accidentally
+if (window.location.search.includes('guest=')) {
+    const meta = document.createElement('meta');
+    meta.name = "robots";
+    meta.content = "noindex, follow";
+    document.head.appendChild(meta);
+}
+
 // Create floating hearts
 function createFloatingHearts() {
     const container = document.getElementById('floatingHearts');
@@ -278,14 +286,9 @@ if (guest) {
 
 // Initialize everything when page loads
 document.addEventListener('DOMContentLoaded', function () {
-    // createFloatingHearts();
+    createFloatingHearts();
     updateCountdown();
     setupBottomNav();
     setupRSVPForm();
     enhanceTouchExperience();
-
-    // window.addEventListener('resize', function () {
-    //     document.getElementById('floatingHearts').innerHTML = '';
-    //     createFloatingHearts();
-    // });
 });

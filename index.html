@@ -5,11 +5,12 @@
     <!-- Basic -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="index, follow, noimageindex">
 
     <title>សិរីមង្គលពិធីភ្ជាប់ពាក្យ លឹម ហេង & រី គឹមលី | ០១ មីនា ២០២៦</title>
 
     <meta name="description"
-        content="សូមគោរពអញ្ជើញចូលរួម សិរីមង្គលពិធីភ្ជាប់ពាក្យ របស់ លឹម ហេង និង រី គឹមលី នៅថ្ងៃទី០១ ខែមីនា ឆ្នាំ២០២៦ ខេត្តសៀមរាប។">
+        content="សូមគោរពអញ្ជើញចូលរួម សិរីមង្គលពិធីភ្ជាប់ពាក្យ របស់ លឹម ហេង និង រី គឹមលី នៅថ្ងៃទី០១ ខែមីនា ឆ្នាំ២០២៦ ខេត្តសៀមរាប ដើម្បីប្រសិទ្ធិពរជ័យសិរីសួស្តី។">
     <meta name="keywords"
         content="ពិធីភ្ជាប់ពាក្យ, ការអញ្ជើញ, Khmer Engagement Invitation, លឹម ហេង, រី គឹមលី, Engagement Ceremony Cambodia">
     <meta name="author" content="Loem Heng">
@@ -27,7 +28,7 @@
         content="សូមគោរពអញ្ជើញចូលរួមពិធីភ្ជាប់ពាក្យ នៅថ្ងៃទី០១ ខែមីនា ឆ្នាំ២០២៦ ខេត្តសៀមរាប។">
     <meta property="og:url" content="https://engagement.loemheng.com/">
     <meta property="og:image" content="https://engagement.loemheng.com/assets/images/og-cover.png">
-    <meta property="og:site_name" content="H&L Engagement 2026">
+    <meta property="og:site_name" content="សិរីមង្គលពិធីភ្ជាប់ពាក្យ លឹម ហេង & រី គឹមលី">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
@@ -38,7 +39,11 @@
     <!-- Fonts & CSS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="preload" href="./css/style.css" as="style" onload="this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="./css/style.css">
+    </noscript>
+
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -156,7 +161,7 @@
 
                 <div class="agenda-item">
                     <div class="agenda-content">
-                        <div class="agenda-title"> កម្មវិធី ថ្ងៃអាទិត្យ ទី១ ខែមីនា ឆ្នាំ២០២៦ </div>
+                        <h3 class="agenda-title"> កម្មវិធី ថ្ងៃអាទិត្យ ទី១ ខែមីនា ឆ្នាំ២០២៦ </h3>
                     </div>
                 </div>
 
@@ -351,39 +356,47 @@
                     </div>
                 </div>
             </footer>
+
+            <section class="seo-text">
+                <p>
+                    សិរីមង្គលពិធីភ្ជាប់ពាក្យ របស់ លឹម ហេង និង រី គឹមលី
+                    រៀបចំឡើងនៅថ្ងៃទី០១ ខែមីនា ឆ្នាំ២០២៦ ខេត្តសៀមរាប
+                    ជាពិធីប្រពៃណីខ្មែរដែលពោរពេញដោយអត្ថន័យ និងពរជ័យ។
+                </p>
+            </section>
         </div>
 
         <!-- Bottom Navigation -->
         <div class="bottom-nav">
-            <a href="#home" class="nav-item active">
+            <a href="#home" class="nav-item active" aria-label="មើលទំព័រដើម">
                 <div class="nav-icon">
                     <i class="fas fa-home"></i>
                 </div>
                 <span>ទំព័រដើម</span>
             </a>
 
-            <a href="#agenda" class="nav-item">
+            <a href="#agenda" class="nav-item" aria-label="មើលរបៀបវារៈកម្មវិធី">
                 <div class="nav-icon">
                     <i class="far fa-clock"></i>
                 </div>
                 <span>របៀបវារៈ</span>
             </a>
 
-            <a href="#location" class="nav-item">
+            <a href="#location" class="nav-item" aria-label="មើលរបៀបចូលផែនទី">
                 <div class="nav-icon">
                     <i class="fas fa-map-marker-alt"></i>
                 </div>
                 <span>ទីតាំង</span>
             </a>
 
-            <a href="#khqr" class="nav-item">
+            <a href="#khqr" class="nav-item" aria-label="មើលរបៀបចងដៃ">
                 <div class="nav-icon">
                     <i class="far fa-envelope"></i>
                 </div>
                 <span>ចងដៃ</span>
             </a>
 
-            <a href="#rsvp" class="nav-item">
+            <a href="#rsvp" class="nav-item" aria-label="មើលរបៀបបង្កើតសារជូនពរ">
                 <div class="nav-icon">
                     <i class="far fa-calendar-check"></i>
                 </div>
@@ -393,7 +406,37 @@
     </div>
 
     <script src="./js/script.js"></script>
-
+    <script type="application/ld+json">
+        {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "សិរីមង្គលពិធីភ្ជាប់ពាក្យ លឹម ហេង & រី គឹមលី",
+        "startDate": "2026-03-01T08:00",
+        "endDate": "2026-03-01T12:00",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "location": {
+            "@type": "Place",
+            "name": "គេហដ្ឋានខាងស្រី",
+            "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "ភូមិអន្លង់ពីរ ឃុំត្រពាំងធំ",
+            "addressLocality": "ស្រុកប្រាសាទបាគង",
+            "addressRegion": "ខេត្តសៀមរាប",
+            "addressCountry": "KH"
+            }
+        },
+        "image": [
+            "https://engagement.loemheng.com/assets/images/og-cover.jpg"
+        ],
+        "description": "សូមគោរពអញ្ជើញចូលរួម សិរីមង្គលពិធីភ្ជាប់ពាក្យ របស់ លឹម ហេង និង រី គឹមលី",
+        "organizer": {
+            "@type": "Person",
+            "name": "Loem Heng",
+            "url": "https://loemheng.com"
+        }
+        }
+    </script>
 </body>
 
 </html>

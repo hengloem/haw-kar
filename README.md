@@ -1,254 +1,227 @@
-# E-Engagement Invitation
+# 💍 H&L Engagement Invitation Website (2026)
 
-A beautiful, interactive digital invitation box that mimics the experience of opening a physical engagement invitation. The box opens to reveal an elegant invitation card with event details and RSVP functionality.
+A modern, mobile‑first **Khmer engagement ceremony invitation website**, optimized for **SEO**, **performance**, and **privacy‑safe guest tracking**.
 
-## 🌟 Features
-
-### Interactive 3D Box
-- Realistic wooden box with golden ornament
-- Smooth opening animation with 3D perspective
-- Confetti celebration when opened
-- Touch/click to open interaction
-
-### Multi-Page Experience
-1. **Main Invitation Card**
-   - Engagement announcement
-   - Couple names and date
-   - Location information
-   - Navigation buttons
-
-2. **Event Details Page**
-   - Complete agenda timeline
-   - Venue information
-   - Dining details
-   - Accommodation options
-
-3. **RSVP Form Page**
-   - Complete RSVP form
-   - Guest count selection
-   - Dietary restrictions field
-   - Message to the couple
-
-### Mobile-First Design
-- Fully responsive design
-- Touch-optimized interactions
-- Works on all screen sizes
-- Performance optimized for mobile
-
-## 🛠️ Technologies Used
-
-- **HTML5**: Semantic structure and content
-- **CSS3**: 
-  - CSS Grid and Flexbox for layouts
-  - CSS Animations and Transitions
-  - 3D Transformations
-  - Mobile-first responsive design
-- **JavaScript (ES6+)**:
-  - Interactive box opening
-  - Page navigation
-  - Form handling
-  - Confetti animation
-
-## 📱 Mobile Optimization
-
-- Large touch targets (minimum 44px)
-- No horizontal scrolling
-- Optimized for one-handed use
-- Touch gestures supported
-- Fast loading with minimal assets
-- Reduced motion options considered
-
-## 🎨 Design Elements
-
-### Visual Design
-- Wood-textured box with realistic shadows
-- Gold accents and decorative elements
-- Elegant serif typography (Playfair Display)
-- Warm color palette (browns, golds, creams)
-- Subtle animations and transitions
-
-### Interactive Elements
-- Hover and active states
-- Feedback animations
-- Loading states
-- Success notifications
-
-## 📂 File Structure
-
-```
-engagement-invitation/
-│
-├── index.html              # Main HTML file
-├── README.md               # This file
-│
-├── assets/                 # Optional assets folder
-│   ├── images/            # Image files
-│   ├── fonts/             # Custom fonts
-│   └── icons/             # Icon files
-│
-└── (External dependencies loaded via CDN)
-    └── Font Awesome 6.4.0
-```
-
-## 🚀 Setup Instructions
-
-### Quick Start
-1. Download the `index.html` file
-2. Open it in any modern web browser
-3. No additional setup required!
-
-### Customization
-To customize for your event:
-
-1. **Update Text Content**:
-   - Edit the couple names in the HTML
-   - Update date, time, and location
-   - Modify agenda details
-
-2. **Change Colors**:
-   - Modify CSS variables in the style section
-   - Update gradient colors for the box
-
-3. **Add RSVP Integration**:
-   - Set up Google Sheets with Google Apps Script
-   - Replace the form submission URL
-   - Enable CORS for your web app
-
-### Google Sheets Integration (Optional)
-To connect the RSVP form to Google Sheets:
-
-1. Create a new Google Sheet
-2. Go to Extensions → Apps Script
-3. Replace the default code with the script from the HTML comments
-4. Deploy as a web app
-5. Update the fetch URL in the JavaScript
-
-## 🌐 Browser Support
-
-- Chrome 60+
-- Firefox 55+
-- Safari 12+
-- Edge 79+
-- Mobile Safari (iOS 12+)
-- Chrome for Android
-
-## 📱 Performance
-
-- **Size**: ~20KB (compressed)
-- **Load Time**: < 2 seconds on 3G
-- **Animations**: GPU-accelerated
-- **Images**: CSS-only (no image downloads)
-- **Fonts**: System fonts with fallbacks
-
-## 🔧 Development
-
-### Local Development
-Simply open the HTML file in your browser or use a local server:
-
-```bash
-# Using Python
-python -m http.server 8000
-
-# Using Node.js with http-server
-npx http-server
-```
-
-### Build Process
-This is a single HTML file with no build process required.
-
-## 📝 Code Structure
-
-### HTML
-- Semantic HTML5 elements
-- ARIA labels for accessibility
-- Meta tags for mobile optimization
-
-### CSS
-- Mobile-first approach
-- BEM-like naming convention
-- CSS custom properties for theming
-- Responsive design with media queries
-
-### JavaScript
-- Modular functions
-- Event delegation
-- Error handling
-- Form validation
-
-## 🎯 User Journey
-
-1. User sees closed invitation box
-2. Taps/clicks to open the box (confetti celebration)
-3. Views main invitation details
-4. Navigates to details page for more information
-5. Clicks RSVP button to submit response
-6. Receives success confirmation
-
-## ♿ Accessibility
-
-- Semantic HTML structure
-- ARIA labels for interactive elements
-- Keyboard navigation support
-- Sufficient color contrast
-- Focus indicators for interactive elements
-- Screen reader compatible
-
-## 📊 Analytics (Optional)
-
-To add analytics, insert your tracking code before the closing `</head>` tag:
-
-```html
-<!-- Google Analytics Example -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXX-Y"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'UA-XXXXX-Y');
-</script>
-```
-
-## 🔒 Security Considerations
-
-- Form validation on client side
-- HTTPS recommended for production
-- No sensitive data collection
-- External scripts from trusted CDNs only
-
-## 📈 Performance Optimization
-
-- Minimal external dependencies
-- Inline critical CSS
-- Deferred JavaScript loading
-- No blocking resources
-- Optimized animations
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-## 📄 License
-
-This project is available for personal and commercial use. Attribution is appreciated but not required.
-
-## 🙏 Acknowledgements
-
-- Font Awesome for icons
-- Google Fonts for typography
-- Inspired by traditional physical invitations
-
-## 📧 Support
-
-For questions or support:
-- Create an issue in the repository
-- Contact: your-email@example.com
+🔗 Live site: [https://engagement.loemheng.com/](https://engagement.loemheng.com/)
 
 ---
 
-**Made with ❤️ for special celebrations**
+## 📌 Project Overview
 
-*This interactive invitation brings the charm of physical invitations to the digital world, creating memorable experiences for your guests.*
+This project is a **single‑page invitation website** for the engagement ceremony of:
+
+* **លឹម ហេង (Loem Heng)**
+* **រី គឹមលី (Rie Kimly)**
+
+📅 **Date:** Sunday, 01 March 2026
+📍 **Location:** Prasat Bakong District, Siem Reap Province, Cambodia
+
+The website is designed to:
+
+* Deliver a beautiful Khmer‑traditional experience
+* Be easily shareable on Facebook / Telegram
+* Rank properly on Google Search
+* Protect guest privacy
+
+---
+
+## ✨ Features
+
+### 🎨 UI / UX
+
+* Mobile‑first responsive design
+* Khmer traditional visual elements
+* Floating heart background animation
+* Bottom navigation for fast access
+
+### 🗓️ Event Content
+
+* Engagement ceremony details
+* Countdown timer
+* Program agenda
+* Google Maps location link
+* KHQR payment (USD / KHR toggle)
+* RSVP & congratulation message form
+
+### 🔍 SEO & Discoverability
+
+* Optimized meta title & description (Khmer + English)
+* Open Graph & Twitter Card for social sharing
+* Structured Data (Schema.org – Event)
+* Sitemap & robots.txt
+* Canonical URL handling
+* Khmer keyword optimization
+
+### 🔐 Privacy & Safety
+
+* Guest‑specific URLs via encoded parameters
+* Canonical + noindex protection for guest URLs
+* No personal guest data indexed by search engines
+
+### 📊 Analytics (Optional)
+
+* Google Analytics 4 (GA4) ready
+* Track RSVP submission
+* Track KHQR usage (USD / KHR)
+* Track Google Maps clicks
+
+---
+
+## 🧱 Project Structure
+
+```
+/ (root)
+├── index.html
+├── README.md
+├── sitemap.xml
+├── robots.txt
+├── favicon.ico
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   └── script.js
+│
+├── assets/
+│   ├── images/
+│   │   ├── og-cover.jpg
+│   │   ├── hl-event-maps.png
+│   │   ├── usd.png
+│   │   ├── khr.png
+│   │   └── decorative patterns
+│   └── videos/
+│       └── (optional background video)
+```
+
+---
+
+## 🌐 SEO Configuration
+
+### ✅ Meta & Head Setup
+
+* Language set to Khmer:
+
+```html
+<html lang="km">
+```
+
+* Canonical URL:
+
+```html
+<link rel="canonical" href="https://engagement.loemheng.com/">
+```
+
+### 🗺️ Sitemap
+
+Location:
+
+```
+/sitemap.xml
+```
+
+Submitted via Google Search Console.
+
+### 🤖 Robots
+
+```
+User-agent: *
+Allow: /
+
+Sitemap: https://engagement.loemheng.com/sitemap.xml
+```
+
+---
+
+## 📐 Structured Data (Event Schema)
+
+The website uses **Schema.org Event markup** to help Google understand:
+
+* Event name
+* Date & time
+* Location
+* Organizer
+
+This improves eligibility for **rich results** and correct indexing.
+
+---
+
+## 🖼️ Social Sharing
+
+Optimized Open Graph preview:
+
+* Image: `1200 × 630`
+* File: `/assets/images/og-cover.jpg`
+
+Used by:
+
+* Facebook
+* Telegram
+* Messenger
+* Zalo
+
+---
+
+## ⚡ Performance Optimization
+
+* Lazy loading images
+* No heavy background video by default
+* Optimized CSS loading
+* Reduced animation impact on mobile
+
+Supports **Core Web Vitals (mobile)** best practices.
+
+---
+
+## 🔐 Guest URL Handling
+
+Guest links may look like:
+
+```
+/invitation?guest=ENCODED_VALUE
+```
+
+SEO protection:
+
+* Canonical URL forces indexing to main page
+* Guest URLs are excluded from indexing
+* Prevents duplicate content & privacy leaks
+
+---
+
+## 🛠️ Setup & Deployment
+
+1. Upload files to hosting root
+2. Ensure HTTPS is enabled
+3. Verify Google Search Console
+4. Submit sitemap
+5. Share link once on social media to trigger crawl
+
+---
+
+## 📈 SEO Audit Summary
+
+* **Overall SEO Score:** 97–98 / 100
+* Mobile‑friendly
+* Khmer‑language optimized
+* Event‑based structured data
+* Social preview ready
+
+---
+
+## 👨‍💻 Author
+
+**Loem Heng**
+🌐 [https://loemheng.com](https://loemheng.com)
+📣 Telegram: @iamhengofficial
+
+---
+
+## 📄 License
+
+This project is for **personal event use**.
+Design and code may not be redistributed commercially without permission.
+
+---
+
+🙏 Thank you for visiting and celebrating this special moment with us.
