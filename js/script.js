@@ -1,3 +1,8 @@
+// Delopment ID AKfycbxPE6cOCG24O7XqhIKwMtnZvOeef8JdhPOuZinZzLSHHRpKSknoipPKIOYdExrhn2s
+
+// ===== WEB APP CONFIG =====
+const APP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxPE6cOCG24O7XqhIKwMtnZvOeef8JdhPOuZinZzLSHHRpKSknoipPKIOYdExrhn2s/exec';
+
 // Prevent Google from indexing guest URLs accidentally
 if (window.location.search.includes('guest=')) {
     const meta = document.createElement('meta');
@@ -314,37 +319,45 @@ scrollBtn.addEventListener('click', () => {
     }
 });
 
-// Invitation Link
-// const params = new URLSearchParams(window.location.search);
-// const guest = params.get('guest');
-
-// if (guest) {
-//     const guestEl = document.querySelector('.guest-text');
-//     if (guestEl) {
-//         guestEl.textContent = guest;
-//     }
-// }
-
-const params = new URLSearchParams(location.search);
-const gid = params.get('gid');
-
-if (gid) {
-    // Get guest info
-    fetch(`/api/guest/${gid}`)
-        .then(r => r.json())
-        .then(guest => {
-            document.querySelector('.guest-text').textContent =
-                guest.title + ' ' + guest.name;
-        });
-
-    // Track open
-    fetch('/api/guest/open', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ gid })
-    });
+// Get guest ID from URL
+function getGuestId() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('gid');
 }
 
+const GUEST_ID = getGuestId();
+
+// Update guest name dynamically
+function showGuestName() {
+    const guestTextEl = document.querySelector('.guest-text');
+    if (!GUEST_ID || !guestTextEl) return;
+
+    fetch(APP_SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ type: 'get', gid: GUEST_ID })
+    })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success && data.guest) {
+                guestTextEl.textContent = `${data.guest.title} ${data.guest.name}`;
+            } else {
+                guestTextEl.textContent = 'ភ្ញៀវកិត្តិយស';
+            }
+        })
+        .catch(() => {
+            guestTextEl.textContent = 'ភ្ញៀវកិត្តិយស';
+        });
+}
+
+// Track invitation open
+function trackOpen() {
+    if (!GUEST_ID) return;
+
+    fetch(APP_SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ type: 'open', gid: GUEST_ID })
+    }).catch(() => { });
+}
 
 // RSVP Form Submission
 function setupRSVPForm() {
@@ -355,7 +368,7 @@ function setupRSVPForm() {
 
     if (!form) return;
 
-    // Handle attendance change
+    // Show/hide guest count based on attendance
     attendanceRadios.forEach(radio => {
         radio.addEventListener('change', function () {
             if (this.value === 'no') {
@@ -371,30 +384,34 @@ function setupRSVPForm() {
     form.addEventListener('submit', function (e) {
         e.preventDefault();
 
+        if (!GUEST_ID) {
+            alert('Invalid invitation link.');
+            return;
+        }
+
         const formData = new FormData(form);
         const attendance = formData.get('attendance');
         const guestCount = attendance === 'yes' ? formData.get('guestCount') : '0';
         const message = formData.get('message') || '';
 
-        // Prepare data for API
+        // Prepare data for Apps Script
         const data = {
-            gid: new Date().getTime(), // Generate unique ID or use your own logic
+            type: 'rsvp',
+            gid: GUEST_ID,
             rsvp: attendance,
             pax: guestCount,
             note: message
         };
 
-        // Submit to Google Sheets
-        fetch('/api/guest/rsvp', {
+        // Submit to Google Sheets via Apps Script
+        fetch(APP_SCRIPT_URL, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data)
         })
-            .then(response => {
-                if (!response.ok) throw new Error('Submission failed');
-                return response.json();
-            })
-            .then(() => {
+            .then(res => res.json())
+            .then(resp => {
+                if (!resp.success) throw new Error(resp.error || 'Submission failed');
+
                 // Show success message
                 const successMessage = document.getElementById('successMessage');
                 if (successMessage) {
@@ -404,20 +421,19 @@ function setupRSVPForm() {
                     alert('RSVP submitted!');
                 }
 
+                // Optional: prevent double submission
+                localStorage.setItem('rsvp_' + GUEST_ID, '1');
+
                 setTimeout(() => {
                     if (successMessage) {
                         successMessage.classList.remove('show');
                         successMessage.style.display = 'none';
                     }
-
                     form.reset();
                     guestCountGroup.style.display = 'block';
                     guestCountSelect.setAttribute('required', 'required');
 
-                    window.scrollTo({
-                        top: 0,
-                        behavior: 'smooth'
-                    });
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
 
                     document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
                     const homeNav = document.querySelector('.nav-item[href="#home"]');
@@ -433,10 +449,13 @@ function setupRSVPForm() {
 
 // Initialize everything when page loads
 document.addEventListener('DOMContentLoaded', function () {
+    showGuestName();
+    trackOpen();
     setMusicPlayer();
     createFloatingHearts();
     updateCountdown();
     setupBottomNav();
     setupRSVPForm();
     enhanceTouchExperience();
+    setupRSVPForm();
 });
