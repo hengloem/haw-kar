@@ -334,7 +334,15 @@ function showGuestName() {
 
     fetch(APP_SCRIPT_URL, {
         method: 'POST',
-        body: JSON.stringify({ type: 'get', gid: GUEST_ID })
+        mode: 'no-cors',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            type: 'get',
+            gid: GUEST_ID
+        }
+        )
     })
         .then(res => res.json())
         .then(data => {
@@ -406,6 +414,10 @@ function setupRSVPForm() {
         // Submit to Google Sheets via Apps Script
         fetch(APP_SCRIPT_URL, {
             method: 'POST',
+            mode: 'no-cors',
+            headers: {
+                'Content-Type': 'application/json'
+            },
             body: JSON.stringify(data)
         })
             .then(res => res.json())
