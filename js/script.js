@@ -56,26 +56,35 @@ function setMusicPlayer() {
 // Create floating hearts
 function createFloatingHearts() {
     const container = document.getElementById('floatingHearts');
-    const heartCount = Math.min(15, Math.floor(window.innerWidth / 30));
+    const heartIcons = ['🎉', '❤️', '🎊', '💖', '🎈', '💕', '💘', '💍', '💯'];
+
+    const heartCount = Math.min(25, Math.floor(window.innerWidth / 25));
 
     for (let i = 0; i < heartCount; i++) {
         const heart = document.createElement('div');
         heart.className = 'heart';
-        heart.innerHTML = '❤️';
+        heart.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
 
-        const size = Math.random() * 25 + 15;
+        const size = Math.random() * 22 + 14;
         const left = Math.random() * 100;
-        const delay = Math.random() * 20;
-        const duration = Math.random() * 10 + 20;
+        const delay = Math.random() * 15;
+        const duration = Math.random() * 15 + 18;
+        const drift = Math.random() * 120 - 60;
+        const blur = Math.random() * 2;
+        const opacity = Math.random() * 0.4 + 0.4;
 
         heart.style.fontSize = `${size}px`;
         heart.style.left = `${left}%`;
         heart.style.animationDelay = `${delay}s`;
         heart.style.animationDuration = `${duration}s`;
+        heart.style.setProperty('--drift', `${drift}px`);
+        heart.style.filter = `blur(${blur}px)`;
+        heart.style.opacity = opacity;
 
         container.appendChild(heart);
     }
 }
+
 
 // Khmer digit map
 const KHMER_DIGITS = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
@@ -109,17 +118,19 @@ function updateCountdown() {
 
         if (distance <= 0) {
             countdownEl.innerHTML = `
-                <div style="
-                    text-align:center;
-                    padding:20px;
-                    color:#028a0f;
-                    font-size:1.2rem;
-                    font-family:'Khmer OS Muol Pali';
-                ">
-                    🎉 ពិធីអបអរសាទរបានចាប់ផ្តើមហើយ! 🎉
+                <div class="celebration-popover">
+                    🎉 ពិធីអបអរសាទរចាប់ផ្តើម! 🎉
                 </div>
             `;
+
             clearInterval(timer);
+            setTimeout(() => {
+                const pop = document.querySelector('.celebration-popover');
+                if (pop) {
+                    pop.classList.add('hide');
+                }
+            }, 5000);
+
             return;
         }
 
@@ -218,33 +229,6 @@ function setupBottomNav() {
     updateActiveNav();
 }
 
-
-// RSVP Form Submission
-function setupRSVPForm() {
-    const form = document.getElementById('rsvpForm');
-    const successMessage = document.getElementById('successMessage');
-
-    form.addEventListener('submit', function (e) {
-        e.preventDefault();
-
-        successMessage.classList.add('show');
-
-        setTimeout(() => {
-            successMessage.classList.remove('show');
-            form.reset();
-
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-
-            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
-            document.querySelector('.nav-item[href="#home"]').classList.add('active');
-
-        }, 3000);
-    });
-}
-
 // Touch-friendly improvements
 function enhanceTouchExperience() {
     document.querySelectorAll('button, .map-button').forEach(button => {
@@ -292,15 +276,159 @@ document.getElementById('addToCalendarBtn').addEventListener('click', function (
     window.open(googleCalendarUrl, '_blank');
 });
 
-// Invitation Link
-const params = new URLSearchParams(window.location.search);
-const guest = params.get('guest');
+// Apply Scroll Up or Down
+const scrollBtn = document.getElementById('scrollToggleBtn');
+const scrollIcon = document.getElementById('scrollIcon');
 
-if (guest) {
-    const guestEl = document.querySelector('.guest-text');
-    if (guestEl) {
-        guestEl.textContent = guest;
+let isScrollDown = true;
+
+// Detect scroll position
+window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+
+    // Near bottom → switch to UP
+    if (scrollTop > maxScroll * 0.4) {
+        isScrollDown = false;
+        scrollIcon.className = 'fa-solid fa-arrow-up';
     }
+    // Near top → switch to DOWN
+    else {
+        isScrollDown = true;
+        scrollIcon.className = 'fa-solid fa-arrow-down';
+    }
+});
+
+// Button click behavior
+scrollBtn.addEventListener('click', () => {
+    if (isScrollDown) {
+        window.scrollBy({
+            top: window.innerHeight,
+            behavior: 'smooth'
+        });
+    } else {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+});
+
+// Invitation Link
+// const params = new URLSearchParams(window.location.search);
+// const guest = params.get('guest');
+
+// if (guest) {
+//     const guestEl = document.querySelector('.guest-text');
+//     if (guestEl) {
+//         guestEl.textContent = guest;
+//     }
+// }
+
+const params = new URLSearchParams(location.search);
+const gid = params.get('gid');
+
+if (gid) {
+    // Get guest info
+    fetch(`/api/guest/${gid}`)
+        .then(r => r.json())
+        .then(guest => {
+            document.querySelector('.guest-text').textContent =
+                guest.title + ' ' + guest.name;
+        });
+
+    // Track open
+    fetch('/api/guest/open', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ gid })
+    });
+}
+
+
+// RSVP Form Submission
+function setupRSVPForm() {
+    const form = document.getElementById('rsvpForm');
+    const attendanceRadios = document.querySelectorAll('input[name="attendance"]');
+    const guestCountGroup = document.getElementById('guestCountGroup');
+    const guestCountSelect = document.getElementById('guestCount');
+
+    if (!form) return;
+
+    // Handle attendance change
+    attendanceRadios.forEach(radio => {
+        radio.addEventListener('change', function () {
+            if (this.value === 'no') {
+                guestCountGroup.style.display = 'none';
+                guestCountSelect.removeAttribute('required');
+            } else {
+                guestCountGroup.style.display = 'block';
+                guestCountSelect.setAttribute('required', 'required');
+            }
+        });
+    });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const formData = new FormData(form);
+        const attendance = formData.get('attendance');
+        const guestCount = attendance === 'yes' ? formData.get('guestCount') : '0';
+        const message = formData.get('message') || '';
+
+        // Prepare data for API
+        const data = {
+            gid: new Date().getTime(), // Generate unique ID or use your own logic
+            rsvp: attendance,
+            pax: guestCount,
+            note: message
+        };
+
+        // Submit to Google Sheets
+        fetch('/api/guest/rsvp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        })
+            .then(response => {
+                if (!response.ok) throw new Error('Submission failed');
+                return response.json();
+            })
+            .then(() => {
+                // Show success message
+                const successMessage = document.getElementById('successMessage');
+                if (successMessage) {
+                    successMessage.style.display = 'block';
+                    successMessage.classList.add('show');
+                } else {
+                    alert('RSVP submitted!');
+                }
+
+                setTimeout(() => {
+                    if (successMessage) {
+                        successMessage.classList.remove('show');
+                        successMessage.style.display = 'none';
+                    }
+
+                    form.reset();
+                    guestCountGroup.style.display = 'block';
+                    guestCountSelect.setAttribute('required', 'required');
+
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+
+                    document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                    const homeNav = document.querySelector('.nav-item[href="#home"]');
+                    if (homeNav) homeNav.classList.add('active');
+                }, 3000);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('មានបញ្ហាក្នុងការផ្ញើទិន្នន័យ។ សូមព្យាយាមម្តងទៀត។');
+            });
+    });
 }
 
 // Initialize everything when page loads
