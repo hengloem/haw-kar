@@ -1,7 +1,6 @@
-// Delopment ID AKfycbxPE6cOCG24O7XqhIKwMtnZvOeef8JdhPOuZinZzLSHHRpKSknoipPKIOYdExrhn2s
-
 // ===== WEB APP CONFIG =====
-const APP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxPE6cOCG24O7XqhIKwMtnZvOeef8JdhPOuZinZzLSHHRpKSknoipPKIOYdExrhn2s/exec';
+const APP_SCRIPT_ID = 'AKfycbxRO12Dz9ET6u6BxifEOy6_6NzpOpjSSNdT07E-fQSmRzljYV29HEZyZ_ZUc9IdHM_n';
+const APP_SCRIPT_URL = `https://script.google.com/macros/s/${APP_SCRIPT_ID}/exec`;
 
 // Prevent Google from indexing guest URLs accidentally
 if (window.location.search.includes('guest=')) {
@@ -327,34 +326,36 @@ function getGuestId() {
 
 const GUEST_ID = getGuestId();
 
+// JSONP helper
+function jsonp(url, params, callback) {
+    const callbackName = 'jsonp_callback_' + Math.round(100000 * Math.random());
+    window[callbackName] = function (data) {
+        delete window[callbackName];
+        document.body.removeChild(script);
+        callback(data);
+    };
+
+    const script = document.createElement('script');
+    const queryParams = new URLSearchParams({ ...params, callback: callbackName });
+    script.src = url + '?' + queryParams.toString();
+    document.body.appendChild(script);
+}
+
 // Update guest name dynamically
 function showGuestName() {
     const guestTextEl = document.querySelector('.guest-text');
     if (!GUEST_ID || !guestTextEl) return;
 
-    fetch(APP_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            type: 'get',
-            gid: GUEST_ID
-        }
-        )
-    })
-        .then(res => res.json())
-        .then(data => {
-            if (data.success && data.guest) {
-                guestTextEl.textContent = `${data.guest.title} ${data.guest.name}`;
-            } else {
-                guestTextEl.textContent = 'ភ្ញៀវកិត្តិយស';
-            }
-        })
-        .catch(() => {
+    jsonp(APP_SCRIPT_URL, {
+        type: 'get',
+        gid: GUEST_ID
+    }, function (data) {
+        if (data.success && data.guest) {
+            guestTextEl.textContent = `${data.guest.title} ${data.guest.name}`;
+        } else {
             guestTextEl.textContent = 'ភ្ញៀវកិត្តិយស';
-        });
+        }
+    });
 }
 
 // Track invitation open
@@ -363,8 +364,15 @@ function trackOpen() {
 
     fetch(APP_SCRIPT_URL, {
         method: 'POST',
-        body: JSON.stringify({ type: 'open', gid: GUEST_ID })
-    }).catch(() => { });
+        mode: 'no-cors',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            type: 'open',
+            gid: GUEST_ID
+        })
+    }).catch(err => console.error('Error tracking open:', err));
 }
 
 // RSVP Form Submission
@@ -414,7 +422,6 @@ function setupRSVPForm() {
         // Submit to Google Sheets via Apps Script
         fetch(APP_SCRIPT_URL, {
             method: 'POST',
-            mode: 'no-cors',
             headers: {
                 'Content-Type': 'application/json'
             },
@@ -433,23 +440,22 @@ function setupRSVPForm() {
                     alert('RSVP submitted!');
                 }
 
-                // Optional: prevent double submission
-                localStorage.setItem('rsvp_' + GUEST_ID, '1');
+                // Mark as submitted
+                localStorage.setItem('rsvp_' + GUEST_ID, JSON.stringify({
+                    attendance: attendance,
+                    guestCount: guestCount,
+                    message: message,
+                    timestamp: new Date().toISOString()
+                }));
 
                 setTimeout(() => {
                     if (successMessage) {
                         successMessage.classList.remove('show');
                         successMessage.style.display = 'none';
                     }
-                    form.reset();
-                    guestCountGroup.style.display = 'block';
-                    guestCountSelect.setAttribute('required', 'required');
 
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-
-                    document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
-                    const homeNav = document.querySelector('.nav-item[href="#home"]');
-                    if (homeNav) homeNav.classList.add('active');
+                    // Show the submitted RSVP instead of form
+                    showSubmittedRSVP(attendance, guestCount, message);
                 }, 3000);
             })
             .catch(error => {
@@ -457,6 +463,71 @@ function setupRSVPForm() {
                 alert('មានបញ្ហាក្នុងការផ្ញើទិន្នន័យ។ សូមព្យាយាមម្តងទៀត។');
             });
     });
+}
+
+// Check if user has already submitted RSVP
+function checkExistingRSVP() {
+    if (!GUEST_ID) return;
+
+    // First check localStorage
+    const localData = localStorage.getItem('rsvp_' + GUEST_ID);
+    if (localData) {
+        try {
+            const rsvpData = JSON.parse(localData);
+            showSubmittedRSVP(rsvpData.attendance, rsvpData.guestCount, rsvpData.message);
+            return;
+        } catch (e) {
+            // Invalid data, clear it
+            localStorage.removeItem('rsvp_' + GUEST_ID);
+        }
+    }
+
+    // If not in localStorage, fetch from server
+    jsonp(APP_SCRIPT_URL, {
+        type: 'check_rsvp',
+        gid: GUEST_ID
+    }, function (data) {
+        if (data.success && data.rsvp) {
+            // User has already submitted
+            showSubmittedRSVP(data.rsvp.attendance, data.rsvp.pax, data.rsvp.note);
+
+            // Save to localStorage for faster future checks
+            localStorage.setItem('rsvp_' + GUEST_ID, JSON.stringify({
+                attendance: data.rsvp.attendance,
+                guestCount: data.rsvp.pax,
+                message: data.rsvp.note,
+                timestamp: new Date().toISOString()
+            }));
+        }
+    });
+}
+
+// Show submitted RSVP details
+function showSubmittedRSVP(attendance, guestCount, message) {
+    const form = document.getElementById('rsvpForm');
+    if (!form) return;
+
+    const attendanceText = attendance === 'yes' ? 'មក' : 'មិនមក';
+    const guestText = attendance === 'yes' ? `ចំនួនភ្ញៀវ: ${guestCount} នាក់` : '';
+
+    const submittedHTML = `
+        <div class="submitted-rsvp" style="text-align: center; padding: 40px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; color: white;">
+            <div style="font-size: 48px; margin-bottom: 20px;">✓</div>
+            <h3 style="margin-bottom: 15px; font-size: 24px;">អរគុណសម្រាប់ការឆ្លើយតប!</h3>
+            <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                <p style="margin: 10px 0; font-size: 18px;"><strong>ការចូលរួម:</strong> ${attendanceText}</p>
+                ${guestText ? `<p style="margin: 10px 0; font-size: 18px;"><strong>${guestText}</strong></p>` : ''}
+                ${message ? `
+                <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.3);">
+                    <p style="margin: 5px 0; font-size: 14px; opacity: 0.9;">សារពីអ្នក:</p>
+                    <p style="margin: 10px 0; font-size: 16px; font-style: italic;">"${message}"</p>
+                </div>
+                ` : ''}
+            </div>
+            <p style="margin-top: 20px; font-size: 14px; opacity: 0.9;">យើងរំពឹងថានឹងជួបអ្នកនៅក្នុងពិធីបុណ្យ!</p>
+        </div>
+    `;
+    form.innerHTML = submittedHTML;
 }
 
 // Initialize everything when page loads
@@ -470,4 +541,5 @@ document.addEventListener('DOMContentLoaded', function () {
     setupRSVPForm();
     enhanceTouchExperience();
     setupRSVPForm();
+    checkExistingRSVP();
 });
