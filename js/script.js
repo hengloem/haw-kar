@@ -401,7 +401,17 @@ function setupRSVPForm() {
         e.preventDefault();
 
         if (!GUEST_ID) {
-            alert('Invalid invitation link.');
+            Toastify({
+                text: "តំណភ្ជាប់អញ្ជើញមិនត្រឹមត្រូវ។",
+                duration: 3000,
+                gravity: "top",
+                position: "center",
+                backgroundColor: "#ef4444",
+                stopOnFocus: true,
+                style: {
+                    borderRadius: "15px"
+                }
+            }).showToast();
             return;
         }
 
@@ -428,7 +438,6 @@ function setupRSVPForm() {
 
         // Disable submit button to prevent double submission
         const submitBtn = form.querySelector('button[type="submit"]');
-        const originalBtnText = submitBtn ? submitBtn.textContent : null;
         if (submitBtn) {
             submitBtn.disabled = true;
             submitBtn.textContent = 'កំពុងផ្ញើ...';
@@ -437,60 +446,23 @@ function setupRSVPForm() {
         // Submit to Google Sheets via Apps Script with no-cors
         fetch(APP_SCRIPT_URL, {
             method: 'POST',
-            mode: 'no-cors', // Keep no-cors mode
+            mode: 'no-cors',
             headers: {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify(data)
         })
             .then(() => {
-                // With no-cors, we can't read the response
-                // So we assume success and show confirmation
-
-                // Show success message
+                getAllMessages();
+                form.style.display = 'none';
                 const successMessage = document.getElementById('successMessage');
+
                 if (successMessage) {
                     successMessage.style.display = 'block';
                     successMessage.classList.add('show');
-                } else {
-                    alert('RSVP submitted successfully!');
                 }
-
-                // Verify submission by checking with server after a delay
-                setTimeout(() => {
-                    verifyRSVPSubmission(GUEST_ID, formDataForSuccess);
-                }, 1000);
-
-                // Immediately show the submitted RSVP (optimistic update)
-                setTimeout(() => {
-                    if (successMessage) {
-                        successMessage.classList.remove('show');
-                        setTimeout(() => {
-                            successMessage.style.display = 'none';
-                        }, 300);
-                    }
-
-                    // Show the submitted RSVP instead of form
-                    showSubmittedRSVP(attendance, guestCount, message);
-
-                    // Remove view button if it exists
-                    const viewBtn = document.getElementById('viewRsvpBtn');
-                    if (viewBtn) viewBtn.remove();
-                }, 3000);
             })
-            .catch(error => {
-                console.error('Error:', error);
-
-                // Re-enable submit button
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = originalBtnText;
-                }
-
-                // Try alternative method if fetch fails
-                alert('កំពុងព្យាយាមវិធីផ្សេងទៀត...');
-                submitViaAlternativeMethod(data, formDataForSuccess);
-            });
+            .catch(error => { console.log(error) });
     });
 }
 
@@ -575,9 +547,9 @@ function createMessageCard(message) {
     let guestName = `${message.title} ${message.name}`;
 
     // Status text
-    let statusText = 'មកចូលរួម';
+    let statusText = 'បានចូលរួម';
     if (message.rsvp === 'no') {
-        statusText = 'មិនមក';
+        statusText = 'មិនបានចូលរួម';
     }
 
     // Date format
