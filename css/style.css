@@ -621,11 +621,12 @@ h2 {
 /* RSVP Form */
 .form {
     border: 2px solid rgb(245, 184, 15);
-    border-radius: 10px;
+    border-radius: 15px;
     padding: 20px;
     display: flex;
     flex-direction: column;
     gap: 10px;
+    margin-bottom: 15px;
 }
 
 .form-label {
@@ -958,309 +959,120 @@ h2 {
     transition: all 0.6s ease;
 }
 
-/* Messages Section Styles */
+/* ===== Message List ===== */
 #messagesContainer {
-    animation: fadeIn 0.5s ease-out;
+    max-width: 1200px;
+    max-height: 420px;
+    margin: 0 auto;
+    padding: 16px 14px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 2px solid rgba(245, 184, 15, 0.75);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.04);
+    scroll-behavior: smooth;
 }
 
-/* Card Animations */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+#messagesContainer::-webkit-scrollbar {
+    width: 4px;
 }
 
-/* Message Card Styling */
+#messagesContainer::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#messagesContainer::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 20px;
+}
+
+#messagesContainer::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.messages-header {
+    text-align: center;
+}
+
+.messages-header p {
+    font-size: 0.85rem;
+    opacity: 0.5;
+}
+
+.messages-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
 .message-card {
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(165, 174, 121, 0.2), rgba(165, 174, 121, 0.05));
+    border: 1px solid rgba(165, 174, 121, 0.25);
+    border-radius: 15px;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .message-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 20px 40px rgba(165, 174, 121, 0.15);
+    box-shadow: 0 18px 36px rgba(165, 174, 121, 0.15);
 }
 
-/* Status Badges */
-.status-badge {
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.025em;
-    text-transform: uppercase;
-}
-
-/* Loading Animation */
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-.animate-spin {
-    animation: spin 1s linear infinite;
-}
-
-/* Grid Layout */
-.messages-grid {
-    display: grid;
-    gap: 1.5rem;
-}
-
-@media (min-width: 768px) {
-    .messages-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (min-width: 1024px) {
-    .messages-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-/* Gradient Backgrounds */
-.bg-gradient-message {
-    background: linear-gradient(135deg, rgba(165, 174, 121, 0.1) 0%, rgba(165, 174, 121, 0.05) 100%);
-}
-
-.bg-gradient-message-red {
-    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.05) 100%);
-}
-
-/* Glass Morphism Effect */
-.glass-effect {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-/* Scroll Animation */
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.message-card {
-    animation: slideUp 0.6s ease-out;
-    animation-fill-mode: both;
-}
-
-/* Stagger animation for multiple cards */
-.message-card:nth-child(1) {
-    animation-delay: 0.1s;
-}
-.message-card:nth-child(2) {
-    animation-delay: 0.2s;
-}
-.message-card:nth-child(3) {
-    animation-delay: 0.3s;
-}
-.message-card:nth-child(4) {
-    animation-delay: 0.4s;
-}
-.message-card:nth-child(5) {
-    animation-delay: 0.5s;
-}
-.message-card:nth-child(n + 6) {
-    animation-delay: 0.6s;
-}
-
-/* Responsive Typography */
-.message-name {
-    font-size: 1.125rem;
-    line-height: 1.75rem;
-    font-weight: 600;
-}
-
-@media (min-width: 768px) {
-    .message-name {
-        font-size: 1.25rem;
-        line-height: 1.75rem;
-    }
-}
-
-.message-text {
-    font-size: 1rem;
-    line-height: 1.625;
-}
-
-@media (min-width: 768px) {
-    .message-text {
-        font-size: 1.125rem;
-        line-height: 1.75;
-    }
-}
-
-/* Custom Scrollbar for Messages Container */
-#messagesContainer::-webkit-scrollbar {
-    width: 6px;
-}
-
-#messagesContainer::-webkit-scrollbar-track {
-    background: rgba(165, 174, 121, 0.1);
-    border-radius: 10px;
-}
-
-#messagesContainer::-webkit-scrollbar-thumb {
-    background: rgba(165, 174, 121, 0.3);
-    border-radius: 10px;
-}
-
-#messagesContainer::-webkit-scrollbar-thumb:hover {
-    background: rgba(165, 174, 121, 0.5);
-}
-
-/* Button Styles for Empty State */
-.cta-button {
-    background: linear-gradient(135deg, #a5ae79 0%, #8b9667 100%);
-    transition: all 0.3s ease;
-    position: relative;
+.message-top {
     overflow: hidden;
+    margin-bottom: 12px;
 }
 
-.cta-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(165, 174, 121, 0.3);
+.message-name {
+    float: left;
+    font-size: 0.85rem;
+    font-weight: 600;
+    max-width: 75%;
 }
 
-.cta-button:active {
-    transform: translateY(0);
+.message-status {
+    float: right;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(165, 174, 121, 0.4);
+    background: rgba(165, 174, 121, 0.2);
 }
 
-.cta-button::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 5px;
-    height: 5px;
-    background: rgba(255, 255, 255, 0.5);
-    opacity: 0;
-    border-radius: 100%;
-    transform: scale(1, 1) translate(-50%);
-    transform-origin: 50% 50%;
-}
-
-.cta-button:focus:not(:active)::after {
-    animation: ripple 1s ease-out;
-}
-
-@keyframes ripple {
-    0% {
-        transform: scale(0, 0);
-        opacity: 0.5;
-    }
-    100% {
-        transform: scale(20, 20);
-        opacity: 0;
-    }
-}
-
-/* Divider Styling */
 .message-divider {
-    height: 2px;
-    background: linear-gradient(90deg, transparent 0%, rgba(165, 174, 121, 0.4) 50%, transparent 100%);
+    height: 1px;
+    margin: 16px 0;
+    background: linear-gradient(90deg, transparent, rgba(165, 174, 121, 0.5), transparent);
 }
 
-/* Date Styling */
+.message-body p {
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.7;
+    margin: 0;
+    min-height: 60px;
+}
+
+.message-footer {
+    text-align: right;
+}
+
 .message-date {
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    letter-spacing: 0.025em;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    font-style: italic;
 }
 
-/* Guest Count Badge */
-.guest-badge {
-    background: rgba(165, 174, 121, 0.15);
-    border: 1px solid rgba(165, 174, 121, 0.3);
-    transition: all 0.2s ease;
-}
-
-.guest-badge:hover {
-    background: rgba(165, 174, 121, 0.25);
-    transform: scale(1.05);
-}
-
-/* Responsive Padding */
-.section-padding {
-    padding: 2rem 1rem;
-}
-
-@media (min-width: 768px) {
-    .section-padding {
-        padding: 3rem 1.5rem;
-    }
-}
-
-@media (min-width: 1024px) {
-    .section-padding {
-        padding: 4rem 2rem;
-    }
-}
-
-/* Shadow Effects */
-.card-shadow {
-    box-shadow:
-        0 4px 6px -1px rgba(0, 0, 0, 0.1),
-        0 2px 4px -1px rgba(0, 0, 0, 0.06),
-        0 0 0 1px rgba(165, 174, 121, 0.1);
-}
-
-.card-shadow:hover {
-    box-shadow:
-        0 20px 25px -5px rgba(0, 0, 0, 0.1),
-        0 10px 10px -5px rgba(0, 0, 0, 0.04),
-        0 0 0 1px rgba(165, 174, 121, 0.2);
-}
-
-/* Empty State Icon Animation */
-@keyframes float {
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-10px);
-    }
-}
-
-.empty-state-icon {
-    animation: float 3s ease-in-out infinite;
-}
-
-/* Loading Dots Animation */
-@keyframes loadingDots {
-    0%,
-    20% {
-        content: ".";
-    }
-    40% {
-        content: "..";
-    }
-    60%,
-    100% {
-        content: "...";
-    }
-}
-
-.loading-dots::after {
-    content: "...";
-    animation: loadingDots 1.5s steps(4, end) infinite;
-    display: inline-block;
-    width: 1em;
-    text-align: left;
+.messages-count {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    opacity: 0.65;
 }
 
 /* Responsive adjustments */
@@ -1268,10 +1080,6 @@ h2 {
     .container {
         max-width: 500px;
         margin: 0 auto;
-    }
-
-    .mission-icons {
-        gap: 20px;
     }
 
     .footer-brand {
@@ -1290,6 +1098,10 @@ h2 {
     .footer-socials a {
         width: 36px;
         height: 36px;
+    }
+
+    .message-card:nth-child(2n) {
+        margin-right: 0;
     }
 
     .bottom-nav {
