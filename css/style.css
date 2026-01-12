@@ -66,6 +66,7 @@ body {
     object-position: center;
     z-index: -2;
 }
+
 .floating-hearts {
     position: fixed;
     inset: 0;
@@ -186,19 +187,6 @@ body {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     position: relative;
     overflow: hidden;
-}
-
-.header::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0);
-    z-index: 0;
-}
-
-.header > div {
-    position: relative;
-    z-index: 1;
 }
 
 .ceremony-box {
@@ -384,16 +372,16 @@ h2 {
 
 /* Countdown */
 .event-countdown {
-    min-height: 500px;
+    /* min-height: 500px; */
     padding: 25px;
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     align-items: center;
-    gap: 20px;
+    gap: 50px;
     margin-bottom: 30px;
-    background-image: url("../assets/images/hl-engaged-countdown.gif");
+    /* background-image: url("../assets/images/hl-engaged-countdown.gif"); */
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -401,6 +389,7 @@ h2 {
 
 .event-countdown h2 {
     font-size: 1.125rem;
+    text-align: center;
 }
 
 .countdown {
