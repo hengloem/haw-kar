@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>QR Invitation</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <div id="capture" class="invitation">
+        <div class="guest-name" id="guestName"></div>
+
+        <div class="qr-wrapper">
+            <div id="qr"></div>
+        </div>
+    </div>
+
+    <button onclick="downloadImage()">Download Image</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="js/admin.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,64 @@
+@font-face {
+    font-family: "Khmer OS Muol Light";
+    src: url("../assets/fonts/KhmerOSmuollight.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+    margin: 0;
+    background: #1e1e1e;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.invitation {
+    position: relative;
+    width: 1200px; /* MUST match your image */
+    height: 450px;
+    margin: 30px auto;
+    background: url("./../assets/images/qr-code-cover.png") no-repeat center;
+    background-size: contain;
+}
+
+/* QR block */
+.qr-wrapper {
+    position: absolute;
+    top: 190px;
+    left: 675px;
+    width: 150px;
+    text-align: center;
+}
+
+/* Guest name */
+.guest-name {
+    font-family: "Khmer OS Muol Light";
+    position: absolute;
+    font-size: 18px;
+    /* font-weight: bold; */
+    color: rgb(255, 255, 255);
+    margin-bottom: 10px;
+    /* text-shadow: rgba(0, 0, 0, 0.6) 0px 1px 2px; */
+    top: 110px;
+    left: 690px;
+}
+
+/* QR container */
+#qr {
+    background: #fff;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+#qr img {
+    width: 100%;
+    height: 100%;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
