@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Basic -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="index, follow, noimageindex">
+
+    <title>សិរីមង្គលពិធីភ្ជាប់ពាក្យ លឹម ហេង & រី គឹមលី | ០១ មីនា ២០២៦</title>
+
+    <meta name="description"
+        content="សូមគោរពអញ្ជើញចូលរួម សិរីមង្គលពិធីភ្ជាប់ពាក្យ របស់ លឹម ហេង និង រី គឹមលី នៅថ្ងៃទី០១ ខែមីនា ឆ្នាំ២០២៦ ខេត្តសៀមរាប ដើម្បីប្រសិទ្ធិពរជ័យសិរីសួស្តី។">
+    <meta name="keywords"
+        content="ពិធីភ្ជាប់ពាក្យ, ការអញ្ជើញ, Khmer Engagement Invitation, លឹម ហេង, រី គឹមលី, Engagement Ceremony Cambodia">
+    <meta name="author" content="Loem Heng">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://engagement.loemheng.com/">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+
+    <!-- Open Graph (Facebook, Telegram, Zalo) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="សិរីមង្គលពិធីភ្ជាប់ពាក្យ លឹម ហេង & រី គឹមលី">
+    <meta property="og:description"
+        content="សូមគោរពអញ្ជើញចូលរួមពិធីភ្ជាប់ពាក្យ នៅថ្ងៃទី០១ ខែមីនា ឆ្នាំ២០២៦ ខេត្តសៀមរាប។">
+    <meta property="og:url" content="https://engagement.loemheng.com/">
+    <meta property="og:image" content="https://engagement.loemheng.com/assets/images/og-cover.png">
+    <meta property="og:site_name" content="សិរីមង្គលពិធីភ្ជាប់ពាក្យ លឹម ហេង & រី គឹមលី">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="សិរីមង្គលពិធីភ្ជាប់ពាក្យ លឹម ហេង & រី គឹមលី">
+    <meta name="twitter:description" content="សូមគោរពអញ្ជើញចូលរួមពិធីភ្ជាប់ពាក្យ នៅថ្ងៃទី០១ ខែមីនា ឆ្នាំ២០២៦">
+    <meta name="twitter:image" content="https://engagement.loemheng.com/assets/images/og-cover.png">
+
+    <!-- Fonts & CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="./css/cover.css" as="style" onload="this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="./css/cover.css">
+    </noscript>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Skip Button -->
+        <button id="skipButton" class="skip-btn" aria-label="Skip Intro Video">
+            <i class="fas fa-fast-forward"></i>
+        </button>
+
+        <!-- Musick Background -->
+        <audio id="bgMusic" preload="auto" loop>
+            <source src="assets/music/nisai.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+
+        <!-- Video Background -->
+        <div id="bg-video" class="bg-video">
+            <video class="video" autoplay muted loop playsinline webkit-playsinline>
+                <source src="assets/videos/hl-engaged-bg.mp4" type="video/mp4" />
+            </video>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Header Section -->
+            <section class="invitation-section" id="invitation-section">
+                <div class="block-a">
+                    <div class="ceremony-box">
+                        <h1 class="ceremony-title">សិរីមង្គលពិធីភ្ជាប់ពាក្យ</h1>
+
+                        <div class="ceremony-divider" aria-hidden="true">
+                            <img src="assets/images/underline-kbach-khmer-01.png" alt="លំនាំខ្មែរ តុបតែងពិធីភ្ជាប់ពាក្យ"
+                                loading="lazy" decoding="async" />
+                        </div>
+                    </div>
+
+                    <div class="couple-name">
+                        <img src="assets/images/hl-bride-and-groom-names.png" alt="Bride and Groom Names">
+                    </div>
+                </div>
+
+                <div class="block-b">
+                    <div class="guests-name">
+                        <h2>សូមគោរពអញ្ជើញ</h2>
+
+                        <div role="img" class="name-frame">
+                            <span class="guest-text">
+                                ភ្ញៀវកិត្តិយស
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="add-to-calendar">
+                        <div role="img" aria-label="Add to calendar button frame" class="btn-frame">
+                            <button type="button" class="btn-text" id="openInvitationLetter">
+                                សូមចុចដើម្បីបើកសំបុត្រ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="intro-section" id="intro-section">
+                <video class="video" playsinline webkit-playsinline>
+                    <source src="assets/videos/hl-intro.mp4" type="video/mp4" />
+                </video>
+            </section>
+        </div>
+    </div>
+
+    <script src="./js/cover.js"></script>
+    <script type="application/ld+json">
+        {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "សិរីមង្គលពិធីភ្ជាប់ពាក្យ លឹម ហេង & រី គឹមលី",
+        "startDate": "2026-03-01T08:00",
+        "endDate": "2026-03-01T12:00",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "location": {
+            "@type": "Place",
+            "name": "គេហដ្ឋានខាងស្រី",
+            "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "ភូមិអន្លង់ពីរ ឃុំត្រពាំងធំ",
+            "addressLocality": "ស្រុកប្រាសាទបាគង",
+            "addressRegion": "ខេត្តសៀមរាប",
+            "addressCountry": "KH"
+            }
+        },
+        "image": [
+            "https://engagement.loemheng.com/assets/images/og-cover.jpg"
+        ],
+        "description": "សូមគោរពអញ្ជើញចូលរួម សិរីមង្គលពិធីភ្ជាប់ពាក្យ របស់ លឹម ហេង និង រី គឹមលី",
+        "organizer": {
+            "@type": "Person",
+            "name": "Loem Heng",
+            "url": "https://loemheng.com"
+        }
+        }
+    </script>
+</body>
+
+</html>

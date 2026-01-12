@@ -67,45 +67,6 @@ body {
     z-index: -2;
 }
 
-.floating-hearts {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-}
-
-.heart {
-    color: rgba(255, 255, 255, 0.3);
-    position: absolute;
-    bottom: -50px;
-    animation: floatHeart linear infinite;
-}
-
-@keyframes floatHeart {
-    0% {
-        transform: translate(0, 0) scale(0.8) rotate(0deg);
-        opacity: 0;
-    }
-
-    10% {
-        opacity: 1;
-    }
-
-    50% {
-        transform: translate(var(--drift), -50vh) scale(1);
-    }
-
-    90% {
-        opacity: 1;
-    }
-
-    100% {
-        transform: translate(calc(var(--drift) * 1.5), -110vh) scale(1.2) rotate(180deg);
-        opacity: 0;
-    }
-}
-
 /* Main Content */
 .content {
     position: relative;

@@ -58,37 +58,36 @@ function setMusicPlayer() {
 }
 
 // Create floating hearts
-function createFloatingHearts() {
-    const container = document.getElementById('floatingHearts');
-    const heartIcons = ['🎉', '❤️', '🎊', '💖', '🎈', '💕', '💘', '💍', '💯'];
+// function createFloatingHearts() {
+//     const container = document.getElementById('floatingHearts');
+//     const heartIcons = ['🎉', '❤️', '🎊', '💖', '🎈', '💕', '💘', '💍', '💯'];
 
-    const heartCount = Math.min(25, Math.floor(window.innerWidth / 25));
+//     const heartCount = Math.min(25, Math.floor(window.innerWidth / 25));
 
-    for (let i = 0; i < heartCount; i++) {
-        const heart = document.createElement('div');
-        heart.className = 'heart';
-        heart.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+//     for (let i = 0; i < heartCount; i++) {
+//         const heart = document.createElement('div');
+//         heart.className = 'heart';
+//         heart.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
 
-        const size = Math.random() * 22 + 14;
-        const left = Math.random() * 100;
-        const delay = Math.random() * 15;
-        const duration = Math.random() * 15 + 18;
-        const drift = Math.random() * 120 - 60;
-        const blur = Math.random() * 2;
-        const opacity = Math.random() * 0.4 + 0.4;
+//         const size = Math.random() * 22 + 14;
+//         const left = Math.random() * 100;
+//         const delay = Math.random() * 15;
+//         const duration = Math.random() * 15 + 18;
+//         const drift = Math.random() * 120 - 60;
+//         const blur = Math.random() * 2;
+//         const opacity = Math.random() * 0.4 + 0.4;
 
-        heart.style.fontSize = `${size}px`;
-        heart.style.left = `${left}%`;
-        heart.style.animationDelay = `${delay}s`;
-        heart.style.animationDuration = `${duration}s`;
-        heart.style.setProperty('--drift', `${drift}px`);
-        heart.style.filter = `blur(${blur}px)`;
-        heart.style.opacity = opacity;
+//         heart.style.fontSize = `${size}px`;
+//         heart.style.left = `${left}%`;
+//         heart.style.animationDelay = `${delay}s`;
+//         heart.style.animationDuration = `${duration}s`;
+//         heart.style.setProperty('--drift', `${drift}px`);
+//         heart.style.filter = `blur(${blur}px)`;
+//         heart.style.opacity = opacity;
 
-        container.appendChild(heart);
-    }
-}
-
+//         container.appendChild(heart);
+//     }
+// }
 
 // Khmer digit map
 const KHMER_DIGITS = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];

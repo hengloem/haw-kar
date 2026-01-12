@@ -10,12 +10,11 @@ body {
     margin: 0;
     background: #1e1e1e;
     text-align: center;
-    font-family: Arial, sans-serif;
 }
 
 .invitation {
     position: relative;
-    width: 1200px; /* MUST match your image */
+    width: 1200px;
     height: 450px;
     margin: 30px auto;
     background: url("./../assets/images/qr-code-cover.png") no-repeat center;
@@ -35,13 +34,35 @@ body {
 .guest-name {
     font-family: "Khmer OS Muol Light";
     position: absolute;
-    font-size: 18px;
-    /* font-weight: bold; */
+    font-size: 16px;
     color: rgb(255, 255, 255);
     margin-bottom: 10px;
-    /* text-shadow: rgba(0, 0, 0, 0.6) 0px 1px 2px; */
-    top: 110px;
-    left: 690px;
+    text-shadow: rgba(0, 0, 0, 0.6) 0px 1px 2px;
+    top: 90px;
+    left: 622px;
+    background-image: url("../assets/images/name-frame-kbach.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    aspect-ratio: 4 / 1;
+    width: 100%;
+    max-width: 240px;
+    min-height: 67px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.guest-text {
+    color: rgb(245, 184, 15);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    padding: 0 12px;
+    text-align: center;
+    white-space: normal;
+    letter-spacing: 0.5px;
+    text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.8);
 }
 
 /* QR container */

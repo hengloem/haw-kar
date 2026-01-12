@@ -1,0 +1,288 @@
+@font-face {
+    font-family: "Khmer OS Muol Light";
+    src: url("../assets/fonts/KhmerOSmuollight.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff;
+    line-height: 1.6;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 500px;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.bg-video {
+    display: flex;
+    align-items: center;
+    max-width: 500px;
+}
+
+.video {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    height: 100svh;
+    max-width: 500px;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    object-position: center;
+    z-index: -2;
+}
+
+/* Main Content */
+.content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Header Section */
+.header {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 95vh;
+    max-height: 100vh;
+    text-align: center;
+    padding: 30px 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.ceremony-box {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.ceremony-title {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 600;
+}
+
+.ceremony-divider img {
+    max-width: 220px;
+    margin: 0.5rem auto 0;
+    display: block;
+}
+
+h1 {
+    font-family: "Khmer OS Muol Light";
+    font-size: 2.2rem;
+    color: rgb(245, 184, 15);
+    text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.8);
+    margin-bottom: 10px;
+    line-height: 1;
+}
+
+h2 {
+    font-family: "Khmer OS Muol Light";
+    color: rgb(245, 184, 15);
+    text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.8);
+    line-height: 1;
+}
+
+.subtitle {
+    font-family: "Khmer OS Muol Pali";
+    font-size: 0.8rem;
+    color: rgb(245, 184, 15);
+    font-weight: 600;
+    text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.8);
+}
+
+.invitation-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 600px;
+    padding: 40px 20px;
+    text-align: center;
+    min-height: 500px;
+    position: relative;
+}
+
+.block-a {
+    display: flex;
+    flex-direction: column;
+}
+
+.couple-name {
+    width: 300px;
+    display: flex;
+    align-self: center;
+}
+
+.couple-name img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.guests-name {
+    text-align: center;
+}
+
+.guests-name h2 {
+    font-size: 1.125rem;
+}
+
+.name-frame {
+    font-family: "Khmer OS Muol Light";
+    background-image: url("../assets/images/name-frame-kbach.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    aspect-ratio: 4 / 1;
+    width: 100%;
+    max-width: 400px;
+    min-height: 80px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.guest-text {
+    color: rgb(245, 184, 15);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    padding: 0 12px;
+    text-align: center;
+    white-space: normal;
+    letter-spacing: 0.5px;
+    text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.8);
+}
+
+.date-box {
+    font-family: "Khmer OS Muol Pali";
+    color: rgb(245, 184, 15);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.date {
+    font-size: 0.85rem;
+    text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.5);
+    line-height: 2rem;
+}
+
+.address {
+    font-size: 0.85rem;
+    text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.5);
+    line-height: 2rem;
+}
+
+.add-to-calendar {
+    display: flex;
+    justify-content: center;
+}
+
+.btn-frame {
+    background-image: url("../assets/images/name-frame-kbach-02.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 333px;
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-text {
+    font-family: "Khmer OS Muol Light";
+    font-size: 0.95rem;
+    color: #fff;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px 18px;
+    text-shadow: 1px 2px 2px rgba(0, 0, 0, 0.8);
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+    text-decoration: none;
+}
+
+.btn-text:hover {
+    transform: translateY(-1px);
+    opacity: 0.9;
+}
+
+.btn-text:active {
+    transform: translateY(0);
+    opacity: 0.8;
+}
+
+/* DEFAULT STATE */
+.intro-section {
+    display: none;
+}
+
+.skip-btn {
+    display: none;
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 9999;
+}
+
+/* INTRO ACTIVE STATE */
+body.intro-active .invitation-section {
+    display: none;
+}
+
+body.intro-active .bg-video {
+    display: none;
+}
+
+body.intro-active .intro-section {
+    display: block;
+}
+
+body.intro-active .skip-btn {
+    display: inline-flex;
+}
+
+@media (min-width: 768px) {
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    .btn-text {
+        font-size: 0.85rem;
+    }
+}
