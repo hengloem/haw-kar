@@ -48,6 +48,11 @@
 
 <body>
     <div class="container">
+        <!-- Skip Button -->
+        <button id="skipButton" class="skip-btn" aria-label="Skip Intro Video">
+            <i class="fas fa-fast-forward"></i>
+        </button>
+
         <!-- Scroll Buttons -->
         <button id="scrollToggleBtn" class="scroll-btn" aria-label="Scroll">
             <i id="scrollIcon" class="fa-solid fa-arrow-down"></i>
@@ -65,7 +70,7 @@
         </audio>
 
         <!-- Video Background -->
-        <div class="bg-video">
+        <div id="bg-video" class="bg-video">
             <video class="video" autoplay muted loop playsinline webkit-playsinline>
                 <source src="assets/videos/hl-engaged-bg.mp4" type="video/mp4" />
             </video>
@@ -74,8 +79,54 @@
         <!-- Floating Hearts Background -->
         <!-- <div class="floating-hearts" id="floatingHearts"></div> -->
 
+        <!-- Main Cover -->
+        <div id="cover" class="content">
+            <section class="invitation-section" id="invitation-section">
+                <div class="block-a">
+                    <div class="ceremony-box">
+                        <h1 class="ceremony-title">សិរីមង្គលពិធីភ្ជាប់ពាក្យ</h1>
+
+                        <div class="ceremony-divider" aria-hidden="true">
+                            <img src="assets/images/underline-kbach-khmer-01.png" alt="លំនាំខ្មែរ តុបតែងពិធីភ្ជាប់ពាក្យ"
+                                loading="lazy" decoding="async" />
+                        </div>
+                    </div>
+
+                    <div class="couple-name">
+                        <img src="assets/images/hl-bride-and-groom-names.png" alt="Bride and Groom Names">
+                    </div>
+                </div>
+
+                <div class="block-b">
+                    <div class="guests-name">
+                        <h2>សូមគោរពអញ្ជើញ</h2>
+
+                        <div role="img" class="name-frame">
+                            <span class="guest-text">
+                                ភ្ញៀវកិត្តិយស
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="add-to-calendar">
+                        <div role="img" aria-label="Add to calendar button frame" class="btn-frame">
+                            <button type="button" class="btn-text" id="openInvitationLetter">
+                                សូមចុចដើម្បីបើកសំបុត្រ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="intro-section" id="intro-section">
+                <video class="intro-video" playsinline webkit-playsinline>
+                    <source src="assets/videos/hl-intro.mp4" type="video/mp4" />
+                </video>
+            </section>
+        </div>
+
         <!-- Main Content -->
-        <div class="content">
+        <div id="letter" class="content">
             <!-- Header Section -->
             <section class="header" id="home">
                 <div>
@@ -88,15 +139,15 @@
                         </div>
                     </div>
 
-                    <div class="couple-name">
+                    <!-- <div class="couple-name">
                         <h2>លឹម ហេង</h2>
                         <p class="subtitle">ជាគូនឹង</p>
                         <h2>រី គឹមលី</h2>
-                    </div>
+                    </div> -->
                 </div>
 
                 <div>
-                    <div class="guests-name">
+                    <!-- <div class="guests-name">
                         <h2>សូមគោរពអញ្ជើញ</h2>
 
                         <div role="img" class="name-frame">
@@ -104,12 +155,13 @@
                                 ភ្ញៀវកិត្តិយស
                             </span>
                         </div>
-                    </div>
+                    </div> -->
 
                     <div class="date-box">
                         <p class="date">ថ្ងៃអាទិត្យ ទី១ ខែមីនា ឆ្នាំ២០២៦ វេលាម៉ោង ៨:០០ព្រឹក</p>
                         <p class="address">នៅគេហដ្ឋានខាងស្រី ភូមិអន្លង់ពីរ ឃុំត្រពាំងធំ ស្រុកប្រាសាទបាគង
-                            ខេត្តសៀមរាប ដោយមេត្រីភាព។</p>
+                            ខេត្តសៀមរាប ដោយមេត្រីភាព។`
+                        </p>
                     </div>
 
                     <div class="add-to-calendar">
@@ -188,7 +240,7 @@
                         <i class="far fa-clock agenda-time-icon"></i>
                     </div>
                     <div class="agenda-content">
-                        <div class="agenda-title"> ០៨ៈ០០ នាទីព្រឹក </div>
+                        <div class="agenda-title"> ០៨:០០ នាទីព្រឹក </div>
                         <div class="agenda-desc"> ជួបជុំភ្ញៀវកិត្តិយស និងញាតិមិត្តដើម្បីរៀបចំហែរជំនូន </div>
                     </div>
                 </div>
@@ -198,7 +250,7 @@
                         <i class="fas fa-ring agenda-time-icon"></i>
                     </div>
                     <div class="agenda-content">
-                        <div class="agenda-title"> ០៩ៈ០០ នាទីព្រឹក </div>
+                        <div class="agenda-title"> ០៩:០០ នាទីព្រឹក </div>
                         <div class="agenda-desc"> ពិធីភ្ជាប់ពាក្យ និងបំពាក់ចិញ្ចៀន </div>
                     </div>
                 </div>
@@ -208,7 +260,7 @@
                         <i class="fas fa-praying-hands agenda-time-icon"></i>
                     </div>
                     <div class="agenda-content">
-                        <div class="agenda-title"> ១០ៈ០០ នាទីព្រឹក </div>
+                        <div class="agenda-title"> ១០:០០ នាទីព្រឹក </div>
                         <div class="agenda-desc"> ពិធីសំពៈផ្ទឹម សែនចងដៃ </div>
                     </div>
                 </div>
@@ -218,7 +270,7 @@
                         <i class="fas fa-utensils agenda-time-icon"></i>
                     </div>
                     <div class="agenda-content">
-                        <div class="agenda-title"> ១១ៈ០០ ថ្ងៃត្រង់ </div>
+                        <div class="agenda-title"> ១១:០០ ថ្ងៃត្រង់ </div>
                         <div class="agenda-desc"> ទទួលភ្ញៀវកិត្តិយសពិសាភោជនាហារ និងបញ្ចប់កម្មវិធី </div>
                     </div>
                 </div>
@@ -403,7 +455,7 @@
         </div>
 
         <!-- Bottom Navigation -->
-        <div class="bottom-nav">
+        <div id="bottom-nav" class="bottom-nav">
             <a href="#home" class="nav-item active" aria-label="មើលទំព័រដើម">
                 <div class="nav-icon">
                     <i class="fas fa-home"></i>
