@@ -1,15 +1,20 @@
+let guests = [];
+
 async function waitForFonts() {
-    if (document.fonts && document.fonts.ready) {
+    if (document.fonts?.ready) {
         await document.fonts.ready;
     }
 }
 
-const guest = {
-    name: "លោក សុខ ដារារដ្ឋ",
-    url: "https://engagement.loemheng.com/?gid=eg1a2b1"
-};
+function getAllGuest() {
+    jsonp(APP_SCRIPT_URL, { type: "get_all_guest" }, function (res) {
+        if (res.success && Array.isArray(res.messages)) {
+            guests = res.messages.filter(g => g.gid && g.name);
+            loadGuest(guests[0]);
+        }
+    });
+}
 
-// Set guest name
 function loadGuest(guest) {
     document.getElementById("guestName").innerText = guest.name;
 
@@ -17,35 +22,23 @@ function loadGuest(guest) {
     qrEl.innerHTML = "";
 
     new QRCode(qrEl, {
-        text: guest.url,
+        text: guest.url || `https://engagement.loemheng.com/?gid=${guest.gid}`,
         width: 130,
         height: 130,
         correctLevel: QRCode.CorrectLevel.H
     });
 }
 
-// Generate QR
-new QRCode(document.getElementById("qr"), {
-    text: guest.url,
-    width: 160,
-    height: 160,
-    correctLevel: QRCode.CorrectLevel.H
-});
-
-// Download as image
 async function downloadAll() {
+    if (!guests.length) return;
+
     const zip = new JSZip();
     const folder = zip.folder("Engagement_QR");
 
-    // 🔒 Ensure fonts are loaded
     await waitForFonts();
 
-    for (let i = 0; i < guests.length; i++) {
-        const guest = guests[i];
-
+    for (const guest of guests) {
         loadGuest(guest);
-
-        // 🕒 wait for DOM + QR render
         await wait(350);
 
         const canvas = await html2canvas(
@@ -75,6 +68,12 @@ async function downloadAll() {
     link.click();
 }
 
+
 function wait(ms) {
-    return new Promise(res => setTimeout(res, ms));
+    return new Promise(resolve => setTimeout(resolve, ms));
 }
+
+document.addEventListener("DOMContentLoaded", async () => {
+    await waitForFonts();   // ensure Khmer font is ready
+    getAllGuest();          // load data after DOM is ready
+});
