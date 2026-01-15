@@ -41,6 +41,27 @@ body {
     overscroll-behavior-y: contain;
 }
 
+h1 {
+    font-family: "Khmer OS Muol Light";
+    font-size: 2.2rem;
+    color: rgb(245, 184, 15);
+    text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.8);
+    margin-bottom: 10px;
+    line-height: 1;
+}
+
+h2 {
+    font-family: "Khmer OS Muol Light";
+    color: rgb(245, 184, 15);
+    text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.8);
+    line-height: 1;
+}
+
+.fade {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
 .container {
     max-width: 100%;
     min-height: 100vh;
@@ -71,13 +92,13 @@ body {
     z-index: -2;
 }
 
-/* Main Content */
+.cover,
 .content {
     position: relative;
     z-index: 1;
-    padding-bottom: 90px;
 }
 
+/* Nessary Button */
 .musci-toggle-btn {
     position: fixed;
     bottom: 90px;
@@ -136,25 +157,65 @@ body {
     transform: scale(1.08);
 }
 
-/* Header Section */
-.header {
+.skip-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+    z-index: 999;
+    cursor: pointer;
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 95vh;
-    max-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition:
+        transform 0.2s ease,
+        opacity 0.3s ease;
+}
+
+.skip-btn i {
+    font-size: 12px;
+}
+
+.skip-btn:hover {
+    transform: scale(1.08);
+}
+
+/* Cover Section */
+.cover-section {
+    padding: 40px 20px;
     text-align: center;
-    padding: 30px 20px;
-    /* background: url("./../assets/images/hl-engaged-cover.png"); */
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.cover-section {
     position: relative;
     overflow: hidden;
 }
 
+/* Header Section */
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 95vh;
+    padding: 30px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    position: relative;
+    margin-top: 30px;
+}
+
 .ceremony-box {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.cover-title-box {
     text-align: center;
     margin-bottom: 1.5rem;
 }
@@ -170,48 +231,140 @@ body {
     display: block;
 }
 
-h1 {
-    font-family: "Khmer OS Muol Light";
-    font-size: 2.2rem;
-    color: rgb(245, 184, 15);
-    text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.8);
-    margin-bottom: 10px;
-    line-height: 1;
+.parents-name {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0px 20px;
 }
 
-h2 {
-    font-family: "Khmer OS Muol Light";
-    color: rgb(245, 184, 15);
-    text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.8);
-    line-height: 1;
+.left,
+.right {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+}
+
+.parents-title {
+    font-size: 1.125rem;
 }
 
 .subtitle {
-    font-family: "Khmer OS Muol Pali";
+    font-family: "Kantumruy Regular";
+    font-style: italic;
     font-size: 0.8rem;
-    color: rgb(245, 184, 15);
-    font-weight: 600;
+    color: #1a2a4f;
     text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.8);
 }
 
-.invitation-section {
+.invite-phase {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    height: 600px;
-    padding: 40px 20px;
     text-align: center;
-    min-height: 500px;
     position: relative;
 }
 
-.block-a {
+.phase-title {
+    font-size: 1.125rem;
+    line-height: 1.9;
+}
+
+.phase-sentence {
+    font-family: "Khmer OS Muol Pali";
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 2rem;
+    color: rgb(245, 184, 15);
+    max-width: 700px;
+    margin: 0 auto 15px;
+    text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.5);
+}
+
+.phase-divider img {
+    width: 200px;
+    max-width: 70%;
+    transition: transform 0.3s ease;
+}
+
+.phase-divider img:hover {
+    transform: scale(1.05);
+}
+
+.bride-groom {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.bride-groom-title {
+    font-style: italic;
+}
+
+.bride-groom-name {
+    font-family: "Khmer OS Muol Light";
+}
+
+.date-banner {
+    font-family: "Khmer OS Muol Light";
+    color: rgb(245, 184, 15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.line-group {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    min-width: 200px;
+}
+
+.line {
+    height: 2px;
+    width: calc(100% * 9 / 16);
+    background-color: rgb(245, 184, 15);
+}
+
+.side-text {
+    font-size: 12px;
+    text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.5);
+}
+
+.center-text {
+    text-align: center;
+    line-height: 1.2;
+    text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.5);
+}
+
+.top-text {
+    font-size: 20px;
+    letter-spacing: 2px;
+    text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.5);
+}
+
+.main-text {
+    font-size: 50px;
+    font-weight: 700;
+    text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.5);
+}
+
+.bottom-text {
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.cover-title {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 70px;
 }
 
 .couple-name {
-    width: 300px;
+    width: 270px;
+    max-width: 270px;
     display: flex;
     align-self: center;
 }
@@ -318,66 +471,20 @@ h2 {
     opacity: 0.8;
 }
 
-.skip-btn {
-    position: fixed;
-    top: 16px;
-    right: 16px;
-    z-index: 9999;
-}
-
-/* Invitation Section */
-.invitation-section {
-    padding: 40px 20px;
-    text-align: center;
-}
-
-.invitation-section {
-    position: relative;
-    overflow: hidden;
-}
-
-.invitation-title {
-    font-size: 1.125rem;
-    margin-bottom: 20px;
-    line-height: 1.9;
-}
-
-.invitation-text {
-    font-family: "Khmer OS Muol Pali";
-    text-align: center;
-    font-size: 0.85rem;
-    line-height: 2rem;
-    color: rgb(245, 184, 15);
-    max-width: 700px;
-    margin: 0 auto 15px;
-    text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.5);
-}
-
-.invitation-divider img {
-    width: 200px;
-    max-width: 70%;
-    transition: transform 0.3s ease;
-}
-
-.invitation-divider img:hover {
-    transform: scale(1.05);
-}
-
 /* Countdown */
 .event-countdown {
-    /* min-height: 500px; */
+    min-height: 500px;
     padding: 25px;
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     align-items: center;
-    gap: 50px;
     margin-bottom: 30px;
-    /* background-image: url("../assets/images/hl-engaged-countdown.gif"); */
+    background-image: url("../assets/images/hl-engaged-cover.png");
     background-position: center;
     background-repeat: no-repeat;
-    background-size: cover;
+    background-size: auto;
 }
 
 .event-countdown h2 {
@@ -1065,6 +1172,7 @@ h2 {
         margin: 0 auto;
     }
 
+    .cover,
     .content {
         width: calc(100svh * 9 / 16);
     }
@@ -1115,10 +1223,6 @@ button,
 }
 
 @media (max-width: 480px) {
-    .header {
-        min-height: 90vh;
-    }
-
     h1 {
         font-size: 1.7rem;
     }
