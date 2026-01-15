@@ -484,7 +484,7 @@ h2 {
     background-image: url("../assets/images/hl-engaged-cover.png");
     background-position: center;
     background-repeat: no-repeat;
-    background-size: auto;
+    background-size: cover;
 }
 
 .event-countdown h2 {
