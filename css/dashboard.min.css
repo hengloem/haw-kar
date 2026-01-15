@@ -1,0 +1,121 @@
+@font-face {
+    font-family: "Khmer OS Muol Light";
+    src: url("../assets/fonts/KhmerOSmuollight.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+    margin: 0;
+    background: #1e1e1e;
+    text-align: center;
+}
+
+.invitation {
+    position: relative;
+    width: 857px;
+    height: 450px;
+    margin: 30px auto;
+    background: url("./../assets/images/qr-code-cover.png") no-repeat center;
+    background-size: contain;
+}
+
+/* QR block */
+.qr-wrapper {
+    position: absolute;
+    top: 190px;
+    left: 503px;
+    width: 150px;
+    text-align: center;
+}
+
+/* Guest name */
+.guest-name {
+    font-family: "Khmer OS Muol Light";
+    position: absolute;
+    font-size: 16px;
+    color: rgb(255, 255, 255);
+    margin-bottom: 10px;
+    text-shadow: rgba(0, 0, 0, 0.6) 0px 1px 2px;
+    top: 90px;
+    left: 450px;
+    background-image: url("../assets/images/name-frame-kbach.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    aspect-ratio: 4 / 1;
+    width: 100%;
+    max-width: 240px;
+    min-height: 67px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.guest-text {
+    color: rgb(245, 184, 15);
+    font-size: 0.6rem;
+    line-height: 1.4;
+    padding: 0 12px;
+    text-align: center;
+    white-space: normal;
+    letter-spacing: 0.5px;
+    text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.8);
+}
+
+/* QR container */
+#qr {
+    background: #fff;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+#qr img {
+    width: 100%;
+    height: 100%;
+}
+
+/* ===== Action Button ===== */
+.action-btn {
+    margin: 24px auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+
+    color: #fff;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+    user-select: none;
+
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.35);
+    transition: all 0.25s ease;
+}
+
+/* Hover */
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(79, 70, 229, 0.45);
+}
+
+/* Active (click) */
+.action-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 8px 18px rgba(79, 70, 229, 0.35);
+}
+
+/* Disabled (optional future use) */
+.action-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+}
