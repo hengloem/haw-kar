@@ -1,25 +1,240 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <title>QR Invitation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Invitation Dashboard</title>
     <link rel="stylesheet" href="css/dashboard.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
-    <div id="capture" class="invitation">
-        <div class="guest-name">
-            <span class="guest-text" id="guestName"></span>
-        </div>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1><i class="fas fa-qrcode"></i> QR Invitation Generator</h1>
+                <p class="header-subtitle">Create and manage personalized QR invitations</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <span class="stat-number" id="totalGuests">0</span>
+                        <span class="stat-label">Total Guests</span>
+                    </div>
+                </div>
+            </div>
+        </header>
 
-        <div class="qr-wrapper">
-            <div id="qr"></div>
+        <div class="dashboard-content">
+            <!-- Left Panel - Preview & Actions -->
+            <div class="left-panel">
+                <div class="card preview-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-eye"></i> Invitation Preview</h2>
+                        <div class="preview-controls">
+                            <span class="preview-size">857 × 450px</span>
+                            <button class="btn-icon" title="Refresh Preview" onclick="refreshPreview()">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="preview-container">
+                        <div class="preview-frame">
+                            <!-- Original invitation structure preserved -->
+                            <div id="capture" class="invitation">
+                                <div class="invitation-bg">
+                                    <div class="guest-name" id="guestName">
+                                        <span class="guest-text">សាកល្បង</span>
+                                    </div>
+                                    <div class="qr-wrapper">
+                                        <div id="qr"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="preview-info">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">Current Guest:</span>
+                                    <span class="info-value" id="currentGuestName">សាកល្បង (Test)</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Guest ID:</span>
+                                    <span class="info-value" id="currentGuestId">#001</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">QR Position:</span>
+                                    <span class="info-value">X: 503px, Y: 190px</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Current Index:</span>
+                                    <span class="info-value" id="currentIndex">0/0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary btn-action" onclick="downloadCurrent()">
+                            <i class="fas fa-download"></i> Download Current Preview
+                        </button>
+                        <button class="btn btn-secondary btn-action" id="downloadAllBtn" onclick="downloadAll()">
+                            <i class="fas fa-file-archive"></i> Download All Invitations (ZIP)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="card stats-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-chart-bar"></i> Generation Stats</h2>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-icon total">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-value" id="totalGuestsCount">0</span>
+                                <span class="stat-label">Total Guests</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon processed">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-value" id="processedCount">0</span>
+                                <span class="stat-label">Generated</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon pending">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-value" id="pendingCount">0</span>
+                                <span class="stat-label">Pending</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon size">
+                                <i class="fas fa-expand-alt"></i>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-value">857×450</span>
+                                <span class="stat-label">Image Size</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Guest List -->
+            <div class="right-panel">
+                <div class="card guests-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-list-alt"></i> Guest Management</h2>
+                        <div class="table-controls">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="searchGuests" placeholder="Search by guest name..."
+                                    onkeyup="filterGuests()">
+                            </div>
+                            <div class="view-controls">
+                                <button class="btn btn-outline" onclick="showAllGuests()">
+                                    <i class="fas fa-eye"></i> Show All
+                                </button>
+                                <button class="btn btn-outline" onclick="refreshGuests()">
+                                    <i class="fas fa-redo"></i> Refresh
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="guest-table">
+                            <thead>
+                                <tr>
+                                    <th class="col-no">#</th>
+                                    <th class="col-name">Guest Name</th>
+                                    <th class="col-status">Status</th>
+                                    <th class="col-actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="guestTableBody">
+                                <tr>
+                                    <td colspan="4" class="loading">
+                                        <div class="loading-content">
+                                            <i class="fas fa-spinner fa-spin"></i>
+                                            <span>Loading guest data...</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <div class="pagination-info">
+                            <span id="showingCount">0</span> of <span id="totalCountDisplay">0</span> guests shown
+                        </div>
+                        <div class="pagination-controls">
+                            <button class="btn-pagination" onclick="prevPage()" disabled id="prevPageBtn">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <div class="page-numbers">
+                                <span class="page-current" id="currentPage">1</span>
+                                <span class="page-total">of <span id="totalPages">1</span></span>
+                            </div>
+                            <button class="btn-pagination" onclick="nextPage()" disabled id="nextPageBtn">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
-    <button class="action-btn" onclick="downloadAll()">Generate QR as Zip</button>
+    <!-- Progress Modal -->
+    <div class="progress-modal" id="progressModal">
+        <div class="progress-content">
+            <div class="progress-header">
+                <i class="fas fa-qrcode"></i>
+                <h3 class="progress-title">Generating QR Invitations</h3>
+            </div>
+            <div class="progress-body">
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <p class="progress-text" id="progressText">Preparing to generate 0 invitations...</p>
+                <div class="progress-stats">
+                    <div class="progress-stat">
+                        <span class="stat-label">Completed:</span>
+                        <span class="stat-value" id="completedCount">0</span>
+                    </div>
+                    <div class="progress-stat">
+                        <span class="stat-label">Remaining:</span>
+                        <span class="stat-value" id="remainingCount">0</span>
+                    </div>
+                    <div class="progress-stat">
+                        <span class="stat-label">Progress:</span>
+                        <span class="stat-value" id="progressPercent">0%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-footer">
+                <small><i class="fas fa-info-circle"></i> Please don't close this window while processing</small>
+            </div>
+        </div>
+    </div>
 
-    <!-- REQUIRED LIBRARIES -->
     <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
@@ -27,6 +242,6 @@
     <!-- YOUR FILES -->
     <script src="js/config.js"></script>
     <script src="js/dashboard.min.js"></script>
-
 </body>
+
 </html>
