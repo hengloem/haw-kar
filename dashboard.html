@@ -1,247 +1,681 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>QR Invitation Admin Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QR Invitation Dashboard</title>
-    <link rel="stylesheet" href="css/dashboard.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-
-<body>
+  <body>
     <div class="dashboard-container">
-        <!-- Header -->
-        <header class="dashboard-header">
-            <div class="header-left">
-                <h1><i class="fas fa-qrcode"></i> QR Invitation Generator</h1>
-                <p class="header-subtitle">Create and manage personalized QR invitations</p>
-            </div>
-            <div class="header-stats">
-                <div class="stat-card">
-                    <i class="fas fa-users"></i>
-                    <div>
-                        <span class="stat-number" id="totalGuests">0</span>
-                        <span class="stat-label">Total Guests</span>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <div class="dashboard-content">
-            <!-- Left Panel - Preview & Actions -->
-            <div class="left-panel">
-                <div class="card preview-card">
-                    <div class="card-header">
-                        <h2><i class="fas fa-eye"></i> Invitation Preview</h2>
-                        <div class="preview-controls">
-                            <span class="preview-size">857 × 450px</span>
-                            <button class="btn-icon" title="Refresh Preview" onclick="refreshPreview()">
-                                <i class="fas fa-sync-alt"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="preview-container">
-                        <div class="preview-frame">
-                            <!-- Original invitation structure preserved -->
-                            <div id="capture" class="invitation">
-                                <div class="invitation-bg">
-                                    <div class="guest-name" id="guestName">
-                                        <span class="guest-text">សាកល្បង</span>
-                                    </div>
-                                    <div class="qr-wrapper">
-                                        <div id="qr"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="preview-info">
-                            <div class="info-grid">
-                                <div class="info-item">
-                                    <span class="info-label">Current Guest:</span>
-                                    <span class="info-value" id="currentGuestName">សាកល្បង (Test)</span>
-                                </div>
-                                <div class="info-item">
-                                    <span class="info-label">Guest ID:</span>
-                                    <span class="info-value" id="currentGuestId">#001</span>
-                                </div>
-                                <div class="info-item">
-                                    <span class="info-label">QR Position:</span>
-                                    <span class="info-value">X: 503px, Y: 190px</span>
-                                </div>
-                                <div class="info-item">
-                                    <span class="info-label">Current Index:</span>
-                                    <span class="info-value" id="currentIndex">0/0</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="action-buttons">
-                        <button class="btn btn-primary btn-action" onclick="downloadCurrent()">
-                            <i class="fas fa-download"></i> Download Current Preview
-                        </button>
-                        <button class="btn btn-secondary btn-action" id="downloadAllBtn" onclick="downloadAll()">
-                            <i class="fas fa-file-archive"></i> Download All Invitations (ZIP)
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Quick Stats -->
-                <div class="card stats-card">
-                    <div class="card-header">
-                        <h2><i class="fas fa-chart-bar"></i> Generation Stats</h2>
-                    </div>
-                    <div class="stats-grid">
-                        <div class="stat-item">
-                            <div class="stat-icon total">
-                                <i class="fas fa-users"></i>
-                            </div>
-                            <div class="stat-details">
-                                <span class="stat-value" id="totalGuestsCount">0</span>
-                                <span class="stat-label">Total Guests</span>
-                            </div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-icon processed">
-                                <i class="fas fa-check-circle"></i>
-                            </div>
-                            <div class="stat-details">
-                                <span class="stat-value" id="processedCount">0</span>
-                                <span class="stat-label">Generated</span>
-                            </div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-icon pending">
-                                <i class="fas fa-clock"></i>
-                            </div>
-                            <div class="stat-details">
-                                <span class="stat-value" id="pendingCount">0</span>
-                                <span class="stat-label">Pending</span>
-                            </div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-icon size">
-                                <i class="fas fa-expand-alt"></i>
-                            </div>
-                            <div class="stat-details">
-                                <span class="stat-value">857×450</span>
-                                <span class="stat-label">Image Size</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right Panel - Guest List -->
-            <div class="right-panel">
-                <div class="card guests-card">
-                    <div class="card-header">
-                        <h2><i class="fas fa-list-alt"></i> Guest Management</h2>
-                        <div class="table-controls">
-                            <div class="search-box">
-                                <i class="fas fa-search"></i>
-                                <input type="text" id="searchGuests" placeholder="Search by guest name..."
-                                    onkeyup="filterGuests()">
-                            </div>
-                            <div class="view-controls">
-                                <button class="btn btn-outline" onclick="showAllGuests()">
-                                    <i class="fas fa-eye"></i> Show All
-                                </button>
-                                <button class="btn btn-outline" onclick="refreshGuests()">
-                                    <i class="fas fa-redo"></i> Refresh
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="table-container">
-                        <table class="guest-table">
-                            <thead>
-                                <tr>
-                                    <th class="col-no">#</th>
-                                    <th class="col-name">Guest Name</th>
-                                    <th class="col-status">Status</th>
-                                    <th class="col-actions">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="guestTableBody">
-                                <tr>
-                                    <td colspan="4" class="loading">
-                                        <div class="loading-content">
-                                            <i class="fas fa-spinner fa-spin"></i>
-                                            <span>Loading guest data...</span>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div class="table-footer">
-                        <div class="pagination-info">
-                            <span id="showingCount">0</span> of <span id="totalCountDisplay">0</span> guests shown
-                        </div>
-                        <div class="pagination-controls">
-                            <button class="btn-pagination" onclick="prevPage()" disabled id="prevPageBtn">
-                                <i class="fas fa-chevron-left"></i>
-                            </button>
-                            <div class="page-numbers">
-                                <span class="page-current" id="currentPage">1</span>
-                                <span class="page-total">of <span id="totalPages">1</span></span>
-                            </div>
-                            <button class="btn-pagination" onclick="nextPage()" disabled id="nextPageBtn">
-                                <i class="fas fa-chevron-right"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <!-- Header -->
+      <header class="dashboard-header">
+        <div class="header-left">
+          <h1><i class="fas fa-qrcode"></i> QR Invitation Admin</h1>
+          <p class="header-subtitle">
+            Manage guests, messages & QR invitations
+          </p>
         </div>
+        <div class="header-stats">
+          <div class="stat-card">
+            <i class="fas fa-users"></i>
+            <div>
+              <span class="stat-number" id="totalGuests">0</span>
+              <span class="stat-label">Total Guests</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <span class="stat-number" id="processedCount">0</span>
+              <span class="stat-label">Generated</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-clock"></i>
+            <div>
+              <span class="stat-number" id="pendingCount">0</span>
+              <span class="stat-label">Pending</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <span class="stat-number" id="messageCount">0</span>
+              <span class="stat-label">With Messages</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-heart" style="color: #e63946"></i>
+            <div>
+              <span class="stat-number" id="wishCount">0</span>
+              <span class="stat-label">Wishes</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+        <!-- Left Panel - Preview & Actions -->
+        <div class="left-panel">
+          <!-- Preview Card -->
+          <div class="card preview-card">
+            <div class="card-header">
+              <h2><i class="fas fa-eye"></i> Invitation Preview</h2>
+              <div class="preview-controls">
+                <span class="preview-size">857 × 450px</span>
+                <button
+                  class="btn-icon"
+                  title="Refresh Preview"
+                  onclick="refreshPreview()"
+                >
+                  <i class="fas fa-sync-alt"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="preview-container">
+              <div class="preview-frame">
+                <div id="capture" class="invitation">
+                  <div class="guest-name" id="guestName">
+                    <span class="guest-text">សាកល្បង</span>
+                  </div>
+                  <div class="qr-wrapper">
+                    <div id="qr"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="preview-info">
+                <div class="info-grid">
+                  <div class="info-item">
+                    <span class="info-label">Current Guest:</span>
+                    <span class="info-value" id="currentGuestName"
+                      >សាកល្បង (Test)</span
+                    >
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">Guest ID:</span>
+                    <span class="info-value" id="currentGuestId">#001</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">Status:</span>
+                    <span class="info-value" id="currentGuestStatus">
+                      <span class="status-badge pending">Pending</span>
+                    </span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">RSVP:</span>
+                    <span class="info-value" id="currentGuestRSVP">
+                      <span class="rsvp-badge rsvp-pending"
+                        >មិនទាន់ឆ្លើយតប</span
+                      >
+                    </span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">Current Index:</span>
+                    <span class="info-value" id="currentIndex">0/0</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Admin Message Display -->
+              <div
+                class="guest-message-box"
+                id="guestMessageBox"
+                style="
+                  display: none;
+                  width: 100%;
+                  max-width: 857px;
+                  margin-top: 10px;
+                "
+              >
+                <div class="message-box-header">
+                  <span id="messageBoxLabel"
+                    ><i class="fas fa-comment"></i> Admin Message</span
+                  >
+                  <button class="btn-sm btn-edit" onclick="editGuestMessage()">
+                    <i class="fas fa-edit"></i> Edit
+                  </button>
+                </div>
+                <div class="message-box-content">
+                  <p id="guestMessageText">No message</p>
+                </div>
+              </div>
+
+              <!-- Guest Wish Display -->
+              <div
+                class="guest-wish-box"
+                id="guestWishBox"
+                style="
+                  display: none;
+                  width: 100%;
+                  max-width: 857px;
+                  margin-top: 10px;
+                "
+              >
+                <div class="wish-box-header">
+                  <span
+                    ><i class="fas fa-heart" style="color: #e63946"></i> 💝
+                    Guest Wish to the Couple</span
+                  >
+                </div>
+                <div class="wish-box-content">
+                  <p id="guestWishText">No wish yet</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-buttons">
+              <button
+                class="btn btn-primary btn-action"
+                onclick="downloadCurrent()"
+              >
+                <i class="fas fa-download"></i> Download Current
+              </button>
+              <button
+                class="btn btn-secondary btn-action"
+                id="downloadAllBtn"
+                onclick="downloadAll()"
+              >
+                <i class="fas fa-file-archive"></i> Download All (ZIP)
+              </button>
+            </div>
+          </div>
+
+          <!-- Message Management Card -->
+          <div class="card message-management-card">
+            <div class="card-header">
+              <h2><i class="fas fa-envelope"></i> Message Management</h2>
+              <div class="preview-controls">
+                <button
+                  class="btn btn-outline btn-sm"
+                  onclick="loadDefaultMessage()"
+                >
+                  <i class="fas fa-undo"></i> Load Default
+                </button>
+              </div>
+            </div>
+            <div class="message-management-body">
+              <div class="message-toolbar">
+                <div class="message-actions">
+                  <button
+                    class="btn btn-secondary btn-sm"
+                    onclick="copyMessageToAll()"
+                  >
+                    <i class="fas fa-copy"></i> Copy to All
+                  </button>
+                  <button
+                    class="btn btn-primary btn-sm"
+                    onclick="copyMessageToSelected()"
+                  >
+                    <i class="fas fa-check-double"></i> Copy to Selected
+                  </button>
+                  <button
+                    class="btn btn-outline btn-sm"
+                    onclick="clearSelectedMessages()"
+                  >
+                    <i class="fas fa-eraser"></i> Clear Selected
+                  </button>
+                  <button
+                    class="btn btn-success btn-sm"
+                    onclick="generateAndCopySelectedMessages()"
+                  >
+                    <i class="fas fa-paper-plane"></i> Copy Selected Messages
+                  </button>
+                </div>
+                <div class="message-stats">
+                  <span id="selectedCount">0</span> guests selected
+                </div>
+              </div>
+              <div class="message-editor">
+                <label>Default Message Template:</label>
+                <textarea
+                  id="defaultMessageTemplate"
+                  rows="8"
+                  placeholder="Enter default message template..."
+                ></textarea>
+                <div class="message-placeholders">
+                  <small
+                    ><i class="fas fa-info-circle"></i> Available placeholders:
+                    <code>{title}</code> <code>{name}</code>
+                    <code>{gid}</code></small
+                  >
+                  <button
+                    class="btn btn-outline btn-sm"
+                    onclick="saveDefaultMessage()"
+                  >
+                    <i class="fas fa-save"></i> Save Template
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="card stats-card">
+            <div class="card-header">
+              <h2><i class="fas fa-chart-bar"></i> Generation Stats</h2>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-icon total">
+                  <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-details">
+                  <span class="stat-value" id="totalGuestsCount">0</span>
+                  <span class="stat-label">Total Guests</span>
+                </div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-icon processed">
+                  <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-details">
+                  <span class="stat-value" id="processedCount2">0</span>
+                  <span class="stat-label">Generated</span>
+                </div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-icon pending">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-details">
+                  <span class="stat-value" id="pendingCount2">0</span>
+                  <span class="stat-label">Pending</span>
+                </div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-icon size">
+                  <i class="fas fa-expand-alt"></i>
+                </div>
+                <div class="stat-details">
+                  <span class="stat-value">857×450</span>
+                  <span class="stat-label">Image Size</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RSVP Stats -->
+          <div class="card stats-card">
+            <div class="card-header">
+              <h2><i class="fas fa-clipboard-list"></i> RSVP Stats</h2>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div
+                  class="stat-icon"
+                  style="background: rgba(34, 197, 94, 0.1); color: #22c55e"
+                >
+                  <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-details">
+                  <span class="stat-value" id="rsvpYesCount">0</span>
+                  <span class="stat-label">Will Attend</span>
+                </div>
+              </div>
+              <div class="stat-item">
+                <div
+                  class="stat-icon"
+                  style="background: rgba(239, 68, 68, 0.1); color: #ef4444"
+                >
+                  <i class="fas fa-times-circle"></i>
+                </div>
+                <div class="stat-details">
+                  <span class="stat-value" id="rsvpNoCount">0</span>
+                  <span class="stat-label">Won't Attend</span>
+                </div>
+              </div>
+              <div class="stat-item">
+                <div
+                  class="stat-icon"
+                  style="background: rgba(245, 158, 11, 0.1); color: #f59e0b"
+                >
+                  <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-details">
+                  <span class="stat-value" id="rsvpPendingCount">0</span>
+                  <span class="stat-label">Pending</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Panel - Guest List -->
+        <div class="right-panel">
+          <div class="card guests-card">
+            <div class="card-header">
+              <h2><i class="fas fa-list-alt"></i> Guest Management</h2>
+              <div class="table-controls">
+                <div class="search-box">
+                  <i class="fas fa-search"></i>
+                  <input
+                    type="text"
+                    id="searchGuests"
+                    placeholder="Search by guest name..."
+                    onkeyup="filterGuests()"
+                  />
+                </div>
+                <div class="view-controls">
+                  <button class="btn btn-outline" onclick="showAllGuests()">
+                    <i class="fas fa-eye"></i> Show All
+                  </button>
+                  <button class="btn btn-outline" onclick="refreshGuests()">
+                    <i class="fas fa-redo"></i> Refresh
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-container">
+              <table class="guest-table">
+                <thead>
+                  <tr>
+                    <th class="col-select">
+                      <input
+                        type="checkbox"
+                        id="selectAll"
+                        onchange="toggleSelectAll()"
+                      />
+                    </th>
+                    <th class="col-no">#</th>
+                    <th class="col-name">Guest Name</th>
+                    <th class="col-status">QR Status</th>
+                    <th class="col-rsvp">RSVP</th>
+                    <th class="col-message">📨 Admin Msg</th>
+                    <th class="col-wish">💝 Wish</th>
+                    <th class="col-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="guestTableBody">
+                  <tr>
+                    <td colspan="8" class="loading">
+                      <div class="loading-content">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <span>Loading guest data...</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-footer">
+              <div class="pagination-info">
+                <span id="showingCount">0</span> of
+                <span id="totalCountDisplay">0</span> guests shown
+              </div>
+              <div class="pagination-controls">
+                <button
+                  class="btn-pagination"
+                  onclick="prevPage()"
+                  disabled
+                  id="prevPageBtn"
+                >
+                  <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="page-numbers">
+                  <span class="page-current" id="currentPage">1</span>
+                  <span class="page-total"
+                    >of <span id="totalPages">1</span></span
+                  >
+                </div>
+                <button
+                  class="btn-pagination"
+                  onclick="nextPage()"
+                  disabled
+                  id="nextPageBtn"
+                >
+                  <i class="fas fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Message Modal -->
+    <div class="modal" id="editMessageModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="editMessageModalLabel">
+            <i class="fas fa-edit"></i> Edit Admin Message
+          </h3>
+          <button class="modal-close" onclick="closeEditMessage()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Guest: <strong id="editGuestName"></strong></label>
+          </div>
+          <div class="form-group">
+            <label id="editMessageLabel">Message:</label>
+            <textarea
+              id="editMessageText"
+              rows="6"
+              placeholder="Enter message for this guest..."
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <small id="editMessageHint"
+              ><i class="fas fa-info-circle"></i> Use <code>{title}</code>,
+              <code>{name}</code>, <code>{gid}</code> placeholders</small
+            >
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="closeEditMessage()">
+            Cancel
+          </button>
+          <button
+            class="btn btn-primary"
+            id="saveMessageBtn"
+            onclick="saveGuestMessage()"
+          >
+            <i class="fas fa-save"></i> Save Message
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message Generator Modal (Single, Corrected) -->
+    <div class="modal" id="messageGeneratorModal">
+      <div class="modal-content" style="max-width: 700px">
+        <div class="modal-header">
+          <h3>
+            <i class="fas fa-paper-plane"></i> Generate Message for
+            <span id="messageGeneratorGuestName"></span>
+          </h3>
+          <button class="modal-close" onclick="closeMessageGenerator()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label
+              ><i class="fas fa-file-alt"></i> Full Message (With RSVP & PAX
+              Details):</label
+            >
+            <textarea
+              id="generatedFullMessage"
+              rows="8"
+              readonly
+              style="background: #f8fafc; cursor: default"
+            ></textarea>
+            <div
+              style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap"
+            >
+              <button
+                class="btn btn-primary btn-sm"
+                onclick="copyGeneratedMessage('full')"
+              >
+                <i class="fas fa-copy"></i> Copy Full
+              </button>
+              <button
+                class="btn btn-success btn-sm"
+                onclick="saveGeneratedMessageToSheet('full')"
+              >
+                <i class="fas fa-save"></i> Save to Sheet
+              </button>
+              <button
+                class="btn btn-secondary btn-sm"
+                onclick="
+                  copyGeneratedMessage('full');
+                  saveGeneratedMessageToSheet('full');
+                "
+              >
+                <i class="fas fa-check-double"></i> Copy & Save
+              </button>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top: 15px">
+            <label
+              ><i class="fas fa-share-alt"></i> Short Message (For Social
+              Media):</label
+            >
+            <textarea
+              id="generatedShortMessage"
+              rows="4"
+              readonly
+              style="background: #f8fafc; cursor: default"
+            ></textarea>
+            <div
+              style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap"
+            >
+              <button
+                class="btn btn-primary btn-sm"
+                onclick="copyGeneratedMessage('short')"
+              >
+                <i class="fas fa-copy"></i> Copy Short
+              </button>
+              <button
+                class="btn btn-success btn-sm"
+                onclick="saveGeneratedMessageToSheet('short')"
+              >
+                <i class="fas fa-save"></i> Save to Sheet
+              </button>
+              <button
+                class="btn btn-secondary btn-sm"
+                onclick="
+                  copyGeneratedMessage('short');
+                  saveGeneratedMessageToSheet('short');
+                "
+              >
+                <i class="fas fa-check-double"></i> Copy & Save
+              </button>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top: 15px">
+            <small
+              ><i class="fas fa-info-circle"></i> The message is personalized
+              with guest's name, RSVP status, and PAX count. Copy and paste to
+              send via Telegram, Facebook, WhatsApp, or any other
+              platform.</small
+            >
+          </div>
+          <div
+            class="form-group"
+            style="
+              margin-top: 10px;
+              padding: 10px;
+              background: #f0fdf4;
+              border-radius: 8px;
+              border: 1px solid #bbf7d0;
+            "
+          >
+            <small
+              ><i class="fas fa-database" style="color: #16a34a"></i>
+              <strong>Saved to Google Sheet:</strong> When you click "Save to
+              Sheet" or "Copy & Save", the message is automatically stored in
+              the guest's row (Column K - message). You can also edit directly
+              in the sheet.</small
+            >
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="closeMessageGenerator()">
+            Close
+          </button>
+          <button
+            class="btn btn-success"
+            onclick="
+              copyGeneratedMessage('full');
+              saveGeneratedMessageToSheet('full');
+            "
+          >
+            <i class="fas fa-check-double"></i> Copy & Save Full
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="
+              copyGeneratedMessage('short');
+              saveGeneratedMessageToSheet('short');
+            "
+          >
+            <i class="fas fa-check-double"></i> Copy & Save Short
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- Progress Modal -->
     <div class="progress-modal" id="progressModal">
-        <div class="progress-content">
-            <div class="progress-header">
-                <i class="fas fa-qrcode"></i>
-                <h3 class="progress-title">Generating QR Invitations</h3>
-            </div>
-            <div class="progress-body">
-                <div class="progress-bar-container">
-                    <div class="progress-bar" id="progressBar"></div>
-                </div>
-                <p class="progress-text" id="progressText">Preparing to generate 0 invitations...</p>
-                <div class="progress-stats">
-                    <div class="progress-stat">
-                        <span class="stat-label">Completed:</span>
-                        <span class="stat-value" id="completedCount">0</span>
-                    </div>
-                    <div class="progress-stat">
-                        <span class="stat-label">Remaining:</span>
-                        <span class="stat-value" id="remainingCount">0</span>
-                    </div>
-                    <div class="progress-stat">
-                        <span class="stat-label">Progress:</span>
-                        <span class="stat-value" id="progressPercent">0%</span>
-                    </div>
-                </div>
-            </div>
-            <div class="progress-footer">
-                <small><i class="fas fa-info-circle"></i> Please don't close this window while processing</small>
-            </div>
+      <div class="progress-content">
+        <div class="progress-header">
+          <i class="fas fa-qrcode"></i>
+          <h3 class="progress-title">Generating QR Invitations</h3>
         </div>
+        <div class="progress-body">
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <p class="progress-text" id="progressText">
+            Preparing to generate 0 invitations...
+          </p>
+          <div class="progress-stats">
+            <div class="progress-stat">
+              <span class="stat-label">Completed:</span>
+              <span class="stat-value" id="completedCount">0</span>
+            </div>
+            <div class="progress-stat">
+              <span class="stat-label">Remaining:</span>
+              <span class="stat-value" id="remainingCount">0</span>
+            </div>
+            <div class="progress-stat">
+              <span class="stat-label">Progress:</span>
+              <span class="stat-value" id="progressPercent">0%</span>
+            </div>
+          </div>
+        </div>
+        <div class="progress-footer">
+          <small
+            ><i class="fas fa-info-circle"></i> Please don't close this window
+            while processing</small
+          >
+        </div>
+      </div>
     </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 
-    <!-- YOUR FILES -->
     <script src="js/config.js"></script>
     <script src="js/dashboard.min.js"></script>
-</body>
-
+  </body>
 </html>
