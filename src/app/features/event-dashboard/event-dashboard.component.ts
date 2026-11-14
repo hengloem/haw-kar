@@ -476,11 +476,11 @@ import { Guest } from '../../core/models/guest.model';
       <div class="quick-nav-panel glass-card">
         <h3><i class="fa-solid fa-compass gold-icon"></i> {{ 'edash.quick_actions' | translate }}</h3>
         <div class="quick-links-grid">
-          <a [routerLink]="['/plans', planId(), 'guests']" class="quick-link-item">
-            <div class="q-icon blue"><i class="fa-solid fa-qrcode"></i></div>
+          <a [routerLink]="['/plans', planId(), 'planning']" class="quick-link-item">
+            <div class="q-icon purple"><i class="fa-solid fa-calendar-check"></i></div>
             <div class="q-text">
-              <strong>{{ 'nav.guests' | translate }}</strong>
-              <small>{{ 'dash.subtitle' | translate }}</small>
+              <strong>{{ 'nav.planning' | translate }}</strong>
+              <small>{{ 'plan.subtitle' | translate }}</small>
             </div>
           </a>
 
@@ -492,6 +492,30 @@ import { Guest } from '../../core/models/guest.model';
             </div>
           </a>
 
+          <a [routerLink]="['/plans', planId(), 'template']" class="quick-link-item">
+            <div class="q-icon blue"><i class="fa-solid fa-palette"></i></div>
+            <div class="q-text">
+              <strong>{{ 'nav.template' | translate }}</strong>
+              <small>{{ 'edash.live_invitation_desc' | translate }}</small>
+            </div>
+          </a>
+
+          <a [routerLink]="['/plans', planId(), 'guests']" class="quick-link-item">
+            <div class="q-icon blue"><i class="fa-solid fa-users"></i></div>
+            <div class="q-text">
+              <strong>{{ 'nav.guests' | translate }}</strong>
+              <small>{{ 'dash.subtitle' | translate }}</small>
+            </div>
+          </a>
+
+          <a [routerLink]="['/plans', planId(), 'wishes']" class="quick-link-item">
+            <div class="q-icon red"><i class="fa-solid fa-heart"></i></div>
+            <div class="q-text">
+              <strong>{{ 'nav.wishes' | translate }}</strong>
+              <small>{{ 'wish.subtitle' | translate }}</small>
+            </div>
+          </a>
+
           <a [routerLink]="['/plans', planId(), 'gifts']" class="quick-link-item">
             <div class="q-icon green"><i class="fa-solid fa-gift"></i></div>
             <div class="q-text">
@@ -500,24 +524,8 @@ import { Guest } from '../../core/models/guest.model';
             </div>
           </a>
 
-          <a [routerLink]="['/plans', planId(), 'planning']" class="quick-link-item">
-            <div class="q-icon purple"><i class="fa-solid fa-calendar-check"></i></div>
-            <div class="q-text">
-              <strong>{{ 'nav.planning' | translate }}</strong>
-              <small>{{ 'plan.subtitle' | translate }}</small>
-            </div>
-          </a>
-
-          <a [routerLink]="['/plans', planId(), 'wishes']" class="quick-link-item">
-            <div class="q-icon red"><i class="fa-solid fa-heart"></i></div>
-            <div class="q-text">
-              <strong>{{ 'wish.title' | translate }}</strong>
-              <small>{{ 'wish.subtitle' | translate }}</small>
-            </div>
-          </a>
-
           <a [routerLink]="['/plans', planId(), 'invitation']" target="_blank" class="quick-link-item highlight">
-            <div class="q-icon gold"><i class="fa-solid fa-envelope-open-text"></i></div>
+            <div class="q-icon gold"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
             <div class="q-text">
               <strong>{{ 'nav.invitation' | translate }}</strong>
               <small>{{ 'common.preview' | translate }}</small>
@@ -1405,7 +1413,7 @@ import { Guest } from '../../core/models/guest.model';
 
     .quick-links-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
       gap: 12px;
     }
 

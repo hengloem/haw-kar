@@ -94,10 +94,10 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
 
       <!-- Navigation Menu List -->
       <nav class="sidebar-nav-container">
-        <!-- Section: Event Management -->
+        <!-- Section 1: Overview & Foundation -->
         <div class="nav-group">
           @if (!collapsed()) {
-            <span class="group-label">{{ 'nav.group_management' | translate }}</span>
+            <span class="group-label">{{ 'nav.group_plan_budget' | translate }}</span>
           }
 
           <a
@@ -115,15 +115,15 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
           </a>
 
           <a
-            [routerLink]="['/plans', planId(), 'guests']"
+            [routerLink]="['/plans', planId(), 'planning']"
             routerLinkActive="active"
             class="sidebar-nav-link"
             (click)="onNavClick()"
-            [title]="collapsed() ? ('nav.guests' | translate) : ''"
+            [title]="collapsed() ? ('nav.planning' | translate) : ''"
           >
-            <div class="nav-icon"><i class="fa-solid fa-qrcode"></i></div>
+            <div class="nav-icon"><i class="fa-solid fa-calendar-check"></i></div>
             @if (!collapsed()) {
-              <span class="nav-label">{{ 'nav.guests' | translate }}</span>
+              <span class="nav-label">{{ 'nav.planning' | translate }}</span>
             }
           </a>
 
@@ -139,32 +139,15 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
               <span class="nav-label">{{ 'nav.budget' | translate }}</span>
             }
           </a>
+        </div>
 
-          <a
-            [routerLink]="['/plans', planId(), 'gifts']"
-            routerLinkActive="active"
-            class="sidebar-nav-link"
-            (click)="onNavClick()"
-            [title]="collapsed() ? ('nav.gifts' | translate) : ''"
-          >
-            <div class="nav-icon"><i class="fa-solid fa-gift"></i></div>
-            @if (!collapsed()) {
-              <span class="nav-label">{{ 'nav.gifts' | translate }}</span>
-            }
-          </a>
+        <div class="nav-divider"></div>
 
-          <a
-            [routerLink]="['/plans', planId(), 'planning']"
-            routerLinkActive="active"
-            class="sidebar-nav-link"
-            (click)="onNavClick()"
-            [title]="collapsed() ? ('nav.planning' | translate) : ''"
-          >
-            <div class="nav-icon"><i class="fa-solid fa-calendar-check"></i></div>
-            @if (!collapsed()) {
-              <span class="nav-label">{{ 'nav.planning' | translate }}</span>
-            }
-          </a>
+        <!-- Section 2: Digital Invitation & Design -->
+        <div class="nav-group">
+          @if (!collapsed()) {
+            <span class="group-label">{{ 'nav.group_invitation' | translate }}</span>
+          }
 
           <a
             [routerLink]="['/plans', planId(), 'template']"
@@ -180,19 +163,6 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
           </a>
 
           <a
-            [routerLink]="['/plans', planId(), 'wishes']"
-            routerLinkActive="active"
-            class="sidebar-nav-link"
-            (click)="onNavClick()"
-            [title]="collapsed() ? ('wish.title' | translate) : ''"
-          >
-            <div class="nav-icon"><i class="fa-solid fa-heart"></i></div>
-            @if (!collapsed()) {
-              <span class="nav-label">{{ 'wish.title' | translate }}</span>
-            }
-          </a>
-
-          <a
             [routerLink]="['/plans', planId(), 'invitation']"
             target="_blank"
             class="sidebar-nav-link live-invitation-link"
@@ -202,6 +172,54 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
             @if (!collapsed()) {
               <span class="nav-label">{{ 'nav.invitation' | translate }}</span>
               <span class="live-pill">{{ 'nav.live_badge' | translate }}</span>
+            }
+          </a>
+        </div>
+
+        <div class="nav-divider"></div>
+
+        <!-- Section 3: Guests, Reception & Event Day -->
+        <div class="nav-group">
+          @if (!collapsed()) {
+            <span class="group-label">{{ 'nav.group_guests' | translate }}</span>
+          }
+
+          <a
+            [routerLink]="['/plans', planId(), 'guests']"
+            routerLinkActive="active"
+            class="sidebar-nav-link"
+            (click)="onNavClick()"
+            [title]="collapsed() ? ('nav.guests' | translate) : ''"
+          >
+            <div class="nav-icon"><i class="fa-solid fa-users"></i></div>
+            @if (!collapsed()) {
+              <span class="nav-label">{{ 'nav.guests' | translate }}</span>
+            }
+          </a>
+
+          <a
+            [routerLink]="['/plans', planId(), 'wishes']"
+            routerLinkActive="active"
+            class="sidebar-nav-link"
+            (click)="onNavClick()"
+            [title]="collapsed() ? ('nav.wishes' | translate) : ''"
+          >
+            <div class="nav-icon"><i class="fa-solid fa-heart"></i></div>
+            @if (!collapsed()) {
+              <span class="nav-label">{{ 'nav.wishes' | translate }}</span>
+            }
+          </a>
+
+          <a
+            [routerLink]="['/plans', planId(), 'gifts']"
+            routerLinkActive="active"
+            class="sidebar-nav-link"
+            (click)="onNavClick()"
+            [title]="collapsed() ? ('nav.gifts' | translate) : ''"
+          >
+            <div class="nav-icon"><i class="fa-solid fa-gift"></i></div>
+            @if (!collapsed()) {
+              <span class="nav-label">{{ 'nav.gifts' | translate }}</span>
             }
           </a>
         </div>
