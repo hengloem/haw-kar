@@ -1,4 +1,67 @@
-<app-navbar></app-navbar>
-<main class="app-main-content">
-  <router-outlet></router-outlet>
-</main>
+@if (isInvitationPage()) {
+  <!-- Standalone Fullscreen Public Invitation for Guests -->
+  <main class="invitation-fullscreen-outlet">
+    <router-outlet></router-outlet>
+  </main>
+} @else {
+  <!-- Left-and-Right Split Layout for Event Management Suite -->
+  <div class="app-layout" [class.sidebar-collapsed]="isSidebarCollapsed()">
+    <!-- Mobile Top Navigation Header (< 1024px) -->
+    <header class="mobile-top-header no-print">
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        (click)="toggleSidebarMobile()"
+        aria-label="Toggle menu"
+      >
+        <i class="fa-solid" [ngClass]="isSidebarMobileOpen() ? 'fa-xmark' : 'fa-bars'"></i>
+      </button>
+
+      <div class="mobile-brand-title">
+        <i class="fa-solid fa-ring text-gold"></i>
+        <span>{{ activePlan().groomName }} &amp; {{ activePlan().brideName }}</span>
+      </div>
+
+      <div class="mobile-header-actions">
+        <button
+          type="button"
+          class="mobile-lang-pill"
+          (click)="translationService.toggleLanguage()"
+        >
+          {{ translationService.isKhmer() ? '🇰🇭' : '🇬🇧' }}
+        </button>
+        <a
+          [routerLink]="['/plans', planId(), 'invitation']"
+          target="_blank"
+          class="mobile-preview-btn"
+          title="Preview Live Invitation"
+        >
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </header>
+
+    <!-- Left Sidebar Navigation Menu -->
+    <aside
+      class="app-sidebar-left no-print"
+      [class.mobile-open]="isSidebarMobileOpen()"
+      [class.collapsed]="isSidebarCollapsed()"
+    >
+      <app-sidebar
+        [collapsed]="isSidebarCollapsed()"
+        (toggleCollapse)="toggleSidebarCollapse()"
+        (navigateAction)="closeSidebarMobile()"
+      ></app-sidebar>
+    </aside>
+
+    <!-- Mobile Drawer Backdrop Overlay -->
+    @if (isSidebarMobileOpen()) {
+      <div class="sidebar-backdrop no-print" (click)="closeSidebarMobile()"></div>
+    }
+
+    <!-- Right Main Content Area -->
+    <main class="app-main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+}
