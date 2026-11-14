@@ -13,6 +13,7 @@ export interface Guest {
   generated?: boolean;
   timestamp?: string;
   tableId?: string;
+  side?: 'groom' | 'bride' | string;
 }
 
 export interface AddGuestPayload {
