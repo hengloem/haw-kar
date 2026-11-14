@@ -3,54 +3,55 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GasApiService } from '../../core/services/gas-api.service';
 import { QrGeneratorService, BatchProgress } from '../../core/services/qr-generator.service';
+import { TranslationService, TranslatePipe } from '../../core/services/translation.service';
 import { Guest } from '../../core/models/guest.model';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   template: `
     <div class="dashboard-page">
       <!-- Dashboard Header -->
       <div class="dash-header">
         <div class="header-left">
-          <h1><i class="fa-solid fa-qrcode gold-icon"></i> ផ្ទាំងគ្រប់គ្រង &amp; បង្កើត QR លិខិតអញ្ជើញ</h1>
-          <p class="subtitle">គ្រប់គ្រងបញ្ជីភ្ញៀវកិត្តិយស និងបង្កើតកាតអញ្ជើញ QR</p>
+          <h1><i class="fa-solid fa-qrcode gold-icon"></i> {{ 'dash.title' | translate }}</h1>
+          <p class="subtitle">{{ 'dash.subtitle' | translate }}</p>
         </div>
         <div class="header-stats">
           <div class="stat-pill">
             <i class="fa-solid fa-users"></i>
             <div>
               <span class="pill-number">{{ guests().length }}</span>
-              <span class="pill-label">ភ្ញៀវសរុប</span>
+              <span class="pill-label">{{ 'dash.total_guests' | translate }}</span>
             </div>
           </div>
           <div class="stat-pill">
             <i class="fa-solid fa-circle-check text-green"></i>
             <div>
               <span class="pill-number">{{ processedCount() }}</span>
-              <span class="pill-label">បានបង្កើត QR</span>
+              <span class="pill-label">{{ 'dash.qr_generated' | translate }}</span>
             </div>
           </div>
           <div class="stat-pill">
             <i class="fa-solid fa-clock text-amber"></i>
             <div>
               <span class="pill-number">{{ pendingCount() }}</span>
-              <span class="pill-label">មិនទាន់បង្កើត</span>
+              <span class="pill-label">{{ 'dash.qr_pending' | translate }}</span>
             </div>
           </div>
           <div class="stat-pill">
             <i class="fa-solid fa-envelope text-blue"></i>
             <div>
               <span class="pill-number">{{ messageCount() }}</span>
-              <span class="pill-label">មានសារ</span>
+              <span class="pill-label">{{ 'dash.has_message' | translate }}</span>
             </div>
           </div>
           <div class="stat-pill">
             <i class="fa-solid fa-heart text-red"></i>
             <div>
               <span class="pill-number">{{ wishCount() }}</span>
-              <span class="pill-label">សារជូនពរ</span>
+              <span class="pill-label">{{ 'dash.wishes_count' | translate }}</span>
             </div>
           </div>
         </div>
@@ -63,7 +64,7 @@ import { Guest } from '../../core/models/guest.model';
           <!-- Live Preview Card -->
           <div class="preview-card glass-card">
             <div class="panel-header">
-              <h2><i class="fa-solid fa-eye gold-icon"></i> មើលគំរូលិខិត (Invitation Preview)</h2>
+              <h2><i class="fa-solid fa-eye gold-icon"></i> {{ 'dash.preview_title' | translate }}</h2>
               <span class="dim-badge">857 × 450px</span>
             </div>
 
@@ -82,21 +83,21 @@ import { Guest } from '../../core/models/guest.model';
             <!-- Current Guest Meta Info -->
             <div class="current-meta-grid">
               <div class="meta-item">
-                <span class="meta-label">ភ្ញៀវបច្ចុប្បន្ន៖</span>
+                <span class="meta-label">{{ 'dash.current_guest' | translate }}</span>
                 <strong class="meta-val">{{ currentGuestName() }}</strong>
               </div>
               <div class="meta-item">
-                <span class="meta-label">លេខសម្គាល់៖</span>
+                <span class="meta-label">{{ 'dash.guest_id' | translate }}</span>
                 <span class="meta-val">#{{ currentGuest() ? currentGuest()!.gid : '—' }}</span>
               </div>
               <div class="meta-item">
-                <span class="meta-label">ស្ថានភាព RSVP៖</span>
+                <span class="meta-label">{{ 'dash.rsvp_status' | translate }}</span>
                 <span class="badge" [ngClass]="getRSVPClass(currentGuest() ? currentGuest()!.rsvp : '')">
                   {{ getRSVPText(currentGuest() ? currentGuest()!.rsvp : '') }}
                 </span>
               </div>
               <div class="meta-item">
-                <span class="meta-label">លំដាប់៖</span>
+                <span class="meta-label">{{ 'dash.order_label' | translate }}</span>
                 <span class="meta-val">{{ currentIndex() + 1 }} / {{ guests().length }}</span>
               </div>
             </div>
@@ -104,10 +105,10 @@ import { Guest } from '../../core/models/guest.model';
             <!-- Action Buttons -->
             <div class="panel-actions-row">
               <button class="btn btn-primary" (click)="downloadCurrent()" [disabled]="isDownloading() || !currentGuest()">
-                <i class="fa-solid fa-download"></i> ទាញយកបច្ចុប្បន្ន (PNG)
+                <i class="fa-solid fa-download"></i> {{ 'dash.download_png' | translate }}
               </button>
               <button class="btn btn-secondary" (click)="downloadAll()" [disabled]="isDownloading() || guests().length === 0">
-                <i class="fa-solid fa-file-zipper"></i> ទាញយកទាំងអស់ (ZIP)
+                <i class="fa-solid fa-file-zipper"></i> {{ 'dash.download_zip' | translate }}
               </button>
             </div>
           </div>
@@ -115,27 +116,27 @@ import { Guest } from '../../core/models/guest.model';
           <!-- Message Template Editor -->
           <div class="template-card glass-card">
             <div class="panel-header">
-              <h2><i class="fa-solid fa-envelope-open-text gold-icon"></i> ទម្រង់សារស្វ័យប្រវត្តិ (Message Template)</h2>
+              <h2><i class="fa-solid fa-envelope-open-text gold-icon"></i> {{ 'dash.template_title' | translate }}</h2>
             </div>
             <div class="template-body">
               <div class="template-toolbar">
                 <button class="btn btn-sm btn-outline" (click)="copyMessageToSelected()" [disabled]="selectedGuests().size === 0">
-                  <i class="fa-solid fa-copy"></i> ចម្លងសម្រាប់អ្នកបានជ្រើស ({{ selectedGuests().size }})
+                  <i class="fa-solid fa-copy"></i> {{ 'dash.copy_selected' | translate }} ({{ selectedGuests().size }})
                 </button>
                 <button class="btn btn-sm btn-primary" (click)="syncMessagesToSheet()" [disabled]="selectedGuests().size === 0">
-                  <i class="fa-solid fa-cloud-arrow-up"></i> រក្សាទុកក្នុង Sheet ({{ selectedGuests().size }})
+                  <i class="fa-solid fa-cloud-arrow-up"></i> {{ 'dash.save_to_sheet' | translate }} ({{ selectedGuests().size }})
                 </button>
                 <button class="btn btn-sm btn-secondary" (click)="loadDefaultTemplate()">
-                  <i class="fa-solid fa-rotate-left"></i> ផ្ទុកទម្រង់ដើម
+                  <i class="fa-solid fa-rotate-left"></i> {{ 'dash.load_default' | translate }}
                 </button>
               </div>
-              <textarea [(ngModel)]="messageTemplate" rows="6" class="template-textarea" placeholder="បញ្ចូលទម្រង់សារផ្ញើជូនភ្ញៀវ..."></textarea>
+              <textarea [(ngModel)]="messageTemplate" rows="6" class="template-textarea" [placeholder]="'dash.template_ph' | translate"></textarea>
               <div class="template-footer">
                 <small class="hint-text">
-                  <i class="fa-solid fa-circle-info"></i> ប្លុកដែលអាចប្រើបាន៖ <code>{{ '{title}' }}</code>, <code>{{ '{name}' }}</code>, <code>{{ '{gid}' }}</code>
+                  <i class="fa-solid fa-circle-info"></i> {{ 'dash.template_hint' | translate }} <code>{{ '{title}' }}</code>, <code>{{ '{name}' }}</code>, <code>{{ '{gid}' }}</code>
                 </small>
                 <button class="btn btn-sm btn-primary" (click)="saveTemplateToSheet()">
-                  <i class="fa-solid fa-floppy-disk"></i> រក្សាទុក
+                  <i class="fa-solid fa-floppy-disk"></i> {{ 'common.save' | translate }}
                 </button>
               </div>
             </div>
@@ -148,14 +149,14 @@ import { Guest } from '../../core/models/guest.model';
             <div class="table-top-bar">
               <div class="search-input-wrapper">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" [(ngModel)]="searchTerm" placeholder="ស្វែងរកតាមឈ្មោះភ្ញៀវ..." (keyup)="onSearchChange()" />
+                <input type="text" [(ngModel)]="searchTerm" [placeholder]="'dash.search_ph' | translate" (keyup)="onSearchChange()" />
               </div>
               <div class="top-controls">
                 <button class="btn btn-sm btn-primary" (click)="openAddGuestModal()">
-                  <i class="fa-solid fa-user-plus"></i> បន្ថែមភ្ញៀវថ្មី
+                  <i class="fa-solid fa-user-plus"></i> {{ 'dash.add_guest' | translate }}
                 </button>
                 <button class="btn btn-sm btn-outline" (click)="refreshGuests()">
-                  <i class="fa-solid fa-arrows-rotate"></i> ផ្ទុកឡើងវិញ
+                  <i class="fa-solid fa-arrows-rotate"></i> {{ 'dash.refresh' | translate }}
                 </button>
               </div>
             </div>
@@ -169,10 +170,10 @@ import { Guest } from '../../core/models/guest.model';
                       <input type="checkbox" [checked]="isAllSelected()" (change)="toggleSelectAll()" />
                     </th>
                     <th class="col-num">#</th>
-                    <th>ឈ្មោះភ្ញៀវ (Guest Name)</th>
-                    <th>ស្ថានភាព QR</th>
-                    <th>ការឆ្លើយតប (RSVP)</th>
-                    <th>សកម្មភាព</th>
+                    <th>{{ 'dash.th_name' | translate }}</th>
+                    <th>{{ 'dash.th_qr' | translate }}</th>
+                    <th>{{ 'dash.th_rsvp' | translate }}</th>
+                    <th>{{ 'dash.th_actions' | translate }}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -187,12 +188,12 @@ import { Guest } from '../../core/models/guest.model';
                           <strong class="g-name">{{ qrService.getFullName(guest) }}</strong>
                           <div class="guest-tags-row">
                             @if (guest.opened_at) {
-                              <small class="g-opened text-green"><i class="fa-regular fa-envelope-open"></i> បានបើកធៀប</small>
+                              <small class="g-opened text-green"><i class="fa-regular fa-envelope-open"></i> {{ 'dash.opened_inv' | translate }}</small>
                             }
                             @if (guest.is_invited === 'yes') {
-                              <span class="badge badge-invited" (click)="toggleInvited(guest)" title="ចុចដើម្បីប្តូរ"><i class="fa-solid fa-paper-plane"></i> បានផ្ញើ</span>
+                              <span class="badge badge-invited" (click)="toggleInvited(guest)" title="toggle"><i class="fa-solid fa-paper-plane"></i> {{ 'dash.sent' | translate }}</span>
                             } @else {
-                              <span class="badge badge-not-invited" (click)="toggleInvited(guest)" title="ចុចដើម្បីកំណត់ថាបានផ្ញើ">មិនទាន់ផ្ញើ</span>
+                              <span class="badge badge-not-invited" (click)="toggleInvited(guest)" title="toggle">{{ 'dash.not_sent' | translate }}</span>
                             }
                           </div>
                           @if (guest.note) {
@@ -203,7 +204,7 @@ import { Guest } from '../../core/models/guest.model';
                       <td>
                         <span class="badge" [ngClass]="guest.qr_generated === 'yes' || guest.generated ? 'badge-success' : 'badge-warning'">
                           <i class="fa-solid" [ngClass]="guest.qr_generated === 'yes' || guest.generated ? 'fa-circle-check' : 'fa-clock'"></i>
-                          {{ guest.qr_generated === 'yes' || guest.generated ? 'បានបង្កើត' : 'មិនទាន់បង្កើត' }}
+                          {{ (guest.qr_generated === 'yes' || guest.generated) ? ('dash.qr_generated' | translate) : ('dash.qr_pending' | translate) }}
                         </span>
                       </td>
                       <td>
@@ -211,22 +212,22 @@ import { Guest } from '../../core/models/guest.model';
                           <i class="fa-solid" [ngClass]="getRSVPIcon(guest.rsvp)"></i>
                           {{ getRSVPText(guest.rsvp) }}
                           @if (guest.pax) {
-                            ({{ guest.pax }} នាក់)
+                            ({{ guest.pax }})
                           }
                         </span>
                       </td>
                       <td (click)="$event.stopPropagation()">
                         <div class="actions-group">
-                          <button class="btn-action copy" title="បង្កើតសារផ្ញើ (Message Generator)" (click)="openMessageGenerator(guest)">
+                          <button class="btn-action copy" [title]="'dash.template_title' | translate" (click)="openMessageGenerator(guest)">
                             <i class="fa-solid fa-paper-plane"></i>
                           </button>
-                          <button class="btn-action edit" title="កែប្រែភ្ញៀវ (Edit Guest)" (click)="openEditGuestModal(guest)">
+                          <button class="btn-action edit" [title]="'common.edit' | translate" (click)="openEditGuestModal(guest)">
                             <i class="fa-solid fa-pen-to-square"></i>
                           </button>
-                          <button class="btn-action download" title="ទាញយក QR" (click)="downloadGuestDirectly(guest)">
+                          <button class="btn-action download" [title]="'dash.download_png' | translate" (click)="downloadGuestDirectly(guest)">
                             <i class="fa-solid fa-download"></i>
                           </button>
-                          <button class="btn-action text-red delete" title="លុបភ្ញៀវ (Delete Guest)" (click)="confirmDeleteGuest(guest)">
+                          <button class="btn-action text-red delete" [title]="'common.delete' | translate" (click)="confirmDeleteGuest(guest)">
                             <i class="fa-solid fa-trash-can"></i>
                           </button>
                         </div>
@@ -236,7 +237,7 @@ import { Guest } from '../../core/models/guest.model';
                     <tr>
                       <td colspan="6" class="empty-state">
                         <i class="fa-solid fa-users-slash"></i>
-                        <p>មិនមានទិន្នន័យភ្ញៀវត្រូវនឹងការស្វែងរកទេ</p>
+                        <p>{{ 'dash.empty_guests' | translate }}</p>
                       </td>
                     </tr>
                   }
@@ -247,7 +248,7 @@ import { Guest } from '../../core/models/guest.model';
             <!-- Table Pagination -->
             <div class="table-pagination">
               <span class="page-info">
-                បង្ហាញ {{ pagedGuests().length }} នៃ {{ filteredGuests().length }} ភ្ញៀវ
+                {{ pagedGuests().length }} / {{ filteredGuests().length }}
               </span>
               <div class="pagination-buttons">
                 <button class="btn-page" [disabled]="currentPage() <= 1" (click)="prevPage()">
@@ -304,36 +305,36 @@ import { Guest } from '../../core/models/guest.model';
       <div class="modal-overlay" (click)="closeAddGuestModal()">
         <div class="modal-card" (click)="$event.stopPropagation()">
           <div class="modal-header">
-            <h3><i class="fa-solid fa-user-plus gold-icon"></i> បន្ថែមភ្ញៀវកិត្តិយសថ្មី</h3>
+            <h3><i class="fa-solid fa-user-plus gold-icon"></i> {{ 'dash.modal_add_title' | translate }}</h3>
             <button class="close-btn" (click)="closeAddGuestModal()"><i class="fa-solid fa-xmark"></i></button>
           </div>
           <form (submit)="submitAddGuest($event)" class="modal-body">
             <div class="form-row">
               <div class="form-group">
-                <label>លេខសម្គាល់ (GID) *:</label>
+                <label>{{ 'dash.guest_id' | translate }} *</label>
                 <input type="text" [(ngModel)]="newGuestGid" name="newGid" required />
               </div>
               <div class="form-group">
-                <label>គោរមងារ / ងារ (Title):</label>
+                <label>{{ 'dash.field_title' | translate }}</label>
                 <input type="text" [(ngModel)]="newGuestTitle" name="newTitle" placeholder="ឧ. លោក, អ្នកស្រី, ឯកឧត្តម..." />
               </div>
             </div>
             <div class="form-group">
-              <label>ឈ្មោះពេញ (Full Name) *:</label>
+              <label>{{ 'dash.field_name' | translate }}</label>
               <input type="text" [(ngModel)]="newGuestName" name="newName" required placeholder="ឧ. ជា សុផារ៉ា" />
             </div>
             <div class="form-group">
-              <label>តំណភ្ជាប់ធៀប (Invitation URL):</label>
+              <label>URL</label>
               <input type="text" [(ngModel)]="newGuestUrl" name="newUrl" placeholder="https://engagement.loemheng.com/?gid=..." />
             </div>
             <div class="form-group">
-              <label>សារផ្ញើជូន (Personalized Message):</label>
-              <textarea [(ngModel)]="newGuestMessage" name="newMsg" rows="3" placeholder="សារពិសេសផ្ញើជូនភ្ញៀវនេះ..."></textarea>
+              <label>{{ 'dash.template_title' | translate }}</label>
+              <textarea [(ngModel)]="newGuestMessage" name="newMsg" rows="3" [placeholder]="'dash.template_ph' | translate"></textarea>
             </div>
             <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" (click)="closeAddGuestModal()">បោះបង់</button>
+              <button type="button" class="btn btn-secondary" (click)="closeAddGuestModal()">{{ 'common.cancel' | translate }}</button>
               <button type="submit" class="btn btn-primary">
-                <i class="fa-solid fa-check"></i> បន្ថែមភ្ញៀវចូល Sheet
+                <i class="fa-solid fa-check"></i> {{ 'common.save' | translate }}
               </button>
             </div>
           </form>
@@ -346,26 +347,26 @@ import { Guest } from '../../core/models/guest.model';
       <div class="modal-overlay" (click)="closeEditGuestModal()">
         <div class="modal-card" (click)="$event.stopPropagation()">
           <div class="modal-header">
-            <h3><i class="fa-solid fa-pen-to-square gold-icon"></i> កែសម្រួលព័ត៌មានភ្ញៀវ (#{{ editingGuest()!.gid }})</h3>
+            <h3><i class="fa-solid fa-pen-to-square gold-icon"></i> {{ 'dash.modal_edit_title' | translate }} (#{{ editingGuest()!.gid }})</h3>
             <button class="close-btn" (click)="closeEditGuestModal()"><i class="fa-solid fa-xmark"></i></button>
           </div>
           <form (submit)="submitEditGuest($event)" class="modal-body">
             <div class="form-group">
-              <label>គោរមងារ / ងារ (Title):</label>
+              <label>{{ 'dash.field_title' | translate }}</label>
               <input type="text" [(ngModel)]="editTitle" name="editTitle" placeholder="ឧ. លោក, អ្នកស្រី..." />
             </div>
             <div class="form-group">
-              <label>ឈ្មោះពេញ (Full Name) *:</label>
+              <label>{{ 'dash.field_name' | translate }}</label>
               <input type="text" [(ngModel)]="editName" name="editName" required />
             </div>
             <div class="form-group">
-              <label>តំណភ្ជាប់ធៀប (Invitation URL):</label>
+              <label>URL</label>
               <input type="text" [(ngModel)]="editUrl" name="editUrl" />
             </div>
             <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" (click)="closeEditGuestModal()">បោះបង់</button>
+              <button type="button" class="btn btn-secondary" (click)="closeEditGuestModal()">{{ 'common.cancel' | translate }}</button>
               <button type="submit" class="btn btn-primary">
-                <i class="fa-solid fa-floppy-disk"></i> រក្សាទុកក្នុង Sheet
+                <i class="fa-solid fa-floppy-disk"></i> {{ 'common.save' | translate }}
               </button>
             </div>
           </form>
@@ -1008,6 +1009,7 @@ import { Guest } from '../../core/models/guest.model';
 export class DashboardComponent implements OnInit {
   readonly gasApi = inject(GasApiService);
   readonly qrService = inject(QrGeneratorService);
+  readonly translationService = inject(TranslationService);
 
   readonly guests = signal<Guest[]>([]);
   readonly selectedGuests = signal<Set<string>>(new Set());
@@ -1386,9 +1388,9 @@ ${link}
   }
 
   getRSVPText(rsvp?: string): string {
-    if (rsvp === 'yes' || rsvp === 'YES') return 'នឹងចូលរួម';
-    if (rsvp === 'no' || rsvp === 'NO') return 'មិនបានចូលរួម';
-    return 'មិនទាន់ឆ្លើយតប';
+    if (rsvp === 'yes' || rsvp === 'YES') return this.translationService.t('dash.rsvp_yes');
+    if (rsvp === 'no' || rsvp === 'NO') return this.translationService.t('dash.rsvp_no');
+    return this.translationService.t('dash.rsvp_pending');
   }
 
   getRSVPClass(rsvp?: string): string {

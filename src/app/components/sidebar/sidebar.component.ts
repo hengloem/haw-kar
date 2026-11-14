@@ -184,11 +184,11 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
             routerLinkActive="active"
             class="sidebar-nav-link"
             (click)="onNavClick()"
-            [title]="collapsed() ? ('inv.rsvp_heading' | translate) : ''"
+            [title]="collapsed() ? ('wish.title' | translate) : ''"
           >
-            <div class="nav-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+            <div class="nav-icon"><i class="fa-solid fa-heart"></i></div>
             @if (!collapsed()) {
-              <span class="nav-label">{{ 'inv.rsvp_heading' | translate }}</span>
+              <span class="nav-label">{{ 'wish.title' | translate }}</span>
             }
           </a>
 

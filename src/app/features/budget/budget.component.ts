@@ -2,37 +2,38 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BudgetService } from '../../core/services/budget.service';
+import { TranslationService, TranslatePipe } from '../../core/services/translation.service';
 import { BudgetCategory, BudgetItem, PaymentStatus } from '../../core/models/budget.model';
 
 @Component({
   selector: 'app-budget',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   template: `
     <div class="budget-page">
       <!-- Page Header -->
       <div class="page-header">
         <div class="header-content">
           <div class="header-title-box">
-            <h1><i class="fa-solid fa-wallet gold-icon"></i> ផែនការចំណាយពិធីភ្ជាប់ពាក្យ</h1>
-            <p class="subtitle">គ្រប់គ្រង និងតាមដានខ្ទង់ចំណាយក្នុងពិធីភ្ជាប់ពាក្យ</p>
+            <h1><i class="fa-solid fa-wallet gold-icon"></i> {{ 'budget.title' | translate }}</h1>
+            <p class="subtitle">{{ 'budget.subtitle' | translate }}</p>
           </div>
           <div class="header-actions no-print">
             <button class="btn btn-outline" (click)="toggleCurrency()">
               <i class="fa-solid fa-arrow-right-arrow-left"></i>
-              <span>រូបិយប័ណ្ណ៖ <strong>{{ budgetService.displayCurrency() }}</strong></span>
+              <span>{{ 'budget.currency_label' | translate }} <strong>{{ budgetService.displayCurrency() }}</strong></span>
             </button>
             <button class="btn btn-secondary" (click)="exportCSV()">
               <i class="fa-solid fa-file-csv"></i>
-              <span>ទាញយក CSV</span>
+              <span>{{ 'common.export_csv' | translate }}</span>
             </button>
             <button class="btn btn-secondary" (click)="printReport()">
               <i class="fa-solid fa-print"></i>
-              <span>បោះពុម្ព</span>
+              <span>{{ 'common.print' | translate }}</span>
             </button>
             <button class="btn btn-primary" (click)="openAddModal()">
               <i class="fa-solid fa-plus"></i>
-              <span>បន្ថែមចំណាយថ្មី</span>
+              <span>{{ 'budget.add_expense' | translate }}</span>
             </button>
           </div>
         </div>
@@ -46,9 +47,9 @@ import { BudgetCategory, BudgetItem, PaymentStatus } from '../../core/models/bud
             <i class="fa-solid fa-sack-dollar"></i>
           </div>
           <div class="stat-info">
-            <span class="stat-label">ថវិកាគ្រោងសរុប (Total Budget)</span>
+            <span class="stat-label">{{ 'budget.total_budget' | translate }}</span>
             <span class="stat-value gold-text">{{ formatMoney(budgetService.totalAllocated()) }}</span>
-            <span class="stat-sub">កំណត់ដោយអ្នករៀបចំ</span>
+            <span class="stat-sub">{{ 'budget.total_budget_sub' | translate }}</span>
           </div>
         </div>
 
@@ -58,9 +59,9 @@ import { BudgetCategory, BudgetItem, PaymentStatus } from '../../core/models/bud
             <i class="fa-solid fa-calculator"></i>
           </div>
           <div class="stat-info">
-            <span class="stat-label">ប៉ាន់ស្មានសរុប (Estimated)</span>
+            <span class="stat-label">{{ 'budget.estimated' | translate }}</span>
             <span class="stat-value">{{ formatMoney(budgetService.totalEstimated()) }}</span>
-            <span class="stat-sub">{{ budgetService.items().length }} មុខចំណាយ</span>
+            <span class="stat-sub">{{ budgetService.items().length }} {{ 'budget.items_count' | translate }}</span>
           </div>
         </div>
 
@@ -70,10 +71,10 @@ import { BudgetCategory, BudgetItem, PaymentStatus } from '../../core/models/bud
             <i class="fa-solid fa-receipt"></i>
           </div>
           <div class="stat-info">
-            <span class="stat-label">ចំណាយជាក់ស្តែង (Actual Spent)</span>
+            <span class="stat-label">{{ 'budget.actual_spent' | translate }}</span>
             <span class="stat-value">{{ formatMoney(budgetService.totalActual()) }}</span>
             <span class="stat-sub">
-              {{ budgetService.utilizationRate() }}% នៃថវិកាគ្រោង
+              {{ budgetService.utilizationRate() }}% {{ 'budget.utilization' | translate }}
             </span>
           </div>
         </div>
@@ -84,9 +85,9 @@ import { BudgetCategory, BudgetItem, PaymentStatus } from '../../core/models/bud
             <i class="fa-solid fa-circle-check"></i>
           </div>
           <div class="stat-info">
-            <span class="stat-label">បានទូទាត់រួច (Paid)</span>
+            <span class="stat-label">{{ 'budget.total_paid' | translate }}</span>
             <span class="stat-value text-green">{{ formatMoney(budgetService.totalPaid()) }}</span>
-            <span class="stat-sub">កក់ &amp; ទូទាត់ដាច់</span>
+            <span class="stat-sub">{{ 'budget.paid_sub' | translate }}</span>
           </div>
         </div>
 
@@ -96,9 +97,9 @@ import { BudgetCategory, BudgetItem, PaymentStatus } from '../../core/models/bud
             <i class="fa-solid fa-clock-rotate-left"></i>
           </div>
           <div class="stat-info">
-            <span class="stat-label">នៅខ្វះត្រូវទូទាត់ (Due)</span>
+            <span class="stat-label">{{ 'budget.remaining_due' | translate }}</span>
             <span class="stat-value text-red">{{ formatMoney(budgetService.totalDue()) }}</span>
-            <span class="stat-sub">បំណុលនៅសល់</span>
+            <span class="stat-sub">{{ 'budget.remaining_due_sub' | translate }}</span>
           </div>
         </div>
 
@@ -108,11 +109,11 @@ import { BudgetCategory, BudgetItem, PaymentStatus } from '../../core/models/bud
             <i class="fa-solid" [ngClass]="budgetService.remainingBudget() >= 0 ? 'fa-piggy-bank' : 'fa-triangle-exclamation'"></i>
           </div>
           <div class="stat-info">
-            <span class="stat-label">ថវិកានៅសល់ (Balance)</span>
+            <span class="stat-label">{{ 'edash.kpi_remaining' | translate }}</span>
             <span class="stat-value" [ngClass]="budgetService.remainingBudget() >= 0 ? 'text-green' : 'text-red'">
               {{ formatMoney(budgetService.remainingBudget()) }}
             </span>
-            <span class="stat-sub">{{ budgetService.remainingBudget() >= 0 ? 'នៅក្រោមថវិកា' : 'លើសថវិកាគ្រោង!' }}</span>
+            <span class="stat-sub">{{ budgetService.remainingBudget() >= 0 ? ('common.all' | translate) : ('budget.remaining_due' | translate) }}</span>
           </div>
         </div>
       </div>
@@ -121,7 +122,7 @@ import { BudgetCategory, BudgetItem, PaymentStatus } from '../../core/models/bud
       <div class="progress-box glass-card">
         <div class="progress-label-row">
           <span class="progress-title">
-            <i class="fa-solid fa-chart-line gold-icon"></i> ការប្រើប្រាស់ថវិកា (Budget Utilization)
+            <i class="fa-solid fa-chart-line gold-icon"></i> {{ 'budget.actual_spent' | translate }}
           </span>
           <span class="progress-ratio">
             {{ formatMoney(budgetService.totalActual()) }} / {{ formatMoney(budgetService.totalAllocated()) }}
@@ -145,12 +146,12 @@ import { BudgetCategory, BudgetItem, PaymentStatus } from '../../core/models/bud
         <div class="category-tabs">
           <button class="tab-btn" [class.active]="selectedCategory() === 'all'" (click)="selectedCategory.set('all')">
             <i class="fa-solid fa-list-check"></i>
-            <span>ទាំងអស់ ({{ budgetService.items().length }})</span>
+            <span>{{ 'budget.filter_all' | translate }} ({{ budgetService.items().length }})</span>
           </button>
           @for (cat of budgetService.categories(); track cat.id) {
             <button class="tab-btn" [class.active]="selectedCategory() === cat.id" (click)="selectedCategory.set(cat.id)">
               <i class="fa-solid" [ngClass]="cat.icon" [style.color]="cat.color"></i>
-              <span>{{ cat.nameKm }}</span>
+              <span>{{ translationService.isEnglish() ? cat.nameEn : cat.nameKm }}</span>
               <span class="cat-count">({{ getCategoryItemCount(cat.id) }})</span>
             </button>
           }
@@ -162,11 +163,11 @@ import { BudgetCategory, BudgetItem, PaymentStatus } from '../../core/models/bud
         <div class="table-header-row">
           <h2>
             <i class="fa-solid fa-table-list gold-icon"></i>
-            តារាងមុខចំណាយលម្អិត
+            {{ 'budget.categories_title' | translate }}
           </h2>
           <div class="table-search-box no-print">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" [(ngModel)]="searchQuery" placeholder="ស្វែងរកតាមឈ្មោះមុខចំណាយ ឬអ្នកផ្គត់ផ្គង់..." />
+            <input type="text" [(ngModel)]="searchQuery" [placeholder]="'budget.search_ph' | translate" />
           </div>
         </div>
 
@@ -174,15 +175,15 @@ import { BudgetCategory, BudgetItem, PaymentStatus } from '../../core/models/bud
           <table class="budget-table">
             <thead>
               <tr>
-                <th>មុខចំណាយ (Expense Item)</th>
-                <th>ជំពូក (Category)</th>
-                <th>ប៉ាន់ស្មាន (Est.)</th>
-                <th>ជាក់ស្តែង (Actual)</th>
-                <th>បានទូទាត់ (Paid)</th>
-                <th>នៅខ្វះ (Due)</th>
-                <th>ស្ថានភាព</th>
-                <th>អ្នកផ្គត់ផ្គង់ (Vendor)</th>
-                <th class="no-print">សកម្មភាព</th>
+                <th>{{ 'budget.th_item' | translate }}</th>
+                <th>{{ 'budget.th_category' | translate }}</th>
+                <th>{{ 'budget.th_estimated' | translate }}</th>
+                <th>{{ 'budget.th_actual' | translate }}</th>
+                <th>{{ 'budget.th_paid' | translate }}</th>
+                <th>{{ 'budget.th_due' | translate }}</th>
+                <th>{{ 'budget.th_status' | translate }}</th>
+                <th>{{ 'plan.tab_vendors' | translate }}</th>
+                <th class="no-print">{{ 'common.actions' | translate }}</th>
               </tr>
             </thead>
             <tbody>
@@ -190,8 +191,7 @@ import { BudgetCategory, BudgetItem, PaymentStatus } from '../../core/models/bud
                 <tr>
                   <td>
                     <div class="item-title-box">
-                      <strong class="item-km">{{ item.titleKm }}</strong>
-                      <small class="item-en">{{ item.titleEn }}</small>
+                      <strong class="item-km">{{ translationService.isEnglish() ? item.titleEn : item.titleKm }}</strong>
                     </div>
                   </td>
                   <td>
@@ -217,7 +217,7 @@ import { BudgetCategory, BudgetItem, PaymentStatus } from '../../core/models/bud
                         'fa-hourglass-half': item.status === 'deposit',
                         'fa-clock': item.status === 'pending'
                       }"></i>
-                      {{ item.status === 'paid' ? 'ទូទាត់ដាច់' : item.status === 'deposit' ? 'បានកក់ខ្លះ' : 'មិនទាន់ទូទាត់' }}
+                      {{ item.status === 'paid' ? ('budget.status_paid' | translate) : item.status === 'deposit' ? ('budget.status_partial' | translate) : ('budget.status_unpaid' | translate) }}
                     </span>
                   </td>
                   <td>
@@ -225,10 +225,10 @@ import { BudgetCategory, BudgetItem, PaymentStatus } from '../../core/models/bud
                   </td>
                   <td class="no-print">
                     <div class="actions-cell">
-                      <button class="icon-btn edit" title="កែប្រែ (Edit)" (click)="openEditModal(item)">
+                      <button class="icon-btn edit" [title]="'common.edit' | translate" (click)="openEditModal(item)">
                         <i class="fa-solid fa-pen-to-square"></i>
                       </button>
-                      <button class="icon-btn delete" title="លុប (Delete)" (click)="deleteItem(item.id)">
+                      <button class="icon-btn delete" [title]="'common.delete' | translate" (click)="deleteItem(item.id)">
                         <i class="fa-solid fa-trash-can"></i>
                       </button>
                     </div>
@@ -239,9 +239,9 @@ import { BudgetCategory, BudgetItem, PaymentStatus } from '../../core/models/bud
                   <td colspan="9" class="empty-cell">
                     <div class="empty-state">
                       <i class="fa-solid fa-receipt"></i>
-                      <p>មិនមានទិន្នន័យចំណាយក្នុងជំពូកនេះទេ</p>
+                      <p>{{ 'budget.empty_items' | translate }}</p>
                       <button class="btn btn-sm btn-primary" (click)="openAddModal()">
-                        <i class="fa-solid fa-plus"></i> បន្ថែមចំណាយថ្មី
+                        <i class="fa-solid fa-plus"></i> {{ 'budget.add_expense' | translate }}
                       </button>
                     </div>
                   </td>
@@ -260,7 +260,7 @@ import { BudgetCategory, BudgetItem, PaymentStatus } from '../../core/models/bud
           <div class="modal-header">
             <h3>
               <i class="fa-solid" [ngClass]="isEditing() ? 'fa-pen-to-square' : 'fa-plus'"></i>
-              {{ isEditing() ? 'កែប្រែមុខចំណាយ' : 'បន្ថែមមុខចំណាយថ្មី' }}
+              {{ isEditing() ? ('budget.modal_edit_title' | translate) : ('budget.modal_add_title' | translate) }}
             </h3>
             <button class="close-btn" (click)="closeModal()">
               <i class="fa-solid fa-xmark"></i>
@@ -268,64 +268,60 @@ import { BudgetCategory, BudgetItem, PaymentStatus } from '../../core/models/bud
           </div>
           <div class="modal-body">
             <div class="form-group">
-              <label>ឈ្មោះមុខចំណាយ (ភាសាខ្មែរ) *</label>
+              <label>{{ 'budget.field_name' | translate }}</label>
               <input type="text" [(ngModel)]="formData.titleKm" placeholder="ឧ. ឈុតកូនកំលោះកូនក្រមុំ" required />
             </div>
             <div class="form-group">
-              <label>ឈ្មោះជាភាសាអង់គ្លេស (English Name)</label>
-              <input type="text" [(ngModel)]="formData.titleEn" placeholder="e.g. Traditional Wedding Outfits" />
-            </div>
-            <div class="form-group">
-              <label>ជំពូកចំណាយ (Category) *</label>
+              <label>{{ 'budget.field_category' | translate }}</label>
               <select [(ngModel)]="formData.categoryId">
                 @for (cat of budgetService.categories(); track cat.id) {
-                  <option [value]="cat.id">{{ cat.nameKm }} ({{ cat.nameEn }})</option>
+                  <option [value]="cat.id">{{ translationService.isEnglish() ? cat.nameEn : cat.nameKm }}</option>
                 }
               </select>
             </div>
             <div class="form-row">
               <div class="form-group">
-                <label>ប៉ាន់ស្មាន (Est. USD) *</label>
+                <label>{{ 'budget.field_estimated' | translate }}</label>
                 <input type="number" [(ngModel)]="formData.estimatedUSD" min="0" step="10" />
               </div>
               <div class="form-group">
-                <label>ជាក់ស្តែង (Actual USD) *</label>
+                <label>{{ 'budget.field_actual' | translate }}</label>
                 <input type="number" [(ngModel)]="formData.actualUSD" min="0" step="10" />
               </div>
             </div>
             <div class="form-row">
               <div class="form-group">
-                <label>បានទូទាត់រួច (Paid USD)</label>
+                <label>{{ 'budget.field_paid' | translate }}</label>
                 <input type="number" [(ngModel)]="formData.paidUSD" min="0" step="10" />
               </div>
               <div class="form-group">
-                <label>ស្ថានភាពទូទាត់ (Status)</label>
+                <label>{{ 'budget.th_status' | translate }}</label>
                 <select [(ngModel)]="formData.status">
-                  <option value="pending">មិនទាន់ទូទាត់ (Pending)</option>
-                  <option value="deposit">បានកក់ខ្លះ (Deposit)</option>
-                  <option value="paid">ទូទាត់ដាច់ (Paid)</option>
+                  <option value="pending">{{ 'budget.status_unpaid' | translate }}</option>
+                  <option value="deposit">{{ 'budget.status_partial' | translate }}</option>
+                  <option value="paid">{{ 'budget.status_paid' | translate }}</option>
                 </select>
               </div>
             </div>
             <div class="form-row">
               <div class="form-group">
-                <label>អ្នកផ្គត់ផ្គង់ / ហាង (Vendor)</label>
+                <label>{{ 'budget.field_vendor' | translate }}</label>
                 <input type="text" [(ngModel)]="formData.vendor" placeholder="ឧ. សំអាងការ សិរីមង្គល" />
               </div>
               <div class="form-group">
-                <label>ថ្ងៃត្រូវទូទាត់ (Due Date)</label>
+                <label>{{ 'common.date' | translate }}</label>
                 <input type="date" [(ngModel)]="formData.dueDate" />
               </div>
             </div>
             <div class="form-group">
-              <label>កំណត់ចំណាំបន្ថែម (Notes)</label>
-              <textarea [(ngModel)]="formData.notes" rows="2" placeholder="ព័ត៌មានលម្អិតបន្ថែម..."></textarea>
+              <label>{{ 'budget.field_notes' | translate }}</label>
+              <textarea [(ngModel)]="formData.notes" rows="2"></textarea>
             </div>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-secondary" (click)="closeModal()">បោះបង់</button>
+            <button class="btn btn-secondary" (click)="closeModal()">{{ 'common.cancel' | translate }}</button>
             <button class="btn btn-primary" (click)="saveItem()">
-              <i class="fa-solid fa-floppy-disk"></i> រក្សាទុក
+              <i class="fa-solid fa-floppy-disk"></i> {{ 'common.save' | translate }}
             </button>
           </div>
         </div>
@@ -785,6 +781,7 @@ import { BudgetCategory, BudgetItem, PaymentStatus } from '../../core/models/bud
 })
 export class BudgetComponent {
   readonly budgetService = inject(BudgetService);
+  readonly translationService = inject(TranslationService);
   readonly Math = Math;
 
   readonly selectedCategory = signal<string>('all');
@@ -830,7 +827,9 @@ export class BudgetComponent {
   }
 
   getCategoryName(catId: string): string {
-    return this.budgetService.categories().find(c => c.id === catId)?.nameKm || catId;
+    const cat = this.budgetService.categories().find(c => c.id === catId);
+    if (!cat) return catId;
+    return this.translationService.isEnglish() ? cat.nameEn : cat.nameKm;
   }
 
   getCategoryIcon(catId: string): string {

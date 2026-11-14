@@ -6,7 +6,7 @@ import { PlanService } from '../../core/services/plan.service';
 import { AuthService } from '../../core/services/auth.service';
 import { TemplateService } from '../../core/services/template.service';
 import { EventPlan, EventType } from '../../core/models/plan.model';
-import { TranslatePipe } from '../../core/services/translation.service';
+import { TranslationService, TranslatePipe } from '../../core/services/translation.service';
 
 @Component({
   selector: 'app-plans',
@@ -197,15 +197,12 @@ import { TranslatePipe } from '../../core/services/translation.service';
             <div class="quota-icon-circle">
               <i class="fa-solid fa-crown"></i>
             </div>
-            <h2>បានដល់កម្រិត ៣ ព្រឹត្តិការណ៍ឥតគិតថ្លៃហើយ</h2>
-            <p>
-              គណនីធម្មតាអនុញ្ញាតឱ្យបង្កើតបានអតិបរមា <strong>៣ ព្រឹត្តិការណ៍ (3 Free Events)</strong>។
-              ដើម្បីបង្កើតបន្ថែមដោយគ្មានដែនកំណត់ សូមដំឡើងទៅកញ្ចប់ Premium!
-            </p>
+            <h2>{{ 'plans.quota_full' | translate }}</h2>
+            <p>{{ 'auth.quota_note' | translate }}</p>
             <div class="quota-actions">
-              <button class="btn btn-secondary" (click)="isQuotaExceededModal.set(false)">យល់ព្រម</button>
+              <button class="btn btn-secondary" (click)="isQuotaExceededModal.set(false)">{{ 'common.cancel' | translate }}</button>
               <button class="btn btn-primary" (click)="upgradeToPremium()">
-                <i class="fa-solid fa-gem"></i> ដំឡើង Premium ឥឡូវនេះ
+                <i class="fa-solid fa-gem"></i> {{ 'common.upgrade' | translate }}
               </button>
             </div>
           </div>
@@ -543,6 +540,7 @@ export class PlansComponent implements OnInit {
   readonly planService = inject(PlanService);
   readonly authService = inject(AuthService);
   readonly templateService = inject(TemplateService);
+  readonly translationService = inject(TranslationService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
@@ -577,15 +575,17 @@ export class PlansComponent implements OnInit {
 
   getEventTypeText(type: EventType): string {
     switch (type) {
-      case 'engagement': return 'ពិធីភ្ជាប់ពាក្យ';
-      case 'wedding': return 'ពិធីមង្គលការ';
-      case 'anniversary': return 'ខួបមង្គលការ';
-      case 'ceremony': return 'សូត្រមន្ត/ឡើងផ្ទះ';
+      case 'engagement': return this.translationService.t('plans.type_engagement');
+      case 'wedding': return this.translationService.t('plans.type_wedding');
+      case 'anniversary': return this.translationService.t('plans.type_anniversary');
+      case 'ceremony': return this.translationService.t('plans.type_ceremony');
     }
   }
 
   getTemplateName(tmplId: string): string {
-    return this.templateService.getTemplateById(tmplId)?.nameKm || tmplId;
+    const tmpl = this.templateService.getTemplateById(tmplId);
+    if (!tmpl) return tmplId;
+    return this.translationService.isEnglish() ? tmpl.nameEn : tmpl.nameKm;
   }
 
   setAsActive(planId: string): void {

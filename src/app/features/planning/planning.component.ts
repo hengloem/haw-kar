@@ -2,41 +2,42 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PlanningService } from '../../core/services/planning.service';
+import { TranslationService, TranslatePipe } from '../../core/services/translation.service';
 import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorContact } from '../../core/models/planning.model';
 
 @Component({
   selector: 'app-planning',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   template: `
     <div class="planning-page">
       <!-- Page Header -->
       <div class="page-header">
         <div class="header-content">
           <div class="title-box">
-            <h1><i class="fa-solid fa-calendar-check gold-icon"></i> កាលវិភាគ &amp; ផែនការរៀបចំពិធី</h1>
-            <p class="subtitle">រៀបចំកាលវិភាគពិធី បញ្ជីការងារ អ្នកផ្គត់ផ្គង់ និងតុភ្ញៀវ</p>
+            <h1><i class="fa-solid fa-calendar-check gold-icon"></i> {{ 'plan.title' | translate }}</h1>
+            <p class="subtitle">{{ 'plan.subtitle' | translate }}</p>
           </div>
           <div class="header-actions no-print">
             <button class="btn btn-secondary" (click)="printPlanning()">
               <i class="fa-solid fa-print"></i>
-              <span>បោះពុម្ពកាលវិភាគ</span>
+              <span>{{ 'plan.print' | translate }}</span>
             </button>
             @if (activeTab() === 'timeline') {
               <button class="btn btn-primary" (click)="openAddTimelineModal()">
-                <i class="fa-solid fa-plus"></i> បន្ថែមកាលវិភាគ
+                <i class="fa-solid fa-plus"></i> {{ 'plan.add_timeline' | translate }}
               </button>
             } @else if (activeTab() === 'checklist') {
               <button class="btn btn-primary" (click)="openAddChecklistModal()">
-                <i class="fa-solid fa-plus"></i> បន្ថែមការងារ
+                <i class="fa-solid fa-plus"></i> {{ 'plan.add_checklist' | translate }}
               </button>
             } @else if (activeTab() === 'vendors') {
               <button class="btn btn-primary" (click)="openAddVendorModal()">
-                <i class="fa-solid fa-plus"></i> បន្ថែមអ្នកផ្គត់ផ្គង់
+                <i class="fa-solid fa-plus"></i> {{ 'plan.add_vendor' | translate }}
               </button>
             } @else if (activeTab() === 'seating') {
               <button class="btn btn-primary" (click)="openAddTableModal()">
-                <i class="fa-solid fa-plus"></i> បន្ថែមតុថ្មី
+                <i class="fa-solid fa-plus"></i> {{ 'plan.add_table' | translate }}
               </button>
             }
           </div>
@@ -47,21 +48,21 @@ import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorConta
       <div class="planning-nav-tabs no-print">
         <button class="nav-tab" [class.active]="activeTab() === 'timeline'" (click)="activeTab.set('timeline')">
           <i class="fa-solid fa-clock-rotate-left"></i>
-          <span>របៀបវារៈប្រចាំថ្ងៃ</span>
+          <span>{{ 'plan.tab_timeline' | translate }}</span>
         </button>
         <button class="nav-tab" [class.active]="activeTab() === 'checklist'" (click)="activeTab.set('checklist')">
           <i class="fa-solid fa-list-check"></i>
-          <span>បញ្ជីការងារត្រូវធ្វើ</span>
+          <span>{{ 'plan.tab_checklist' | translate }}</span>
           <span class="tab-badge">{{ planningService.completedTasksCount() }}/{{ planningService.totalTasksCount() }}</span>
         </button>
         <button class="nav-tab" [class.active]="activeTab() === 'vendors'" (click)="activeTab.set('vendors')">
           <i class="fa-solid fa-handshake"></i>
-          <span>អ្នកផ្គត់ផ្គង់</span>
+          <span>{{ 'plan.tab_vendors' | translate }}</span>
           <span class="tab-badge">{{ planningService.vendors().length }}</span>
         </button>
         <button class="nav-tab" [class.active]="activeTab() === 'seating'" (click)="activeTab.set('seating')">
           <i class="fa-solid fa-chair"></i>
-          <span>រៀបចំតុទទួលភ្ញៀវ</span>
+          <span>{{ 'plan.tab_seating' | translate }}</span>
         </button>
       </div>
 
@@ -70,13 +71,13 @@ import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorConta
         <div class="tab-content timeline-tab">
           <div class="timeline-intro glass-card">
             <div class="intro-left">
-              <span class="date-badge"><i class="fa-regular fa-calendar"></i> ថ្ងៃអាទិត្យ ទី០១ ខែមីនា ឆ្នាំ២០២៦</span>
-              <h2>របៀបវារៈសិរីមង្គលពិធីភ្ជាប់ពាក្យ លឹម ហេង &amp; រី គឹមលី</h2>
-              <p>សូមចុចលើប្រអប់ធីក នៅពេលដំណាក់កាលនីមួយៗត្រូវបានបញ្ចប់ដោយជោគជ័យ</p>
+              <span class="date-badge"><i class="fa-regular fa-calendar"></i> 01 / 03 / 2026</span>
+              <h2>{{ 'nav.brand_couple' | translate }}</h2>
+              <p>{{ 'plan.timeline_hint' | translate }}</p>
             </div>
             <div class="intro-stats">
               <span class="stats-number">{{ getCompletedTimelineCount() }} / {{ planningService.timeline().length }}</span>
-              <span class="stats-label">ដំណាក់កាលបានបញ្ចប់</span>
+              <span class="stats-label">{{ 'plan.timeline_completed_label' | translate }}</span>
             </div>
           </div>
 
@@ -100,13 +101,16 @@ import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorConta
                     </div>
                     @if (event.leadPerson) {
                       <div class="lead-badge">
-                        <i class="fa-solid fa-user-tag"></i> ទទួលបន្ទុក៖ {{ event.leadPerson }}
+                        <i class="fa-solid fa-user-tag"></i> {{ event.leadPerson }}
                       </div>
                     }
                   </div>
-                  <h3 class="event-title" [class.line-through]="event.completed">{{ event.titleKm }}</h3>
-                  <h4 class="event-title-en">{{ event.titleEn }}</h4>
-                  <p class="event-desc">{{ event.descKm }}</p>
+                  <h3 class="event-title" [class.line-through]="event.completed">
+                    {{ translationService.isEnglish() ? (event.titleEn || event.titleKm) : event.titleKm }}
+                  </h3>
+                  <p class="event-desc">
+                    {{ translationService.isEnglish() ? (event.descEn || event.descKm) : event.descKm }}
+                  </p>
                   @if (event.notes) {
                     <div class="event-note">
                       <i class="fa-regular fa-note-sticky"></i> {{ event.notes }}
@@ -116,7 +120,7 @@ import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorConta
                 <div class="stepper-actions no-print">
                   <button class="btn-check" [class.active]="event.completed" (click)="planningService.toggleTimelineEvent(event.id)">
                     <i class="fa-solid" [ngClass]="event.completed ? 'fa-circle-check text-green' : 'fa-circle text-muted'"></i>
-                    <span>{{ event.completed ? 'រួចរាល់' : 'កំណត់ថារួច' }}</span>
+                    <span>{{ event.completed ? ('plan.status_done' | translate) : ('plan.status_pending' | translate) }}</span>
                   </button>
                   <button class="icon-btn delete" (click)="planningService.deleteTimelineEvent(event.id)">
                     <i class="fa-solid fa-trash-can"></i>
@@ -134,8 +138,8 @@ import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorConta
           <!-- Progress Card -->
           <div class="checklist-progress-card glass-card">
             <div class="progress-info">
-              <h3>ដំណើរការរៀបចំការងារសរុប (Checklist Progress)</h3>
-              <p>បានសម្រេច {{ planningService.completedTasksCount() }} នៃ {{ planningService.totalTasksCount() }} ការងារ</p>
+              <h3>{{ 'plan.checklist_progress' | translate }}</h3>
+              <p>{{ planningService.completedTasksCount() }} / {{ planningService.totalTasksCount() }}</p>
             </div>
             <div class="progress-bar-container">
               <div class="progress-bar-track">
@@ -153,8 +157,7 @@ import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorConta
                   <div class="phase-header">
                     <div class="phase-title">
                       <i class="fa-solid" [ngClass]="phase.icon" [style.color]="phase.color"></i>
-                      <span>{{ phase.nameKm }}</span>
-                      <small class="phase-en">({{ phase.nameEn }})</small>
+                      <span>{{ translationService.isEnglish() ? phase.nameEn : phase.nameKm }}</span>
                     </div>
                     <span class="phase-count">
                       {{ getPhaseCompletedCount(phase.key) }} / {{ getPhaseItems(phase.key).length }}
@@ -169,12 +172,11 @@ import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorConta
                           <span class="checkmark"></span>
                         </label>
                         <div class="task-info">
-                          <span class="task-text-km">{{ task.taskKm }}</span>
-                          <span class="task-text-en">{{ task.taskEn }}</span>
+                          <span class="task-text-km">{{ translationService.isEnglish() ? (task.taskEn || task.taskKm) : task.taskKm }}</span>
                         </div>
                         <div class="task-meta">
                           <span class="priority-badge" [ngClass]="task.priority">
-                            {{ task.priority === 'high' ? 'សំខាន់' : task.priority === 'medium' ? 'មធ្យម' : 'ទូទៅ' }}
+                            {{ task.priority }}
                           </span>
                           @if (task.dueDate) {
                             <span class="due-badge"><i class="fa-regular fa-calendar"></i> {{ task.dueDate }}</span>
@@ -200,9 +202,9 @@ import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorConta
             @for (vendor of planningService.vendors(); track vendor.id) {
               <div class="vendor-card glass-card">
                 <div class="vendor-header">
-                  <span class="vendor-category">{{ vendor.categoryKm }}</span>
+                  <span class="vendor-category">{{ translationService.isEnglish() ? (vendor.categoryEn || vendor.categoryKm) : vendor.categoryKm }}</span>
                   <span class="badge" [ngClass]="vendor.status === 'booked' ? 'badge-success' : 'badge-warning'">
-                    {{ vendor.status === 'booked' ? 'បានកក់រួចរាល់' : 'កំពុងចរចា' }}
+                    {{ vendor.status === 'booked' ? ('plan.status_done' | translate) : ('plan.status_pending' | translate) }}
                   </span>
                 </div>
                 <h3 class="vendor-name">{{ vendor.name }}</h3>
@@ -221,15 +223,15 @@ import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorConta
 
                 <div class="vendor-pricing">
                   <div class="price-item">
-                    <span class="price-label">តម្លៃសរុប៖</span>
+                    <span class="price-label">{{ 'budget.estimated' | translate }}</span>
                     <span class="price-val font-bold">\${{ vendor.quotedPriceUSD }}</span>
                   </div>
                   <div class="price-item">
-                    <span class="price-label">បានកក់៖</span>
+                    <span class="price-label">{{ 'budget.total_paid' | translate }}</span>
                     <span class="price-val text-green">\${{ vendor.depositUSD }}</span>
                   </div>
                   <div class="price-item">
-                    <span class="price-label">នៅសល់៖</span>
+                    <span class="price-label">{{ 'budget.remaining_due' | translate }}</span>
                     <span class="price-val text-red">\${{ vendor.remainingUSD }}</span>
                   </div>
                 </div>
@@ -240,7 +242,7 @@ import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorConta
 
                 <div class="vendor-actions no-print">
                   <button class="btn btn-sm btn-outline" (click)="planningService.deleteVendor(vendor.id)">
-                    <i class="fa-solid fa-trash-can"></i> លុប
+                    <i class="fa-solid fa-trash-can"></i> {{ 'common.delete' | translate }}
                   </button>
                 </div>
               </div>
@@ -260,11 +262,10 @@ import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorConta
                     <i class="fa-solid fa-chair"></i>
                   </div>
                   <div class="table-title-area">
-                    <h3>{{ table.tableNameKm }}</h3>
-                    <small>{{ table.tableNameEn }}</small>
+                    <h3>{{ translationService.isEnglish() ? (table.tableNameEn || table.tableNameKm) : table.tableNameKm }}</h3>
                   </div>
                   <div class="capacity-pill" [class.full]="table.assignedGuests.length >= table.capacity">
-                    {{ table.assignedGuests.length }} / {{ table.capacity }} កៅអី
+                    {{ table.assignedGuests.length }} / {{ table.capacity }}
                   </div>
                 </div>
 
@@ -274,7 +275,7 @@ import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorConta
 
                 <!-- Guests in this table -->
                 <div class="assigned-guests-list">
-                  <span class="section-sub">ភ្ញៀវដែលបានចាត់ចែង៖</span>
+                  <span class="section-sub">{{ 'plan.guests_assigned' | translate }}</span>
                   <div class="guest-tags">
                     @for (guestName of table.assignedGuests; track guestName) {
                       <span class="guest-tag">
@@ -284,16 +285,16 @@ import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorConta
                         </button>
                       </span>
                     } @empty {
-                      <span class="text-muted text-sm">មិនទាន់មានភ្ញៀវក្នុងតុនេះទេ</span>
+                      <span class="text-muted text-sm">{{ 'dash.empty_guests' | translate }}</span>
                     }
                   </div>
                 </div>
 
                 <!-- Add Guest to Table input -->
                 <div class="add-guest-input-row no-print">
-                  <input #guestInput type="text" placeholder="បញ្ចូលឈ្មោះភ្ញៀវ..." (keyup.enter)="addGuestToTable(table.id, guestInput)" />
+                  <input #guestInput type="text" [placeholder]="'dash.search_ph' | translate" (keyup.enter)="addGuestToTable(table.id, guestInput)" />
                   <button class="btn btn-sm btn-primary" (click)="addGuestToTable(table.id, guestInput)">
-                    <i class="fa-solid fa-plus"></i> បន្ថែម
+                    <i class="fa-solid fa-plus"></i> {{ 'dash.add_guest' | translate }}
                   </button>
                 </div>
               </div>
@@ -315,58 +316,27 @@ import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorConta
             <!-- Timeline Modal Form -->
             @if (modalType() === 'timeline') {
               <div class="form-group">
-                <label>ម៉ោង (Time) *</label>
-                <input type="text" [(ngModel)]="timelineForm.time" placeholder="ឧ. ០៩:០០ ព្រឹក" />
+                <label>{{ 'common.time' | translate }} *</label>
+                <input type="text" [(ngModel)]="timelineForm.time" placeholder="09:00" />
               </div>
               <div class="form-group">
-                <label>កម្មវិធីជាភាសាខ្មែរ (Title Khmer) *</label>
-                <input type="text" [(ngModel)]="timelineForm.titleKm" placeholder="ឧ. ពិធីភ្ជាប់ពាក្យ និងបំពាក់ចិញ្ចៀន" />
+                <label>{{ 'plan.modal_timeline_title' | translate }} *</label>
+                <input type="text" [(ngModel)]="timelineForm.titleKm" />
               </div>
               <div class="form-group">
-                <label>Title English</label>
-                <input type="text" [(ngModel)]="timelineForm.titleEn" placeholder="e.g. Ring Exchange Ceremony" />
-              </div>
-              <div class="form-group">
-                <label>ការពិពណ៌នា (Description)</label>
-                <textarea [(ngModel)]="timelineForm.descKm" rows="2" placeholder="ព័ត៌មានលម្អិត..."></textarea>
-              </div>
-              <div class="form-group">
-                <label>អ្នកទទួលបន្ទុក (Lead Person)</label>
-                <input type="text" [(ngModel)]="timelineForm.leadPerson" placeholder="ឧ. អាចារ្យ / លោកមេបា" />
+                <label>{{ 'budget.field_notes' | translate }}</label>
+                <textarea [(ngModel)]="timelineForm.descKm" rows="2"></textarea>
               </div>
             }
 
             <!-- Checklist Modal Form -->
             @if (modalType() === 'checklist') {
               <div class="form-group">
-                <label>ដំណាក់កាល (Phase) *</label>
-                <select [(ngModel)]="checklistForm.phase">
-                  <option value="3_months">៣ ខែមុន (3 Months Before)</option>
-                  <option value="1_month">១ ខែមុន (1 Month Before)</option>
-                  <option value="1_week">១ សប្តាហ៍មុន (1 Week Before)</option>
-                  <option value="day_before">១ ថ្ងៃមុន (Day Before)</option>
-                  <option value="event_day">ថ្ងៃកម្មវិធី (Event Day)</option>
-                  <option value="post_event">ក្រោយកម្មវិធី (Post Event)</option>
-                </select>
+                <label>{{ 'plan.modal_checklist_title' | translate }} *</label>
+                <input type="text" [(ngModel)]="checklistForm.taskKm" />
               </div>
               <div class="form-group">
-                <label>កិច្ចការត្រូវធ្វើជាភាសាខ្មែរ *</label>
-                <input type="text" [(ngModel)]="checklistForm.taskKm" placeholder="ឧ. និមន្តព្រះសង្ឃ ៥ អង្គ" />
-              </div>
-              <div class="form-group">
-                <label>Task in English</label>
-                <input type="text" [(ngModel)]="checklistForm.taskEn" placeholder="e.g. Invite 5 Monks" />
-              </div>
-              <div class="form-group">
-                <label>កម្រិតសំខាន់ (Priority)</label>
-                <select [(ngModel)]="checklistForm.priority">
-                  <option value="high">សំខាន់បំផុត (High)</option>
-                  <option value="medium">មធ្យម (Medium)</option>
-                  <option value="low">ទូទៅ (Low)</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>កាលបរិច្ឆេទកំណត់ (Due Date)</label>
+                <label>{{ 'common.date' | translate }}</label>
                 <input type="date" [(ngModel)]="checklistForm.dueDate" />
               </div>
             }
@@ -374,32 +344,20 @@ import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorConta
             <!-- Vendor Modal Form -->
             @if (modalType() === 'vendor') {
               <div class="form-group">
-                <label>ប្រភេទសេវាកម្ម (Category) *</label>
-                <input type="text" [(ngModel)]="vendorForm.categoryKm" placeholder="ឧ. សំអាងការ / តុអាហារ / ថតរូប" />
+                <label>{{ 'plan.modal_vendor_title' | translate }} *</label>
+                <input type="text" [(ngModel)]="vendorForm.name" />
               </div>
               <div class="form-group">
-                <label>ឈ្មោះអាជីវកម្ម / ហាង (Business Name) *</label>
-                <input type="text" [(ngModel)]="vendorForm.name" placeholder="ឧ. សំអាងការ សិរីមង្គល" />
-              </div>
-              <div class="form-group">
-                <label>អ្នកទំនាក់ទំនង (Contact Person)</label>
-                <input type="text" [(ngModel)]="vendorForm.contactPerson" placeholder="ឈ្មោះមេការ" />
-              </div>
-              <div class="form-group">
-                <label>លេខទូរស័ព្ទ (Phone Number) *</label>
+                <label>{{ 'dash.field_phone' | translate }} *</label>
                 <input type="text" [(ngModel)]="vendorForm.phone" placeholder="012 345 678" />
-              </div>
-              <div class="form-group">
-                <label>Telegram Handle</label>
-                <input type="text" [(ngModel)]="vendorForm.telegram" placeholder="@username" />
               </div>
               <div class="form-row">
                 <div class="form-group">
-                  <label>តម្លៃសរុប (USD)</label>
+                  <label>{{ 'budget.estimated' | translate }} (USD)</label>
                   <input type="number" [(ngModel)]="vendorForm.quotedPriceUSD" />
                 </div>
                 <div class="form-group">
-                  <label>បានកក់ (USD)</label>
+                  <label>{{ 'budget.total_paid' | translate }} (USD)</label>
                   <input type="number" [(ngModel)]="vendorForm.depositUSD" />
                 </div>
               </div>
@@ -408,31 +366,19 @@ import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorConta
             <!-- Table Modal Form -->
             @if (modalType() === 'table') {
               <div class="form-group">
-                <label>លេខរៀងតុ (Table Number) *</label>
-                <input type="number" [(ngModel)]="tableForm.tableNumber" min="1" />
+                <label>{{ 'plan.modal_table_title' | translate }} *</label>
+                <input type="text" [(ngModel)]="tableForm.tableNameKm" />
               </div>
               <div class="form-group">
-                <label>ឈ្មោះតុ (ភាសាខ្មែរ) *</label>
-                <input type="text" [(ngModel)]="tableForm.tableNameKm" placeholder="ឧ. តុលេខ ៦៖ ញាតិមិត្តខាងប្រុស" />
-              </div>
-              <div class="form-group">
-                <label>ឈ្មោះតុ (English)</label>
-                <input type="text" [(ngModel)]="tableForm.tableNameEn" placeholder="e.g. Table 6: Relatives" />
-              </div>
-              <div class="form-group">
-                <label>ចំនួនកៅអី (Capacity)</label>
+                <label>{{ 'plan.seats_total' | translate }}</label>
                 <input type="number" [(ngModel)]="tableForm.capacity" min="1" />
-              </div>
-              <div class="form-group">
-                <label>កំណត់ចំណាំទីតាំង (Notes)</label>
-                <input type="text" [(ngModel)]="tableForm.notes" placeholder="ឧ. តុខាងមុខ ជិតវេទិកា" />
               </div>
             }
           </div>
           <div class="modal-footer">
-            <button class="btn btn-secondary" (click)="closeModal()">បោះបង់</button>
+            <button class="btn btn-secondary" (click)="closeModal()">{{ 'common.cancel' | translate }}</button>
             <button class="btn btn-primary" (click)="saveModalItem()">
-              <i class="fa-solid fa-floppy-disk"></i> រក្សាទុក
+              <i class="fa-solid fa-floppy-disk"></i> {{ 'common.save' | translate }}
             </button>
           </div>
         </div>
@@ -1153,6 +1099,7 @@ import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorConta
 })
 export class PlanningComponent {
   readonly planningService = inject(PlanningService);
+  readonly translationService = inject(TranslationService);
 
   readonly activeTab = signal<'timeline' | 'checklist' | 'vendors' | 'seating'>('timeline');
   readonly modalType = signal<'timeline' | 'checklist' | 'vendor' | 'table' | null>(null);
@@ -1224,10 +1171,10 @@ export class PlanningComponent {
 
   getModalTitle(): string {
     switch (this.modalType()) {
-      case 'timeline': return 'បន្ថែមកាលវិភាគថ្មី';
-      case 'checklist': return 'បន្ថែមការងារត្រូវធ្វើថ្មី';
-      case 'vendor': return 'បន្ថែមអ្នកផ្គត់ផ្គង់ថ្មី';
-      case 'table': return 'បន្ថែមតុទទួលភ្ញៀវថ្មី';
+      case 'timeline': return this.translationService.t('plan.modal_timeline_title');
+      case 'checklist': return this.translationService.t('plan.modal_checklist_title');
+      case 'vendor': return this.translationService.t('plan.modal_vendor_title');
+      case 'table': return this.translationService.t('plan.modal_table_title');
       default: return '';
     }
   }

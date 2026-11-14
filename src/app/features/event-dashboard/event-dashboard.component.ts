@@ -7,28 +7,29 @@ import { GiftService } from '../../core/services/gift.service';
 import { PlanningService } from '../../core/services/planning.service';
 import { TemplateService } from '../../core/services/template.service';
 import { GasApiService } from '../../core/services/gas-api.service';
+import { TranslationService, TranslatePipe } from '../../core/services/translation.service';
 import { Guest } from '../../core/models/guest.model';
 
 @Component({
   selector: 'app-event-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, TranslatePipe],
   template: `
     <div class="event-dash-page">
       <!-- 1. EVENT COUNTDOWN & QUICK STATUS BANNER -->
       <div class="dash-welcome-card glass-card">
         <div class="welcome-left">
-          <span class="welcome-tag"><i class="fa-solid fa-sparkles gold-icon"></i> ផ្ទាំងគ្រប់គ្រងព្រឹត្តិការណ៍</span>
+          <span class="welcome-tag"><i class="fa-solid fa-sparkles gold-icon"></i> {{ 'edash.badge' | translate }}</span>
           <h2 class="welcome-title">{{ activePlan().title }}</h2>
           <p class="welcome-desc">
-            សូមស្វាគមន៍មកកាន់ផ្ទាំងគ្រប់គ្រងរួម! អ្នកអាចតាមដានភ្ញៀវ ចំណាយ កត់ចំណងដៃ កាលវិភាគ និងកែសម្រួលធៀបអញ្ជើញនៅទីនេះ។
+            {{ 'edash.welcome_desc' | translate }}
           </p>
         </div>
 
         <div class="welcome-countdown">
           <div class="countdown-circle">
             <span class="cd-num">{{ daysRemaining() }}</span>
-            <span class="cd-label">ថ្ងៃនៅសល់</span>
+            <span class="cd-label">{{ 'edash.days_left' | translate }}</span>
           </div>
           <span class="event-date-pill">
             <i class="fa-regular fa-calendar-check"></i> {{ activePlan().date }}
@@ -44,15 +45,15 @@ import { Guest } from '../../core/models/guest.model';
             <div class="kpi-icon-box blue">
               <i class="fa-solid fa-users"></i>
             </div>
-            <a [routerLink]="['/plans', planId(), 'guests']" class="kpi-link-btn" title="គ្រប់គ្រងភ្ញៀវ">
+            <a [routerLink]="['/plans', planId(), 'guests']" class="kpi-link-btn" [title]="'nav.guests' | translate">
               <i class="fa-solid fa-arrow-right"></i>
             </a>
           </div>
-          <span class="kpi-label">ភ្ញៀវអញ្ជើញសរុប</span>
-          <h3 class="kpi-value">{{ guests().length }} <small>នាក់</small></h3>
+          <span class="kpi-label">{{ 'edash.kpi_guests' | translate }}</span>
+          <h3 class="kpi-value">{{ guests().length }} <small>{{ 'edash.kpi_guests_unit' | translate }}</small></h3>
           <div class="kpi-footer-stats">
-            <span><i class="fa-solid fa-circle-check text-green"></i> បានឆ្លើយ៖ {{ rsvpYesCount() }}</span>
-            <span><i class="fa-solid fa-qrcode text-gold"></i> QR រួច៖ {{ qrGeneratedCount() }}</span>
+            <span><i class="fa-solid fa-circle-check text-green"></i> {{ 'edash.kpi_answered' | translate }} {{ rsvpYesCount() }}</span>
+            <span><i class="fa-solid fa-qrcode text-gold"></i> {{ 'edash.kpi_qr_done' | translate }} {{ qrGeneratedCount() }}</span>
           </div>
         </div>
 
@@ -62,16 +63,16 @@ import { Guest } from '../../core/models/guest.model';
             <div class="kpi-icon-box gold">
               <i class="fa-solid fa-wallet"></i>
             </div>
-            <a [routerLink]="['/plans', planId(), 'budget']" class="kpi-link-btn" title="មើលថវិកា">
+            <a [routerLink]="['/plans', planId(), 'budget']" class="kpi-link-btn" [title]="'nav.budget' | translate">
               <i class="fa-solid fa-arrow-right"></i>
             </a>
           </div>
-          <span class="kpi-label">ចំណាយជាក់ស្តែង</span>
+          <span class="kpi-label">{{ 'edash.kpi_actual_spent' | translate }}</span>
           <h3 class="kpi-value">\${{ budgetService.totalActual() }}</h3>
           <div class="kpi-footer-stats">
-            <span>ថវិកា៖ \${{ budgetService.totalAllocated() }}</span>
+            <span>{{ 'edash.kpi_budget' | translate }} \${{ budgetService.totalAllocated() }}</span>
             <span [class.text-green]="budgetService.remainingBudget() >= 0" [class.text-red]="budgetService.remainingBudget() < 0">
-              សល់៖ \${{ budgetService.remainingBudget() }}
+              {{ 'edash.kpi_remaining' | translate }} \${{ budgetService.remainingBudget() }}
             </span>
           </div>
         </div>
@@ -82,11 +83,11 @@ import { Guest } from '../../core/models/guest.model';
             <div class="kpi-icon-box green">
               <i class="fa-solid fa-gift"></i>
             </div>
-            <a [routerLink]="['/plans', planId(), 'gifts']" class="kpi-link-btn" title="សៀវភៅកត់ចំណងដៃ">
+            <a [routerLink]="['/plans', planId(), 'gifts']" class="kpi-link-btn" [title]="'nav.gifts' | translate">
               <i class="fa-solid fa-arrow-right"></i>
             </a>
           </div>
-          <span class="kpi-label">កត់ចំណងដៃសរុប</span>
+          <span class="kpi-label">{{ 'edash.kpi_gifts' | translate }}</span>
           <h3 class="kpi-value text-green">\${{ Math.round(giftSummary().combinedTotalUSD) }}</h3>
           <div class="kpi-footer-stats">
             <span>\${{ giftSummary().totalUSD }}</span>
@@ -100,15 +101,15 @@ import { Guest } from '../../core/models/guest.model';
             <div class="kpi-icon-box purple">
               <i class="fa-solid fa-list-check"></i>
             </div>
-            <a [routerLink]="['/plans', planId(), 'planning']" class="kpi-link-btn" title="មើលកាលវិភាគ">
+            <a [routerLink]="['/plans', planId(), 'planning']" class="kpi-link-btn" [title]="'nav.planning' | translate">
               <i class="fa-solid fa-arrow-right"></i>
             </a>
           </div>
-          <span class="kpi-label">ដំណើរការរៀបចំ</span>
+          <span class="kpi-label">{{ 'edash.kpi_tasks' | translate }}</span>
           <h3 class="kpi-value">{{ planningService.checklistProgressPercent() }}%</h3>
           <div class="kpi-footer-stats">
-            <span>រួច៖ {{ planningService.completedTasksCount() }}/{{ planningService.totalTasksCount() }}</span>
-            <span>អ្នកផ្គត់ផ្គង់៖ {{ planningService.vendors().length }}</span>
+            <span>{{ 'edash.kpi_completed' | translate }} {{ planningService.completedTasksCount() }}/{{ planningService.totalTasksCount() }}</span>
+            <span>{{ 'edash.kpi_vendors' | translate }} {{ planningService.vendors().length }}</span>
           </div>
         </div>
       </div>
@@ -118,79 +119,79 @@ import { Guest } from '../../core/models/guest.model';
         <!-- Template Card -->
         <div class="active-template-card glass-card">
           <div class="tmpl-card-header">
-            <h3><i class="fa-solid fa-palette gold-icon"></i> គំរូធៀបសកម្ម</h3>
+            <h3><i class="fa-solid fa-palette gold-icon"></i> {{ 'plans.template_label' | translate }}</h3>
             <span class="badge badge-gold">
-              {{ currentTemplate()?.tier === 'premium' ? 'VIP' : 'ឥតគិតថ្លៃ' }}
+              {{ currentTemplate()?.tier === 'premium' ? ('common.premium' | translate) : ('common.free' | translate) }}
             </span>
           </div>
 
           <div class="tmpl-preview-box">
             <img [src]="currentTemplate()?.previewImg" alt="Template Preview" class="tmpl-img" />
             <div class="tmpl-overlay-details">
-              <h4>{{ currentTemplate()?.nameKm }}</h4>
-              <p>{{ currentTemplate()?.descriptionKm }}</p>
+              <h4>{{ translationService.isEnglish() ? (currentTemplate()?.nameEn || currentTemplate()?.nameKm) : currentTemplate()?.nameKm }}</h4>
+              <p>{{ translationService.isEnglish() ? (currentTemplate()?.descriptionEn || currentTemplate()?.descriptionKm) : currentTemplate()?.descriptionKm }}</p>
             </div>
           </div>
 
           <div class="tmpl-actions-row">
             <a [routerLink]="['/plans', planId(), 'template']" class="btn btn-primary">
-              <i class="fa-solid fa-pen-to-square"></i> កែសម្រួលព័ត៌មានធៀប
+              <i class="fa-solid fa-pen-to-square"></i> {{ 'edash.qa_edit_template' | translate }}
             </a>
             <button class="btn btn-outline" (click)="copyShareLink()">
-              <i class="fa-solid fa-share-nodes"></i> ចម្លងតំណភ្ជាប់អញ្ជើញ
+              <i class="fa-solid fa-share-nodes"></i> {{ 'nav.invitation' | translate }}
             </button>
           </div>
         </div>
 
         <!-- Quick Navigation Cards Grid -->
         <div class="quick-nav-panel glass-card">
-          <h3><i class="fa-solid fa-compass gold-icon"></i> ផ្នែកសំខាន់ៗនៃព្រឹត្តិការណ៍</h3>
+          <h3><i class="fa-solid fa-compass gold-icon"></i> {{ 'edash.quick_actions' | translate }}</h3>
           <div class="quick-links-grid">
             <a [routerLink]="['/plans', planId(), 'guests']" class="quick-link-item">
               <div class="q-icon blue"><i class="fa-solid fa-qrcode"></i></div>
               <div class="q-text">
-                <strong>បញ្ជីភ្ញៀវ &amp; បង្កើត QR</strong>
-                <small>ទាញយកប័ណ្ណអញ្ជើញ PNG &amp; ZIP</small>
+                <strong>{{ 'nav.guests' | translate }}</strong>
+                <small>{{ 'dash.subtitle' | translate }}</small>
               </div>
             </a>
 
             <a [routerLink]="['/plans', planId(), 'budget']" class="quick-link-item">
               <div class="q-icon gold"><i class="fa-solid fa-wallet"></i></div>
               <div class="q-text">
-                <strong>ផែនការចំណាយ &amp; ថវិកា</strong>
-                <small>គ្រប់គ្រងការចំណាយ ដុល្លារ/រៀល</small>
+                <strong>{{ 'nav.budget' | translate }}</strong>
+                <small>{{ 'budget.subtitle' | translate }}</small>
               </div>
             </a>
 
             <a [routerLink]="['/plans', planId(), 'gifts']" class="quick-link-item">
               <div class="q-icon green"><i class="fa-solid fa-gift"></i></div>
               <div class="q-text">
-                <strong>សៀវភៅកត់ចំណងដៃ</strong>
-                <small>កត់ប្រាក់ចងដៃ &amp; ទាញយក CSV</small>
+                <strong>{{ 'nav.gifts' | translate }}</strong>
+                <small>{{ 'gifts.title' | translate }}</small>
               </div>
             </a>
 
             <a [routerLink]="['/plans', planId(), 'planning']" class="quick-link-item">
               <div class="q-icon purple"><i class="fa-solid fa-calendar-check"></i></div>
               <div class="q-text">
-                <strong>កាលវិភាគ &amp; អ្នកផ្គត់ផ្គង់</strong>
-                <small>របៀបវារៈ ៨ ដំណាក់កាល &amp; តុភ្ញៀវ</small>
+                <strong>{{ 'nav.planning' | translate }}</strong>
+                <small>{{ 'plan.subtitle' | translate }}</small>
               </div>
             </a>
 
             <a [routerLink]="['/plans', planId(), 'wishes']" class="quick-link-item">
               <div class="q-icon red"><i class="fa-solid fa-heart"></i></div>
               <div class="q-text">
-                <strong>សារជូនពរពីភ្ញៀវ</strong>
-                <small>មើលពាក្យជូនពរ និងការបញ្ជាក់ RSVP</small>
+                <strong>{{ 'wish.title' | translate }}</strong>
+                <small>{{ 'wish.subtitle' | translate }}</small>
               </div>
             </a>
 
             <a [routerLink]="['/plans', planId(), 'invitation']" target="_blank" class="quick-link-item highlight">
               <div class="q-icon gold"><i class="fa-solid fa-envelope-open-text"></i></div>
               <div class="q-text">
-                <strong>បើកមើលលិខិតអញ្ជើញពេញ</strong>
-                <small>ទំព័រដែលភ្ញៀវនឹងឃើញផ្ទាល់</small>
+                <strong>{{ 'nav.invitation' | translate }}</strong>
+                <small>{{ 'common.preview' | translate }}</small>
               </div>
             </a>
           </div>
@@ -554,6 +555,7 @@ import { Guest } from '../../core/models/guest.model';
   `]
 })
 export class EventDashboardComponent implements OnInit {
+  readonly translationService = inject(TranslationService);
   private readonly planService = inject(PlanService);
   readonly budgetService = inject(BudgetService);
   readonly giftService = inject(GiftService);

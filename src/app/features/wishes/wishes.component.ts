@@ -3,23 +3,24 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { GasApiService } from '../../core/services/gas-api.service';
+import { TranslatePipe } from '../../core/services/translation.service';
 import { GuestWish } from '../../core/models/guest.model';
 
 @Component({
   selector: 'app-wishes',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, TranslatePipe],
   template: `
     <div class="wishes-page">
       <div class="wishes-hero">
         <div class="rings-decor">
           <i class="fa-solid fa-heart gold-icon"></i>
         </div>
-        <h1 class="page-title">សារជូនពរ និងប្រសិទ្ធិពរជ័យ</h1>
-        <p class="page-subtitle">Congratulatory Wishes &amp; Blessings from Beloved Guests</p>
+        <h1 class="page-title">{{ 'wish.title' | translate }}</h1>
+        <p class="page-subtitle">{{ 'wish.subtitle' | translate }}</p>
         <div class="cta-row">
           <a routerLink="/" fragment="rsvp" class="btn btn-primary">
-            <i class="fa-solid fa-pen-fancy"></i> ផ្ញើសារជូនពររបស់អ្នក
+            <i class="fa-solid fa-pen-fancy"></i> {{ 'wish.send_btn' | translate }}
           </a>
         </div>
       </div>
@@ -29,11 +30,11 @@ import { GuestWish } from '../../core/models/guest.model';
         <div class="wishes-filter-bar">
           <div class="count-badge">
             <i class="fa-solid fa-envelope"></i>
-            <span>សារជូនពរសរុប៖ <strong>{{ wishes().length }}</strong> សារ</span>
+            <span>{{ 'wish.total_label' | translate }} <strong>{{ wishes().length }}</strong> {{ 'wish.unit' | translate }}</span>
           </div>
           <div class="search-box">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" [(ngModel)]="searchQuery" placeholder="ស្វែងរកតាមឈ្មោះភ្ញៀវ ឬពាក្យជូនពរ..." />
+            <input type="text" [(ngModel)]="searchQuery" [placeholder]="'wish.search_ph' | translate" />
           </div>
         </div>
 
@@ -49,7 +50,7 @@ import { GuestWish } from '../../core/models/guest.model';
                   <span class="guest-name">{{ wish.title ? wish.title + ' ' : '' }}{{ wish.name }}</span>
                   <span class="badge" [ngClass]="wish.rsvp === 'no' ? 'badge-danger' : 'badge-success'">
                     <i class="fa-solid" [ngClass]="wish.rsvp === 'no' ? 'fa-circle-xmark' : 'fa-circle-check'"></i>
-                    {{ wish.rsvp === 'no' ? 'មិនបានចូលរួម' : 'បានចូលរួម' }}
+                    {{ wish.rsvp === 'no' ? ('wish.not_attended' | translate) : ('wish.attended' | translate) }}
                   </span>
                 </div>
               </div>
@@ -60,7 +61,7 @@ import { GuestWish } from '../../core/models/guest.model';
 
               <div class="wish-message-body">
                 <i class="fa-solid fa-quote-left quote-icon"></i>
-                <p class="wish-quote">{{ wish.note || 'សូមជូនពរឱ្យមានសុភមង្គល និងស្រឡាញ់គ្នារហូតដល់ចាស់កោងខ្នង!' }}</p>
+                <p class="wish-quote">{{ wish.note }}</p>
               </div>
 
               <div class="wish-footer">
@@ -72,9 +73,9 @@ import { GuestWish } from '../../core/models/guest.model';
           } @empty {
             <div class="empty-wishes glass-card">
               <i class="fa-regular fa-comments"></i>
-              <h3>មិនទាន់មានសារជូនពរត្រូវនឹងការស្វែងរកទេ</h3>
-              <p>សូមចុចប៊ូតុងខាងក្រោមដើម្បីផ្ញើសារជូនពរដំបូង!</p>
-              <a routerLink="/" fragment="rsvp" class="btn btn-primary">ផ្ញើសារឥឡូវនេះ</a>
+              <h3>{{ 'wish.empty_title' | translate }}</h3>
+              <p>{{ 'wish.empty_desc' | translate }}</p>
+              <a routerLink="/" fragment="rsvp" class="btn btn-primary">{{ 'wish.send_now' | translate }}</a>
             </div>
           }
         </div>
