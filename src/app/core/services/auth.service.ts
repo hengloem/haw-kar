@@ -130,6 +130,24 @@ export class AuthService {
     return { success: true, message: 'បានប្តូរពាក្យសម្ងាត់ដោយជោគជ័យ!' };
   }
 
+  resetPassword(email: string, newPassword?: string): { success: boolean; message?: string } {
+    const users = this.getUsersDB();
+    const user = users.find(u => u.email.toLowerCase() === email.toLowerCase().trim());
+    if (!user) {
+      return { success: false, message: 'រកមិនឃើញគណនីដែលប្រើប្រាស់អ៊ីមែលនេះទេ' };
+    }
+    if (newPassword) {
+      if (newPassword.length < 6) {
+        return { success: false, message: 'ពាក្យសម្ងាត់ថ្មីត្រូវមានយ៉ាងហោចណាស់ ៦ តួអក្សរ' };
+      }
+      const passwords = this.getPasswordsDB();
+      passwords[user.id] = newPassword;
+      this.savePasswordsDB(passwords);
+      return { success: true, message: 'បានកំណត់ពាក្យសម្ងាត់ថ្មីដោយជោគជ័យ! សូមចូលគណនី។' };
+    }
+    return { success: true, message: 'លេខកូដកំណត់ឡើងវិញត្រូវបានផ្ញើទៅកាន់អ៊ីមែលរបស់អ្នក!' };
+  }
+
   upgradeToPremium(): void {
     const current = this.currentUser();
     if (!current) return;
