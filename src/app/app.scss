@@ -7,8 +7,8 @@
   display: flex;
   min-height: 100vh;
   width: 100%;
-  background: var(--bg-body, #0f0205);
-  color: var(--text-color, #f8fafc);
+  background: #f8fafc;
+  color: #1e293b;
   position: relative;
 }
 
@@ -36,7 +36,8 @@
   flex-direction: column;
   position: relative;
   overflow-x: hidden;
-  background: var(--bg-body, #0f0205);
+  background: #f8fafc;
+  color: #1e293b;
 }
 
 .mobile-top-header {

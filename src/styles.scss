@@ -100,19 +100,45 @@ input, select, textarea {
   flex-direction: column;
 }
 
-/* Glassmorphism Cards */
+/* Glassmorphism & Dashboard Cards */
 .glass-card {
-  background: rgba(255, 255, 255, 0.95);
+  background: #ffffff;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(245, 184, 15, 0.25);
+  border: 1px solid rgba(245, 184, 15, 0.28);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .glass-card:hover {
-  border-color: rgba(245, 184, 15, 0.45);
+  border-color: rgba(245, 184, 15, 0.5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Standardized Main Content Page Layouts (Eliminates excessive gaps & aligns content) */
+.event-dash-page,
+.dashboard-page,
+.budget-page,
+.planning-page,
+.gifts-page,
+.plans-page,
+.editor-page,
+.wishes-page,
+.profile-page {
+  width: 100% !important;
+  max-width: 1560px !important;
+  margin: 0 !important;
+  padding: 24px 32px 64px !important;
+  animation: fadeIn 0.2s ease-out;
+
+  @media (max-width: 1024px) {
+    padding: 20px 20px 48px !important;
+  }
+
+  @media (max-width: 640px) {
+    padding: 16px 14px 40px !important;
+  }
 }
 
 /* Buttons */
