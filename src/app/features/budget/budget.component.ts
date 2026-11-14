@@ -15,7 +15,7 @@ import { BudgetCategory, BudgetItem, PaymentStatus } from '../../core/models/bud
         <div class="header-content">
           <div class="header-title-box">
             <h1><i class="fa-solid fa-wallet gold-icon"></i> ផែនការចំណាយពិធីភ្ជាប់ពាក្យ</h1>
-            <p class="subtitle">Engagement Ceremony Budget & Expense Management</p>
+            <p class="subtitle">គ្រប់គ្រង និងតាមដានខ្ទង់ចំណាយក្នុងពិធីភ្ជាប់ពាក្យ</p>
           </div>
           <div class="header-actions no-print">
             <button class="btn btn-outline" (click)="toggleCurrency()">

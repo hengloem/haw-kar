@@ -15,7 +15,7 @@ import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorConta
         <div class="header-content">
           <div class="title-box">
             <h1><i class="fa-solid fa-calendar-check gold-icon"></i> កាលវិភាគ &amp; ផែនការរៀបចំពិធី</h1>
-            <p class="subtitle">Ceremony Run-of-Show, Wedding Checklist, Vendors &amp; Table Arrangement</p>
+            <p class="subtitle">រៀបចំកាលវិភាគពិធី បញ្ជីការងារ អ្នកផ្គត់ផ្គង់ និងតុភ្ញៀវ</p>
           </div>
           <div class="header-actions no-print">
             <button class="btn btn-secondary" (click)="printPlanning()">
@@ -47,21 +47,21 @@ import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorConta
       <div class="planning-nav-tabs no-print">
         <button class="nav-tab" [class.active]="activeTab() === 'timeline'" (click)="activeTab.set('timeline')">
           <i class="fa-solid fa-clock-rotate-left"></i>
-          <span>របៀបវារៈប្រចាំថ្ងៃ (Timeline)</span>
+          <span>របៀបវារៈប្រចាំថ្ងៃ</span>
         </button>
         <button class="nav-tab" [class.active]="activeTab() === 'checklist'" (click)="activeTab.set('checklist')">
           <i class="fa-solid fa-list-check"></i>
-          <span>បញ្ជីការងារត្រូវធ្វើ (Checklist)</span>
+          <span>បញ្ជីការងារត្រូវធ្វើ</span>
           <span class="tab-badge">{{ planningService.completedTasksCount() }}/{{ planningService.totalTasksCount() }}</span>
         </button>
         <button class="nav-tab" [class.active]="activeTab() === 'vendors'" (click)="activeTab.set('vendors')">
           <i class="fa-solid fa-handshake"></i>
-          <span>អ្នកផ្គត់ផ្គង់ (Vendors)</span>
+          <span>អ្នកផ្គត់ផ្គង់</span>
           <span class="tab-badge">{{ planningService.vendors().length }}</span>
         </button>
         <button class="nav-tab" [class.active]="activeTab() === 'seating'" (click)="activeTab.set('seating')">
           <i class="fa-solid fa-chair"></i>
-          <span>រៀបចំតុទទួលភ្ញៀវ (Seating)</span>
+          <span>រៀបចំតុទទួលភ្ញៀវ</span>
         </button>
       </div>
 
@@ -72,7 +72,7 @@ import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorConta
             <div class="intro-left">
               <span class="date-badge"><i class="fa-regular fa-calendar"></i> ថ្ងៃអាទិត្យ ទី០១ ខែមីនា ឆ្នាំ២០២៦</span>
               <h2>របៀបវារៈសិរីមង្គលពិធីភ្ជាប់ពាក្យ លឹម ហេង &amp; រី គឹមលី</h2>
-              <p>សូមចុចលើប្រអប់ធីក (Checkbox) នៅពេលដំណាក់កាលនីមួយៗត្រូវបានបញ្ចប់ដោយជោគជ័យ</p>
+              <p>សូមចុចលើប្រអប់ធីក នៅពេលដំណាក់កាលនីមួយៗត្រូវបានបញ្ចប់ដោយជោគជ័យ</p>
             </div>
             <div class="intro-stats">
               <span class="stats-number">{{ getCompletedTimelineCount() }} / {{ planningService.timeline().length }}</span>

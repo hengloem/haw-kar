@@ -324,7 +324,7 @@ import { TranslatePipe } from '../../core/services/translation.service';
                     class="device-btn"
                     [class.active]="previewDevice() === 'mobile'"
                     (click)="previewDevice.set('mobile')"
-                    title="ទូរស័ព្ទដៃ (Mobile)"
+                    title="ទូរស័ព្ទដៃ"
                   >
                     <i class="fa-solid fa-mobile-screen"></i>
                   </button>
@@ -332,7 +332,7 @@ import { TranslatePipe } from '../../core/services/translation.service';
                     class="device-btn"
                     [class.active]="previewDevice() === 'tablet'"
                     (click)="previewDevice.set('tablet')"
-                    title="ថេប្លេត (Tablet)"
+                    title="ថេប្លេត"
                   >
                     <i class="fa-solid fa-tablet-screen-button"></i>
                   </button>

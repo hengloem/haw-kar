@@ -30,7 +30,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
           type="button"
           class="collapse-toggle-btn desktop-only"
           (click)="toggleCollapse.emit()"
-          [title]="collapsed() ? 'Expand Sidebar' : 'Collapse Sidebar'"
+          [title]="collapsed() ? ('nav.expand_menu' | translate) : ('nav.collapse_menu' | translate)"
           aria-label="Toggle Sidebar Collapse"
         >
           <i class="fa-solid" [ngClass]="collapsed() ? 'fa-chevron-right' : 'fa-chevron-left'"></i>
@@ -97,7 +97,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
         <!-- Section: Event Management -->
         <div class="nav-group">
           @if (!collapsed()) {
-            <span class="group-label">{{ 'nav.overview' | translate }} / ការគ្រប់គ្រង</span>
+            <span class="group-label">{{ 'nav.group_management' | translate }}</span>
           }
 
           <a
@@ -201,7 +201,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
             <div class="nav-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
             @if (!collapsed()) {
               <span class="nav-label">{{ 'nav.invitation' | translate }}</span>
-              <span class="live-pill">LIVE</span>
+              <span class="live-pill">{{ 'nav.live_badge' | translate }}</span>
             }
           </a>
         </div>
@@ -211,7 +211,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
         <!-- Section: General & Account -->
         <div class="nav-group">
           @if (!collapsed()) {
-            <span class="group-label">ប្រព័ន្ធ / System</span>
+            <span class="group-label">{{ 'nav.group_system' | translate }}</span>
           }
 
           <a
@@ -289,9 +289,9 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
               <strong class="user-name">{{ currentUser()?.name || 'គណនី' }}</strong>
               <div class="user-tier-row">
                 <span class="tier-badge" [ngClass]="currentUser()?.tier === 'premium' ? 'tier-premium' : 'tier-free'">
-                  {{ currentUser()?.tier === 'premium' ? 'VIP' : 'Free' }}
+                  {{ currentUser()?.tier === 'premium' ? ('nav.vip_tier' | translate) : ('nav.free_tier' | translate) }}
                 </span>
-                <span class="quota-text">{{ planService.eventCount() }}/{{ currentUser()?.maxEvents || 3 }} Events</span>
+                <span class="quota-text">{{ planService.eventCount() }}/{{ currentUser()?.maxEvents || 3 }} {{ 'nav.events_count_unit' | translate }}</span>
               </div>
             </div>
           }

@@ -11,7 +11,7 @@ export class AuthService {
 
   private readonly defaultDemoUser: User = {
     id: 'usr_heng_loem',
-    name: 'លឹម ហេង (Heng Loem)',
+    name: 'លឹម ហេង',
     email: 'heng@loemheng.com',
     phone: '012 888 999',
     avatarUrl: 'assets/images/heng-logo.png',

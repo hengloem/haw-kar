@@ -15,7 +15,7 @@ import { Guest } from '../../core/models/guest.model';
       <div class="dash-header">
         <div class="header-left">
           <h1><i class="fa-solid fa-qrcode gold-icon"></i> ផ្ទាំងគ្រប់គ្រង &amp; បង្កើត QR លិខិតអញ្ជើញ</h1>
-          <p class="subtitle">QR Invitation Admin Dashboard &amp; Guest Management</p>
+          <p class="subtitle">គ្រប់គ្រងបញ្ជីភ្ញៀវកិត្តិយស និងបង្កើតកាតអញ្ជើញ QR</p>
         </div>
         <div class="header-stats">
           <div class="stat-pill">

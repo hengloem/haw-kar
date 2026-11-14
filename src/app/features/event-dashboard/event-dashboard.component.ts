@@ -48,7 +48,7 @@ import { Guest } from '../../core/models/guest.model';
               <i class="fa-solid fa-arrow-right"></i>
             </a>
           </div>
-          <span class="kpi-label">ភ្ញៀវអញ្ជើញសរុប (Guests)</span>
+          <span class="kpi-label">ភ្ញៀវអញ្ជើញសរុប</span>
           <h3 class="kpi-value">{{ guests().length }} <small>នាក់</small></h3>
           <div class="kpi-footer-stats">
             <span><i class="fa-solid fa-circle-check text-green"></i> បានឆ្លើយ៖ {{ rsvpYesCount() }}</span>
@@ -66,7 +66,7 @@ import { Guest } from '../../core/models/guest.model';
               <i class="fa-solid fa-arrow-right"></i>
             </a>
           </div>
-          <span class="kpi-label">ចំណាយជាក់ស្តែង (Actual Spent)</span>
+          <span class="kpi-label">ចំណាយជាក់ស្តែង</span>
           <h3 class="kpi-value">\${{ budgetService.totalActual() }}</h3>
           <div class="kpi-footer-stats">
             <span>ថវិកា៖ \${{ budgetService.totalAllocated() }}</span>
@@ -86,11 +86,11 @@ import { Guest } from '../../core/models/guest.model';
               <i class="fa-solid fa-arrow-right"></i>
             </a>
           </div>
-          <span class="kpi-label">កត់ចំណងដៃសរុប (Wedding Gifts)</span>
+          <span class="kpi-label">កត់ចំណងដៃសរុប</span>
           <h3 class="kpi-value text-green">\${{ Math.round(giftSummary().combinedTotalUSD) }}</h3>
           <div class="kpi-footer-stats">
-            <span>\${{ giftSummary().totalUSD }} USD</span>
-            <span>{{ (giftSummary().totalKHR).toLocaleString() }} ៛ KHR</span>
+            <span>\${{ giftSummary().totalUSD }}</span>
+            <span>{{ (giftSummary().totalKHR).toLocaleString() }} ៛</span>
           </div>
         </div>
 
@@ -104,7 +104,7 @@ import { Guest } from '../../core/models/guest.model';
               <i class="fa-solid fa-arrow-right"></i>
             </a>
           </div>
-          <span class="kpi-label">ដំណើរការរៀបចំ (Planning Progress)</span>
+          <span class="kpi-label">ដំណើរការរៀបចំ</span>
           <h3 class="kpi-value">{{ planningService.checklistProgressPercent() }}%</h3>
           <div class="kpi-footer-stats">
             <span>រួច៖ {{ planningService.completedTasksCount() }}/{{ planningService.totalTasksCount() }}</span>
@@ -118,9 +118,9 @@ import { Guest } from '../../core/models/guest.model';
         <!-- Template Card -->
         <div class="active-template-card glass-card">
           <div class="tmpl-card-header">
-            <h3><i class="fa-solid fa-palette gold-icon"></i> គំរូធៀបសកម្ម (Active Template)</h3>
+            <h3><i class="fa-solid fa-palette gold-icon"></i> គំរូធៀបសកម្ម</h3>
             <span class="badge badge-gold">
-              {{ currentTemplate()?.tier === 'premium' ? 'Premium VIP' : 'Free' }}
+              {{ currentTemplate()?.tier === 'premium' ? 'VIP' : 'ឥតគិតថ្លៃ' }}
             </span>
           </div>
 
