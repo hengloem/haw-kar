@@ -1,333 +1,154 @@
-# 💍 H&L Engagement Invitation System (2026)
+# 💍 H&L Engagement & Wedding Planning System (2026)
 
-A modern, mobile‑first **Khmer engagement ceremony invitation system**, featuring a **QR invitation dashboard** for personalized guest management, optimized for **SEO**, **performance**, and **privacy‑safe guest tracking**.
+A modern, mobile-first **Khmer Engagement Invitation, Guest Management & Planning System** built with **Angular 20 (Standalone Components & Signals)**.
 
-🔗 **Live Website:** [https://engagement.loemheng.com/](https://engagement.loemheng.com/)
-🔗 **QR Dashboard:** [https://engagement.loemheng.com/dashboard.html](https://engagement.loemheng.com/dashboard.html)
+Features a royal Khmer aesthetic, personalized QR code generation, a full-fledged **Budget Planner**, ceremony **Timeline & Run-of-Show**, phased **Wedding Checklist**, **Vendor Directory**, and **Table Seating Planner**.
 
 ---
 
 ## 📌 Project Overview
 
-This project is a **complete invitation system** for the engagement ceremony of:
-
-* **លឹម ហេង (Loem Heng)**
-* **រី គឹមលី (Ry Kimly)**
-
-📅 **Date:** Sunday, 01 March 2026
-📍 **Location:** Prasat Bakong District, Siem Reap Province, Cambodia
-
-The system consists of two parts:
-1. **Public-facing Website** – Beautiful Khmer‑traditional invitation
-2. **Admin Dashboard** – QR invitation generator and guest management
+Built for the engagement ceremony of:
+* **លឹម ហេង (Loem Heng)** & **រី គឹមលី (Ry Kimly)**
+* 📅 **Date:** Sunday, 01 March 2026 (០១ មីនា ២០២៦)
+* 📍 **Location:** Prasat Bakong District, Siem Reap Province, Cambodia
 
 ---
 
-## ✨ Features
+## ✨ System Modules & Features
 
-### 🎨 Public Website Features
-* Mobile‑first responsive design
-* Khmer traditional visual elements
-* Floating heart background animation
-* Bottom navigation for fast access
+### 1. 💍 Public Khmer Engagement Invitation (`/` or `/invitation`)
+* **Traditional Khmer Royal Aesthetic**: Gold ornamentations, traditional dividers (`kbach`), and responsive video & music player (`nisai.mp3`).
+* **Personalized Guest Experience**: Dynamic guest greeting via `?gid=...` (e.g. `?gid=001` welcomes *ឯកឧត្តម ជា សុផារ៉ា*).
+* **Live Khmer Countdown Timer**: Khmer numerals (`០, ១, ២, ៣...`) counting down to the auspicious ceremony hour.
+* **Ceremony Agenda**: Detailed run of show with Khmer icons.
+* **Interactive KHQR Payment**: Instant toggle between USD (\$) and KHR (៛) for traditional monetary gifts (*ចងដៃ*).
+* **Location & Maps**: Direct deep-links to Google Maps & "Add to Google Calendar" button.
+* **Live RSVP & Wishes Wall**: Submits directly to the Google Apps Script backend with real-time feedback.
+* **Mobile Sticky Navigation**: Smooth scroll anchors for mobile visitors.
 
-### 🗓️ Event Content
-* Engagement ceremony details
-* Countdown timer
-* Program agenda
-* Google Maps location link
-* KHQR payment (USD / KHR toggle)
-* RSVP & congratulation message form
+### 2. 📱 Guest & QR Generator Dashboard (`/dashboard`)
+* **High-Definition Canvas Engine**: 857×450px @2x retina rendering with *Khmer OS Muol Light* font and precision QR positioning.
+* **Single PNG Download**: Instant card export for any guest.
+* **Batch ZIP Download**: Parallel card generation and zipped export via `JSZip` with a visual progress bar.
+* **Smart Messaging Templates**: Template editor supporting `{title}`, `{name}`, and `{gid}` placeholders with 1-click clipboard copy for Telegram/Facebook.
+* **Live Google Sheet Sync**: Fetches guest rosters, RSVP responses, and saves personalized messages.
 
-### 📱 QR Invitation Dashboard
-* **Personalized QR Generation** – Unique QR codes per guest
-* **Guest Management** – Import, search, and manage guest lists
-* **Batch Processing** – Generate all invitations as ZIP download
-* **Real-time Preview** – See invitation before generation
-* **High-resolution Output** – 857×450px @2x retina images
-* **Automatic Font Handling** – Proper Khmer OS Muol Light rendering
+### 3. 💰 Wedding & Engagement Budget Planner (`/budget`)
+* **Financial Overview**: Total Budget, Estimated Cost, Actual Spent, Paid Amount, and Remaining Due.
+* **Visual Progress Meter**: Circular & linear utilization bars with budget variance alerts (under/over budget).
+* **Multi-Currency Support**: Real-time USD (\$) ⇄ KHR (៛) switcher with customizable exchange rate.
+* **Categorized Expenses**:
+  - 👗 Traditional Attire & Jewelry
+  - 💍 Engagement Rings
+  - 🪷 Monk Blessings & Offerings
+  - 🍎 Fruit Procession & Gifts
+  - 🍲 Food, Catering & Drinks
+  - 🌸 Floral Arch & Venue Decoration
+  - 📸 Photography & Cinematography
+  - 🎵 Traditional Music & Emcee
+  - 💌 Invitations & Souvenirs
+  - 🪙 Miscellaneous & Contingency
+* **Add/Edit/Delete**: Interactive modal form for managing line items with payment status (`Pending`, `Deposit`, `Paid`).
+* **Export & Print**: One-click CSV export and print-friendly report.
 
-### 🔍 SEO & Discoverability
-* Optimized meta title & description (Khmer + English)
-* Open Graph & Twitter Card for social sharing
-* Structured Data (Schema.org – Event)
-* Sitemap & robots.txt
-* Canonical URL handling
-* Khmer keyword optimization
+### 4. 📋 Ceremony Timeline & Planning Hub (`/planning`)
+* **Ceremony Run-of-Show**: 8 traditional Khmer milestones (07:00 AM Monk chanting to 13:30 PM banquet close) with live event-day checkmarks and role assignments.
+* **Phased Checklist**: Organized by milestones (*3 Months Before*, *1 Month Before*, *1 Week Before*, *Day Before*, *Event Day*, *Post Event*) with priority badges and progress tracking.
+* **Vendor Directory**: Contact hub for Bridal Shop, Caterer, Photographer, Floral Decor, and Makeup Artist with direct phone/Telegram links, quoted prices, and remaining balances.
+* **Table Seating Planner**: Interactive layout with seat capacity tracking and guest assignment.
 
-### 🔐 Privacy & Security
-* Guest‑specific URLs via encoded parameters
-* Canonical + noindex protection for guest URLs
-* No personal guest data indexed by search engines
-* All guest data handled client-side (no server storage)
-
-### 📊 Analytics & Tracking
-* Google Analytics 4 (GA4) ready
-* Track RSVP submission
-* Track KHQR usage (USD / KHR)
-* Track Google Maps clicks
-* QR scan tracking (via guest-specific URLs)
-
----
-
-## 🧱 Project Structure
-
-```
-/ (root)
-├── index.html                    # Main invitation website
-├── dashboard.html                # QR invitation dashboard
-├── README.md
-├── sitemap.xml
-├── robots.txt
-├── favicon.ico
-│
-├── css/
-│   ├── main.min.css              # Main website styles
-│   └── dashboard.min.css         # Dashboard styles (minified)
-│
-├── js/
-│   ├── app.min.js                # Main website scripts
-│   ├── dashboard.min.js          # Dashboard scripts (minified)
-│   └── config.js                 # Configuration (script URLs, etc.)
-│
-├── assets/
-│   ├── images/
-│   │   ├── og-cover.jpg          # Social sharing image
-│   │   ├── hl-event-maps.png     # Event location map
-│   │   ├── usd.png               # USD QR code
-│   │   ├── khr.png               # KHR QR code
-│   │   ├── qr-code-cover.png     # QR invitation background
-│   │   └── decorative patterns
-│   ├── fonts/
-│   │   ├── KhmerOSmuollight.ttf  # Khmer OS Muol Light font
-│   │   └── Kantumruy-Regular.ttf # Kantumruy Regular font
-│   └── videos/
-│       └── (optional background video)
-```
+### 5. 💝 Guest Wishes Wall (`/wishes`)
+* Dedicated festive gallery showcasing all guest blessings and congratulatory messages with search and RSVP filters.
 
 ---
 
-## 🎯 QR Dashboard Technical Features
+## 🛠️ Technology Stack
 
-### 📊 Dashboard Interface
-* **Modern Split-panel Design** – Preview left, guest list right
-* **Real-time Stats** – Total guests, processed, pending counts
-* **Search & Filter** – Instant guest search by name
-* **Pagination** – Handles large guest lists efficiently
-* **Progress Tracking** – Visual progress bar for batch operations
-* **Responsive Design** – Works on desktop and tablet
-
-### 🖼️ QR Generation Engine
-* **High-quality Output** – 1714×900px (2x retina) PNG images
-* **Khmer Text Wrapping** – Automatic line breaking for long names
-* **Precise Positioning** – Exact QR (503×190px) and name (450×90px) placement
-* **Background Integration** – Seamless overlay on invitation design
-* **Batch Processing** – Parallel generation with progress tracking
-
-### 🔧 Technology Stack
-* **Frontend**: Vanilla JavaScript, HTML5 Canvas
-* **QR Generation**: QRCode.js library
-* **Image Processing**: HTML2Canvas for canvas rendering
-* **File Packaging**: JSZip for batch ZIP downloads
-* **Font Handling**: Web Fonts with proper Khmer support
-* **Data Fetching**: JSONP for cross-domain guest data
+* **Framework**: Angular 20 (Standalone Components, Signals, Modern Control Flow `@if` / `@for`)
+* **Language**: TypeScript 5.8
+* **Styling**: SCSS with Custom CSS variables, Khmer typography, and Print Media styles
+* **Icons**: FontAwesome 6
+* **QR Generation**: `qrcode` library
+* **Archiving & Batch Processing**: `jszip`
+* **API Backend**: Google Apps Script with JSONP and POST fetch
+* **Offline Storage**: LocalStorage with automatic cache fallback
 
 ---
 
-## 🚀 Setup & Deployment
+## 🚀 Getting Started
 
-### 1. Hosting Setup
+### Prerequisites
+* Node.js v18+ (tested on Node v22.16.0)
+* npm v9+ (tested on npm 11.6.1)
+
+### Installation
 ```bash
-# Upload all files to hosting root directory
-# Ensure folder structure is preserved
+# Install dependencies
+npm install
 ```
 
-### 2. Configuration
-Edit `js/config.js`:
-```javascript
-window.APP_CONFIG = {
-    scriptId: 'YOUR_SCRIPT_ID',
-    scriptUrl: 'YOUR_SCRIPT_URL',
-    scriptExec: 'YOUR_SCRIPT_EXEC'
-};
-```
-
-### 3. Font Setup
-* Ensure Khmer OS Muol Light font is loaded properly
-* Test font rendering on different devices
-* Implement font loading fallbacks
-
-### 4. SEO Configuration
-* Submit sitemap to Google Search Console
-* Verify canonical URLs
-* Test social sharing previews
-* Validate structured data
-
-### 5. Dashboard Testing
-1. Load dashboard.html
-2. Verify guest data loads correctly
-3. Test QR generation for single guest
-4. Test batch ZIP download
-5. Verify image quality and text rendering
-
----
-
-## 📈 Performance Optimization
-
-### Website Performance
-* Lazy loading images
-* Optimized CSS loading
-* Reduced animation impact on mobile
-* Supports Core Web Vitals (mobile) best practices
-
-### Dashboard Performance
-* Client-side processing (no server load)
-* Progressive image generation
-* Efficient font loading
-* Memory-optimized canvas operations
-* Batch processing with progress feedback
-
----
-
-## 🔐 Security Considerations
-
-### Data Privacy
-* All guest data processed client-side
-* No personal data stored on server
-* Guest URLs use encoded parameters
-* QR codes contain only guest-specific URLs
-
-### Access Control
-* Dashboard should be password-protected
-* Guest data fetched via secure endpoints
-* API keys stored in client-side config
-* No sensitive data in public repository
-
----
-
-## 💡 Usage Guide
-
-### For Event Organizers
-1. **Prepare Guest List**: Create a spreadsheet with guest names
-2. **Import to System**: Use the provided data import format
-3. **Generate Invitations**: Use dashboard to create QR invitations
-4. **Distribute**: Send personalized QR codes to guests
-5. **Track RSVPs**: Monitor responses via guest URL tracking
-
-### For Guests
-1. **Receive QR Code**: Get personalized invitation
-2. **Scan QR Code**: Use smartphone camera
-3. **View Invitation**: See personalized event details
-4. **RSVP**: Submit attendance confirmation
-5. **Share**: Share with family members
-
----
-
-## 🛠️ Development Commands
-
-### Local Testing
+### Development Server
 ```bash
-# Start local server for testing
-python3 -m http.server 8000
-
-# Test dashboard at:
-http://localhost:8000/dashboard.html
+# Run local dev server on http://localhost:4200/
+npm start
 ```
 
-### Image Optimization
+### Production Build
 ```bash
-# Optimize PNG images (requires pngquant)
-pngquant --quality=65-80 qr-code-cover.png
+# Compile optimized production bundle to dist/
+npm run build
 ```
 
-### Minification
+### Running Tests
 ```bash
-# Minify CSS
-cssnano css/dashboard.css css/dashboard.min.css
-
-# Minify JavaScript
-terser js/dashboard.js -o js/dashboard.min.js
+# Run unit tests with Karma and ChromeHeadless
+npm test -- --watch=false --browsers=ChromeHeadless
 ```
 
 ---
 
-## 📊 SEO Audit Summary
+## 📁 Project Structure
 
-* **Overall SEO Score:** 97–98 / 100
-* Mobile‑friendly (both website and dashboard)
-* Khmer‑language optimized
-* Event‑based structured data
-* Social preview ready
-* Fast loading times (< 2s)
-
----
-
-## 🎨 Design System
-
-### Colors
-* Primary: #e63946 (Engagement red)
-* Secondary: #4f46e5 (Royal purple)
-* Background: #f5f5f5 (Light gray)
-* Text: #333333 (Dark gray)
-* Khmer Gold: #f5b80f (Name text color)
-
-### Typography
-* **Khmer OS Muol Light** – Guest names, headings
-* **Kantumruy Regular** – Body text, interface
-* **System Sans** – Fallback for unsupported characters
-
-### Spacing
-* Base unit: 8px
-* Card padding: 25px
-* Section margin: 30px
-* Button padding: 16px 32px
-
----
-
-## 🔄 Update Log
-
-### v2.0 (Current)
-* Added QR Invitation Dashboard
-* Batch QR generation with ZIP download
-* Modern dashboard interface
-* Khmer text wrapping for long names
-* High-resolution image output
-* Guest management features
-
-### v1.0
-* Initial invitation website launch
-* Basic RSVP functionality
-* SEO optimization
-* Social sharing features
+```
+/
+├── legacy/                       # Preserved original HTML/CSS/JS files
+├── public/                       # Static assets served directly
+│   ├── assets/
+│   │   ├── fonts/                # Khmer OS Muol Light, Kantumruy, etc.
+│   │   ├── images/               # Logos, covers, QR backgrounds, maps
+│   │   ├── music/                # Background music (nisai.mp3)
+│   │   └── videos/               # Ambient & intro videos
+│   ├── .htaccess                 # Apache rewrite rules for SPA routing
+│   ├── robots.txt
+│   └── sitemap.xml
+├── src/
+│   ├── app/
+│   │   ├── core/
+│   │   │   ├── models/           # Guest, Budget, Planning TypeScript interfaces
+│   │   │   └── services/         # GasApiService, BudgetService, PlanningService, QrGeneratorService
+│   │   ├── components/
+│   │   │   └── navbar/           # Top responsive navigation bar
+│   │   ├── features/
+│   │   │   ├── invitation/       # Public engagement ceremony invitation
+│   │   │   ├── dashboard/        # Admin QR & guest generator
+│   │   │   ├── budget/           # Wedding budget planner
+│   │   │   ├── planning/         # Timeline, checklist, vendors, seating
+│   │   │   └── wishes/           # Guest wishes wall
+│   │   ├── app.ts                # Root component
+│   │   ├── app.html              # Root template
+│   │   └── app.routes.ts         # Angular routes definition
+│   ├── environments/             # Environment configs (Google Apps Script ID, URLs)
+│   ├── index.html                # Entry HTML with Khmer metadata & SEO
+│   └── styles.scss               # Global styling, Khmer @font-face & gold theme
+├── angular.json                  # Angular CLI configuration
+├── package.json
+└── tsconfig.json
+```
 
 ---
 
-## 🤝 Contributing
+## 📄 License & Attribution
 
-This is a personal project, but suggestions are welcome:
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
-
-Please ensure:
-* Khmer language support is maintained
-* Performance optimizations are included
-* Mobile responsiveness is preserved
-
----
-
-## 👨‍💻 Author
-
-**Loem Heng**
-🌐 [https://loemheng.com](https://loemheng.com)
-📣 Telegram: @iamhengofficial
-📧 Email: hi@loemheng.com
-
----
-
-## 📄 License
-
-This project is for **personal event use**.
-Design and code may not be redistributed commercially without permission.
+Designed & Developed by **Loem Heng** (លឹម ហេង)  
+Website: [loemheng.com](https://loemheng.com)

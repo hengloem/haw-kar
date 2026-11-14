@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://engagement.loemheng.com/sitemap.xml
