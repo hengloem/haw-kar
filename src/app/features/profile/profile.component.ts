@@ -173,9 +173,10 @@ import { TranslatePipe } from '../../core/services/translation.service';
   `,
   styles: [`
     .profile-page {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 30px 20px 80px;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0;
+      padding: 24px 32px 64px;
     }
 
     .profile-container {

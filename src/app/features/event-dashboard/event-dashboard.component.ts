@@ -200,9 +200,10 @@ import { Guest } from '../../core/models/guest.model';
   `,
   styles: [`
     .event-dash-page {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 24px 20px 80px;
+      width: 100%;
+      max-width: 1560px;
+      margin: 0;
+      padding: 24px 32px 64px;
     }
 
     /* Welcome Card */

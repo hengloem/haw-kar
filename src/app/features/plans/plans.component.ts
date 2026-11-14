@@ -215,9 +215,10 @@ import { TranslatePipe } from '../../core/services/translation.service';
   `,
   styles: [`
     .plans-page {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 30px 20px 80px;
+      width: 100%;
+      max-width: 1560px;
+      margin: 0;
+      padding: 24px 32px 64px;
     }
 
     .page-header {
@@ -226,15 +227,18 @@ import { TranslatePipe } from '../../core/services/translation.service';
       align-items: center;
       flex-wrap: wrap;
       gap: 16px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
     }
 
     .header-left h1 {
-      font-size: 1.8rem;
+      font-size: 1.65rem;
       color: #380710;
       display: flex;
       align-items: center;
       gap: 12px;
+      line-height: 1.25;
     }
 
     .subtitle {

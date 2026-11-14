@@ -83,9 +83,10 @@ import { GuestWish } from '../../core/models/guest.model';
   `,
   styles: [`
     .wishes-page {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 30px 20px 80px;
+      width: 100%;
+      max-width: 1560px;
+      margin: 0;
+      padding: 24px 32px 64px;
     }
 
     .wishes-hero {

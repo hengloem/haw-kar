@@ -104,7 +104,7 @@ import { AuthService } from '../../core/services/auth.service';
   `,
   styles: [`
     .auth-page {
-      min-height: calc(100vh - 65px);
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
