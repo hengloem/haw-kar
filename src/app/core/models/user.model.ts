@@ -1,4 +1,5 @@
 export type UserTier = 'free' | 'premium';
+export type AuthProvider = 'email' | 'google' | 'telegram';
 
 export interface User {
   id: string;
@@ -10,6 +11,8 @@ export interface User {
   maxEvents: number; // 3 for free, 999 for premium
   joinedDate: string; // ISO or formatted date
   createdAt: string;
+  provider?: AuthProvider;
+  telegramUsername?: string;
 }
 
 export interface LoginCredentials {

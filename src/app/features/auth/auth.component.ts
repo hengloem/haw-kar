@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { TranslationService, TranslatePipe } from '../../core/services/translation.service';
+import { AuthProvider } from '../../core/models/user.model';
 
 export type AuthMode = 'login' | 'register' | 'forgot';
 
@@ -97,6 +98,28 @@ export type AuthMode = 'login' | 'register' | 'forgot';
 
         <!-- 1. LOGIN MODE -->
         @if (activeMode() === 'login') {
+          <!-- Social Login Options (Google & Telegram) -->
+          <div class="social-login-group">
+            <button type="button" class="btn-social btn-google" (click)="openSocialModal('google')">
+              <svg class="google-svg" viewBox="0 0 24 24" width="18" height="18">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 10.02 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+              </svg>
+              <span>{{ 'auth.continue_google' | translate }}</span>
+            </button>
+
+            <button type="button" class="btn-social btn-telegram" (click)="openSocialModal('telegram')">
+              <i class="fa-brands fa-telegram"></i>
+              <span>{{ 'auth.continue_telegram' | translate }}</span>
+            </button>
+          </div>
+
+          <div class="divider-line">
+            <span>{{ 'auth.or_with_email' | translate }}</span>
+          </div>
+
           <form (submit)="onLogin($event)" class="auth-form" novalidate>
             <div class="form-group">
               <label for="login-email">
@@ -170,6 +193,28 @@ export type AuthMode = 'login' | 'register' | 'forgot';
 
         <!-- 2. REGISTER MODE -->
         @if (activeMode() === 'register') {
+          <!-- Social Register Options (Google & Telegram) -->
+          <div class="social-login-group">
+            <button type="button" class="btn-social btn-google" (click)="openSocialModal('google')">
+              <svg class="google-svg" viewBox="0 0 24 24" width="18" height="18">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 10.02 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+              </svg>
+              <span>{{ 'auth.continue_google' | translate }}</span>
+            </button>
+
+            <button type="button" class="btn-social btn-telegram" (click)="openSocialModal('telegram')">
+              <i class="fa-brands fa-telegram"></i>
+              <span>{{ 'auth.continue_telegram' | translate }}</span>
+            </button>
+          </div>
+
+          <div class="divider-line">
+            <span>{{ 'auth.or_with_email' | translate }}</span>
+          </div>
+
           <form (submit)="onRegister($event)" class="auth-form" novalidate>
             <div class="form-group">
               <label for="reg-name">
@@ -347,6 +392,155 @@ export type AuthMode = 'login' | 'register' | 'forgot';
           </form>
         }
       </div>
+
+      <!-- SOCIAL AUTH POPUP MODAL (Google / Telegram) -->
+      @if (showSocialModal()) {
+        <div class="modal-backdrop" (click)="closeSocialModal()">
+          <div class="social-modal glass-card" (click)="$event.stopPropagation()">
+            <button
+              type="button"
+              class="modal-close-btn"
+              (click)="closeSocialModal()"
+              [attr.aria-label]="'auth.close' | translate"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Google Dialog -->
+            @if (socialProvider() === 'google') {
+              <div class="modal-header">
+                <div class="social-avatar google-avatar">
+                  <svg viewBox="0 0 24 24" width="28" height="28">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+                    <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 10.02 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+                  </svg>
+                </div>
+                <h3>{{ 'auth.social_modal_google_title' | translate }}</h3>
+                <p>{{ 'auth.social_google_desc' | translate }}</p>
+              </div>
+
+              <div class="quick-accounts">
+                <span class="quick-title">{{ 'auth.quick_select' | translate }}</span>
+                <button
+                  type="button"
+                  class="account-row"
+                  (click)="selectGoogleAccount('heng.liem@gmail.com', 'លឹម ហេង')"
+                >
+                  <div class="acc-avatar">H</div>
+                  <div class="acc-text">
+                    <span class="acc-name">លឹម ហេង</span>
+                    <span class="acc-sub">heng.liem@gmail.com</span>
+                  </div>
+                  <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+                <button
+                  type="button"
+                  class="account-row"
+                  (click)="selectGoogleAccount('kimly.ry@gmail.com', 'រី គឹមលី')"
+                >
+                  <div class="acc-avatar acc-avatar-alt">K</div>
+                  <div class="acc-text">
+                    <span class="acc-name">រី គឹមលី</span>
+                    <span class="acc-sub">kimly.ry@gmail.com</span>
+                  </div>
+                  <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+              </div>
+
+              <form (submit)="onConfirmGoogle($event)" class="custom-social-form">
+                <div class="form-group">
+                  <label for="custom-google-email">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>{{ 'auth.google_account_label' | translate }}</span>
+                  </label>
+                  <div class="input-wrap">
+                    <input
+                      id="custom-google-email"
+                      type="email"
+                      [(ngModel)]="customGoogleEmail"
+                      name="googleEmail"
+                      required
+                      [placeholder]="'auth.google_account_placeholder' | translate"
+                    />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                  <i class="fa-brands fa-google"></i>
+                  <span>{{ 'auth.social_btn_confirm' | translate }}</span>
+                </button>
+              </form>
+            }
+
+            <!-- Telegram Dialog -->
+            @if (socialProvider() === 'telegram') {
+              <div class="modal-header">
+                <div class="social-avatar tg-avatar">
+                  <i class="fa-brands fa-telegram"></i>
+                </div>
+                <h3>{{ 'auth.social_modal_telegram_title' | translate }}</h3>
+                <p>{{ 'auth.social_telegram_desc' | translate }}</p>
+              </div>
+
+              <div class="quick-accounts">
+                <span class="quick-title">{{ 'auth.quick_select' | translate }}</span>
+                <button
+                  type="button"
+                  class="account-row"
+                  (click)="selectTelegramAccount('heng_loem', '012 888 999', 'លឹម ហេង')"
+                >
+                  <div class="acc-avatar acc-avatar-tg">
+                    <i class="fa-brands fa-telegram"></i>
+                  </div>
+                  <div class="acc-text">
+                    <span class="acc-name">លឹម ហេង</span>
+                    <span class="acc-sub">&#64;heng_loem • 012 888 999</span>
+                  </div>
+                  <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+                <button
+                  type="button"
+                  class="account-row"
+                  (click)="selectTelegramAccount('kimly_ry', '098 777 666', 'រី គឹមលី')"
+                >
+                  <div class="acc-avatar acc-avatar-tg">
+                    <i class="fa-brands fa-telegram"></i>
+                  </div>
+                  <div class="acc-text">
+                    <span class="acc-name">រី គឹមលី</span>
+                    <span class="acc-sub">&#64;kimly_ry • 098 777 666</span>
+                  </div>
+                  <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+              </div>
+
+              <form (submit)="onConfirmTelegram($event)" class="custom-social-form">
+                <div class="form-group">
+                  <label for="custom-tg-handle">
+                    <i class="fa-brands fa-telegram"></i>
+                    <span>{{ 'auth.telegram_handle_label' | translate }}</span>
+                  </label>
+                  <div class="input-wrap">
+                    <input
+                      id="custom-tg-handle"
+                      type="text"
+                      [(ngModel)]="customTelegramHandle"
+                      name="telegramHandle"
+                      required
+                      [placeholder]="'auth.telegram_handle_placeholder' | translate"
+                    />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-telegram-action btn-block">
+                  <i class="fa-brands fa-telegram"></i>
+                  <span>{{ 'auth.social_btn_confirm' | translate }}</span>
+                </button>
+              </form>
+            }
+          </div>
+        </div>
+      }
     </div>
   `,
   styles: [`
@@ -522,6 +716,89 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       color: #380710;
       font-weight: 700;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Social Auth Group */
+    .social-login-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-social {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-google {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-google:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+      transform: translateY(-1px);
+    }
+
+    .google-svg {
+      flex-shrink: 0;
+    }
+
+    .btn-telegram {
+      background: #24A1DE;
+      border: 1.5px solid #24A1DE;
+      color: #ffffff;
+    }
+
+    .btn-telegram:hover {
+      background: #1b8ec5;
+      border-color: #1b8ec5;
+      box-shadow: 0 3px 10px rgba(36, 161, 222, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-telegram i {
+      font-size: 1.05rem;
+    }
+
+    .divider-line {
+      text-align: center;
+      margin: 14px 0 16px;
+      position: relative;
+    }
+
+    .divider-line span {
+      position: relative;
+      z-index: 1;
+      background: #ffffff;
+      padding: 0 12px;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .divider-line::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: #e2e8f0;
     }
 
     .alert-box {
@@ -725,6 +1002,17 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       color: #0f172a;
     }
 
+    .btn-telegram-action {
+      background: #24A1DE;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(36, 161, 222, 0.3);
+    }
+
+    .btn-telegram-action:hover {
+      background: #1b8ec5;
+      transform: translateY(-1px);
+    }
+
     .demo-divider {
       text-align: center;
       margin: 6px 0;
@@ -751,6 +1039,198 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       background: #e2e8f0;
     }
 
+    /* Modal Backdrop & Container */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .social-modal {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 28px 24px 30px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      animation: slideUp 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      border: none;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .social-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .google-avatar {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .tg-avatar {
+      background: #24A1DE;
+      color: #ffffff;
+      font-size: 1.6rem;
+      box-shadow: 0 6px 16px rgba(36, 161, 222, 0.35);
+    }
+
+    .modal-header h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 6px;
+    }
+
+    .modal-header p {
+      font-size: 0.84rem;
+      color: #64748b;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .quick-accounts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .quick-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .account-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      width: 100%;
+    }
+
+    .account-row:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+    }
+
+    .acc-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #2563eb;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .acc-avatar-alt {
+      background: #ec4899;
+    }
+
+    .acc-avatar-tg {
+      background: #24A1DE;
+      font-size: 1.1rem;
+    }
+
+    .acc-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .acc-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .acc-sub {
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    .account-row i {
+      font-size: 0.88rem;
+      color: #94a3b8;
+    }
+
+    .account-row:hover i {
+      color: #2563eb;
+    }
+
+    .custom-social-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 1px dashed #e2e8f0;
+      padding-top: 16px;
+    }
+
     @media (max-width: 480px) {
       .auth-page {
         padding: 20px 12px;
@@ -769,6 +1249,9 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       }
       .tab-btn span {
         font-size: 0.78rem;
+      }
+      .social-login-group {
+        grid-template-columns: 1fr;
       }
     }
   `]
@@ -790,6 +1273,12 @@ export class AuthComponent {
   showRegPassword = signal<boolean>(false);
   showNewPassword = signal<boolean>(false);
   showConfirmPassword = signal<boolean>(false);
+
+  // Social Auth Modal signals
+  showSocialModal = signal<boolean>(false);
+  socialProvider = signal<AuthProvider>('google');
+  customGoogleEmail = '';
+  customTelegramHandle = '';
 
   // Login inputs
   loginEmail = 'heng@loemheng.com';
@@ -813,6 +1302,59 @@ export class AuthComponent {
 
   toggleLanguage(): void {
     this.translationService.toggleLanguage();
+  }
+
+  openSocialModal(provider: AuthProvider): void {
+    this.socialProvider.set(provider);
+    this.customGoogleEmail = '';
+    this.customTelegramHandle = '';
+    this.showSocialModal.set(true);
+  }
+
+  closeSocialModal(): void {
+    this.showSocialModal.set(false);
+  }
+
+  selectGoogleAccount(email: string, name: string): void {
+    const res = this.authService.loginWithSocial('google', { email, name });
+    if (res.success) {
+      this.closeSocialModal();
+      this.alertType.set('success');
+      this.alertMessage.set(this.translationService.t('auth.login_success'));
+      setTimeout(() => this.router.navigate(['/plans']), 600);
+    }
+  }
+
+  onConfirmGoogle(e: Event): void {
+    e.preventDefault();
+    if (!this.customGoogleEmail.trim()) return;
+    this.selectGoogleAccount(this.customGoogleEmail.trim(), this.customGoogleEmail.split('@')[0]);
+  }
+
+  selectTelegramAccount(username: string, phone: string, name: string): void {
+    const res = this.authService.loginWithSocial('telegram', {
+      telegramUsername: username,
+      phone,
+      name
+    });
+    if (res.success) {
+      this.closeSocialModal();
+      this.alertType.set('success');
+      this.alertMessage.set(this.translationService.t('auth.login_success'));
+      setTimeout(() => this.router.navigate(['/plans']), 600);
+    }
+  }
+
+  onConfirmTelegram(e: Event): void {
+    e.preventDefault();
+    const handle = this.customTelegramHandle.trim();
+    if (!handle) return;
+    const isPhone = /^[0-9+ ]+$/.test(handle);
+    this.selectTelegramAccount(
+      isPhone ? '' : handle.replace(/^@/, ''),
+      isPhone ? handle : '',
+      handle
+    );
   }
 
   onLogin(e: Event): void {

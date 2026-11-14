@@ -1,5 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { LoginCredentials, PasswordChangeData, ProfileUpdateData, RegisterData, User } from '../models/user.model';
+import { AuthProvider, LoginCredentials, PasswordChangeData, ProfileUpdateData, RegisterData, User } from '../models/user.model';
 
 @Injectable({
   providedIn: 'root'
@@ -76,6 +76,72 @@ export class AuthService {
 
     this.setCurrentUser(newUser);
     return { success: true };
+  }
+
+  loginWithSocial(provider: AuthProvider, data: {
+    email?: string;
+    name?: string;
+    phone?: string;
+    avatarUrl?: string;
+    telegramUsername?: string;
+  }): { success: boolean; message?: string; user?: User } {
+    const users = this.getUsersDB();
+    let existingUser: User | undefined;
+
+    if (provider === 'google') {
+      const email = (data.email || 'user@gmail.com').toLowerCase().trim();
+      existingUser = users.find(u => u.email.toLowerCase() === email);
+      if (!existingUser) {
+        existingUser = {
+          id: 'usr_g_' + Date.now(),
+          name: data.name?.trim() || email.split('@')[0],
+          email,
+          phone: data.phone?.trim() || '',
+          avatarUrl: data.avatarUrl || '',
+          tier: 'free',
+          maxEvents: 3,
+          provider: 'google',
+          joinedDate: new Date().toISOString().slice(0, 10),
+          createdAt: new Date().toISOString()
+        };
+        users.push(existingUser);
+        this.saveUsersDB(users);
+      }
+    } else if (provider === 'telegram') {
+      const tgUser = (data.telegramUsername || '').replace(/^@/, '').trim();
+      const phone = (data.phone || '').trim();
+      existingUser = users.find(u =>
+        (tgUser && u.telegramUsername?.toLowerCase() === tgUser.toLowerCase()) ||
+        (phone && u.phone === phone)
+      );
+
+      if (!existingUser) {
+        const cleanName = data.name?.trim() || (tgUser ? `@${tgUser}` : (phone || 'Telegram User'));
+        const fallbackEmail = data.email?.trim() || `${(tgUser || phone || 'tg_user').replace(/[^a-zA-Z0-9]/g, '') || 'user'}@telegram.org`;
+        existingUser = {
+          id: 'usr_tg_' + Date.now(),
+          name: cleanName,
+          email: fallbackEmail,
+          phone,
+          telegramUsername: tgUser,
+          avatarUrl: data.avatarUrl || '',
+          tier: 'free',
+          maxEvents: 3,
+          provider: 'telegram',
+          joinedDate: new Date().toISOString().slice(0, 10),
+          createdAt: new Date().toISOString()
+        };
+        users.push(existingUser);
+        this.saveUsersDB(users);
+      }
+    }
+
+    if (existingUser) {
+      this.setCurrentUser(existingUser);
+      return { success: true, user: existingUser };
+    }
+
+    return { success: false, message: 'មិនអាចចូលគណនីបានទេ' };
   }
 
   logout(): void {

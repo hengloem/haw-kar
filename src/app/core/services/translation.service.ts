@@ -281,7 +281,23 @@ export class TranslationService {
       'auth.password_min': 'ពាក្យសម្ងាត់ត្រូវមានយ៉ាងហោចណាស់ ៦ តួអក្សរ',
       'auth.show_password': 'បង្ហាញពាក្យសម្ងាត់',
       'auth.hide_password': 'លាក់ពាក្យសម្ងាត់',
-      'auth.required_fields': 'សូមបំពេញព័ត៌មានដែលចាំបាច់ទាំងអស់'
+      'auth.required_fields': 'សូមបំពេញព័ត៌មានដែលចាំបាច់ទាំងអស់',
+
+      // Social Auth (Google / Telegram)
+      'auth.continue_google': 'បន្តជាមួយ Google',
+      'auth.continue_telegram': 'បន្តជាមួយ Telegram',
+      'auth.or_with_email': 'ឬប្រើប្រាស់អ៊ីមែល',
+      'auth.social_modal_google_title': 'ចូល ឬចុះឈ្មោះដោយប្រើ Google',
+      'auth.social_modal_telegram_title': 'ចូល ឬចុះឈ្មោះដោយប្រើ Telegram',
+      'auth.social_google_desc': 'ជ្រើសរើស ឬបញ្ចូលគណនី Google របស់អ្នកដើម្បីបន្ត',
+      'auth.social_telegram_desc': 'បញ្ចូលលេខទូរស័ព្ទ ឬឈ្មោះគណនី Telegram',
+      'auth.google_account_label': 'អាសយដ្ឋាន Gmail',
+      'auth.google_account_placeholder': 'ឈ្មោះគណនី@gmail.com',
+      'auth.telegram_handle_label': 'លេខទូរស័ព្ទ ឬឈ្មោះគណនី Telegram',
+      'auth.telegram_handle_placeholder': 'ឧ. 012 345 678 ឬ @heng_loem',
+      'auth.social_btn_confirm': 'បន្តដំណើរការ',
+      'auth.quick_select': 'ជ្រើសរើសគណនីរហ័ស:',
+      'auth.close': 'បិទ'
     },
     en: {
       // Common
@@ -549,7 +565,23 @@ export class TranslationService {
       'auth.password_min': 'Password must be at least 6 characters',
       'auth.show_password': 'Show password',
       'auth.hide_password': 'Hide password',
-      'auth.required_fields': 'Please fill in all required fields'
+      'auth.required_fields': 'Please fill in all required fields',
+
+      // Social Auth (Google / Telegram)
+      'auth.continue_google': 'Continue with Google',
+      'auth.continue_telegram': 'Continue with Telegram',
+      'auth.or_with_email': 'Or continue with email',
+      'auth.social_modal_google_title': 'Sign in with Google',
+      'auth.social_modal_telegram_title': 'Sign in with Telegram',
+      'auth.social_google_desc': 'Select or enter your Google account to proceed',
+      'auth.social_telegram_desc': 'Enter your Telegram phone number or @username',
+      'auth.google_account_label': 'Gmail Address',
+      'auth.google_account_placeholder': 'yourname@gmail.com',
+      'auth.telegram_handle_label': 'Telegram Phone or @Username',
+      'auth.telegram_handle_placeholder': 'e.g. 012 345 678 or @heng_loem',
+      'auth.social_btn_confirm': 'Continue Now',
+      'auth.quick_select': 'Quick Select Account:',
+      'auth.close': 'Close'
     }
   };
 
