@@ -2,6 +2,7 @@ import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { BudgetCategory, BudgetItem, BudgetSummary, PaymentStatus } from '../models/budget.model';
 import { GasApiService } from './gas-api.service';
 import { PlanService } from './plan.service';
+import { exportXlsx } from '../utils/xlsx-export';
 
 @Injectable({
   providedIn: 'root'
@@ -233,37 +234,45 @@ export class BudgetService {
     this.gasApi.saveBudgetCategories(this.activePlanId, categories).catch(() => {});
   }
 
-  exportCSV(): void {
+  exportExcel(): Promise<void> {
     const items = this.items();
     const categories = this.categories();
     const plan = this.planService.activePlan();
 
-    const headers = ['Category', 'Item (Khmer)', 'Item (English)', 'Estimated (USD)', 'Actual (USD)', 'Paid (USD)', 'Due (USD)', 'Status', 'Vendor', 'Notes'];
     const rows = items.map(item => {
       const cat = categories.find(c => c.id === item.categoryId)?.nameEn || item.categoryId;
       const due = Math.max(0, item.actualUSD - item.paidUSD);
       return [
-        `"${cat}"`,
-        `"${item.titleKm.replace(/"/g, '""')}"`,
-        `"${item.titleEn.replace(/"/g, '""')}"`,
+        cat,
+        item.titleKm,
+        item.titleEn,
         item.estimatedUSD,
         item.actualUSD,
         item.paidUSD,
         due,
-        `"${item.status}"`,
-        `"${(item.vendor || '').replace(/"/g, '""')}"`,
-        `"${(item.notes || '').replace(/"/g, '""')}"`
-      ].join(',');
+        item.status,
+        item.vendor || '',
+        item.notes || ''
+      ];
     });
 
-    const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `Budget-${plan?.title ? plan.title.replace(/\s+/g, '_') : 'Plan'}-${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+    return exportXlsx({
+      filename: `Budget-${plan?.title ? plan.title.replace(/[\\/:*?"<>|\s]+/g, '_') : 'Plan'}-${new Date().toISOString().slice(0, 10)}`,
+      sheetName: 'Budget',
+      columns: [
+        { header: 'Category' },
+        { header: 'Item (Khmer)' },
+        { header: 'Item (English)' },
+        { header: 'Estimated (USD)', numberFormat: 'money' },
+        { header: 'Actual (USD)', numberFormat: 'money' },
+        { header: 'Paid (USD)', numberFormat: 'money' },
+        { header: 'Due (USD)', numberFormat: 'money' },
+        { header: 'Status' },
+        { header: 'Vendor' },
+        { header: 'Notes', width: 40 }
+      ],
+      rows
+    });
   }
 
   formatMoney(amountUSD: number, forceCurrency?: 'USD' | 'KHR'): string {

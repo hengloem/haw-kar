@@ -10,6 +10,7 @@ import { PlansComponent } from './features/plans/plans.component';
 import { EventShellComponent } from './features/event-shell/event-shell.component';
 import { EventDashboardComponent } from './features/event-dashboard/event-dashboard.component';
 import { GiftsComponent } from './features/gifts/gifts.component';
+import { GiftDisplayComponent } from './features/gifts/gift-display.component';
 import { TemplateEditorComponent } from './features/templates/template-editor.component';
 
 export const routes: Routes = [
@@ -36,6 +37,9 @@ export const routes: Routes = [
   },
   // Dedicated Public Invitation for specific plan
   { path: 'plans/:id/invitation', component: InvitationComponent },
+  // Guest-facing KHQR screen for a second monitor / projector, controlled from the Gifts Ledger
+  { path: 'plans/:id/gift-display', component: GiftDisplayComponent },
+  { path: 'gift-display', component: GiftDisplayComponent },
 
   // 4. Backward-Compatible Shortcuts for active plan
   { path: 'invitation', component: InvitationComponent },

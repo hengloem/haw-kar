@@ -6,6 +6,8 @@ import { GasApiService } from '../../core/services/gas-api.service';
 import { PlanService } from '../../core/services/plan.service';
 import { TranslationService, TranslatePipe } from '../../core/services/translation.service';
 import { GuestWish } from '../../core/models/guest.model';
+import { exportXlsx } from '../../core/utils/xlsx-export';
+import { SearchableSelectDirective } from '../../core/directives/searchable-select.directive';
 
 type FilterType = 'all' | 'attended' | 'afar' | 'popular' | 'groom' | 'bride';
 type SortType = 'newest' | 'oldest' | 'likes' | 'name';
@@ -23,7 +25,7 @@ interface ConfettiParticle {
 @Component({
   selector: 'app-wishes',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, TranslatePipe],
+  imports: [CommonModule, FormsModule, RouterModule, TranslatePipe, SearchableSelectDirective],
   template: `
     <div class="wishes-page">
       <!-- 1. HERO HEADER BANNER -->
@@ -52,7 +54,7 @@ interface ConfettiParticle {
             <span>{{ 'wish.view_invitation' | translate }}</span>
           </a>
 
-          <button type="button" class="btn btn-ghost" (click)="exportToCsv()" [title]="'wish.export_btn' | translate">
+          <button type="button" class="btn btn-ghost" (click)="exportToExcel()" [title]="'wish.export_btn' | translate">
             <i class="fa-solid fa-file-arrow-down"></i>
             <span>{{ 'wish.export_btn' | translate }}</span>
           </button>
@@ -1779,33 +1781,39 @@ export class WishesComponent implements OnInit {
     }
   }
 
-  exportToCsv(): void {
+  exportToExcel(): void {
     const wishes = this.wishes();
     if (!wishes.length) {
       this.showToast('មិនមានទិន្នន័យដើម្បីទាញយកទេ');
       return;
     }
 
-    const headers = ['ឈ្មោះ (Name)', 'គោរមងារ (Title)', 'ការចូលរួម (RSVP)', 'ភាគី (Side)', 'សារជូនពរ (Blessing)', 'កាលបរិច្ឆេទ (Date)', 'ចំនួនបេះដូង (Likes)'];
     const rows = wishes.map(w => [
-      `"${(w.name || '').replace(/"/g, '""')}"`,
-      `"${(w.title || '').replace(/"/g, '""')}"`,
+      w.name || '',
+      w.title || '',
       w.rsvp === 'no' ? 'ជូនពរពីចម្ងាយ' : 'បានចូលរួម',
       w.side === 'groom' ? 'ខាងកូនកំលោះ' : (w.side === 'bride' ? 'ខាងកូនក្រមុំ' : 'រួម'),
-      `"${(w.note || '').replace(/"/g, '""')}"`,
-      `"${w.timestamp ? new Date(w.timestamp).toLocaleString('km-KH') : ''}"`,
+      w.note || '',
+      w.timestamp && !isNaN(new Date(w.timestamp).getTime()) ? new Date(w.timestamp).toLocaleString('km-KH') : '',
       w.likes || 0
     ]);
 
-    const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\r\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = `wishes-guestbook-${Date.now()}.csv`;
-    link.click();
-    URL.revokeObjectURL(link.href);
-
-    this.showToast(this.translationService.t('wish.export_btn'));
+    exportXlsx({
+      filename: `wishes-guestbook-${new Date().toISOString().slice(0, 10)}`,
+      sheetName: 'Wishes',
+      columns: [
+        { header: 'ឈ្មោះ (Name)' },
+        { header: 'គោរមងារ (Title)' },
+        { header: 'ការចូលរួម (RSVP)' },
+        { header: 'ភាគី (Side)' },
+        { header: 'សារជូនពរ (Blessing)', width: 50 },
+        { header: 'កាលបរិច្ឆេទ (Date)' },
+        { header: 'ចំនួនបេះដូង (Likes)', numberFormat: 'integer' }
+      ],
+      rows
+    })
+      .then(() => this.showToast(this.translationService.t('wish.export_btn')))
+      .catch(err => console.error('Excel export failed', err));
   }
 
   triggerConfetti(): void {

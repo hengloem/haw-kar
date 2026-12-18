@@ -6,6 +6,7 @@ import { AuthService } from '../../core/services/auth.service';
 import { PlanService } from '../../core/services/plan.service';
 import { TranslationService, TranslatePipe } from '../../core/services/translation.service';
 import { UserRole } from '../../core/models/user.model';
+import { SearchableSelectDirective } from '../../core/directives/searchable-select.directive';
 
 interface PresetAvatar {
   id: string;
@@ -19,7 +20,7 @@ interface PresetAvatar {
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, TranslatePipe],
+  imports: [CommonModule, FormsModule, RouterModule, TranslatePipe, SearchableSelectDirective],
   template: `
     <div class="profile-page">
       <div class="profile-container">
@@ -31,7 +32,7 @@ interface PresetAvatar {
             <div class="banner-overlay"></div>
             <div class="banner-badge-group">
               <span class="banner-chip">
-                <i class="fa-solid fa-sparkles text-gold"></i>
+                <i class="fa-solid fa-wand-magic-sparkles text-gold"></i>
                 {{ 'profile.title' | translate }}
               </span>
               <span class="user-id-chip" (click)="copyUserId()" title="ចុចដើម្បីចម្លង ID">
@@ -1158,7 +1159,8 @@ interface PresetAvatar {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding-top: 50px;
+      /* 50px clears the overlap with the banner, +16px breathing room below it */
+      padding-top: 66px;
     }
 
     .name-tier-row {
@@ -1263,7 +1265,7 @@ interface PresetAvatar {
       flex-direction: column;
       align-items: flex-end;
       gap: 10px;
-      padding-top: 50px;
+      padding-top: 66px;
     }
 
     .btn-gold {
@@ -1294,6 +1296,17 @@ interface PresetAvatar {
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+
+    .btn-light {
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      background: #fff;
+    }
+    .btn-light:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: #0f172a;
     }
 
     .btn-danger-outline {
@@ -2256,8 +2269,23 @@ interface PresetAvatar {
     .text-gold { color: #b45309; }
     .text-danger { color: #dc2626; }
     .text-success { color: #16a34a; }
-    .text-muted { color: #94a3b8; }
-    .visually-hidden { display: none; }
+    .text-muted { color: #64748b; }
+    /* Hidden visually but still focusable, so the avatar upload works from the keyboard */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .upload-badge:focus-within {
+      outline: 2px solid #f5b80f;
+      outline-offset: 2px;
+    }
 
     /* Responsive Queries */
     @media (max-width: 1180px) {
@@ -2279,7 +2307,7 @@ interface PresetAvatar {
         padding: 16px 14px 60px;
       }
       .hero-banner {
-        height: 100px;
+        height: 116px;
         padding: 12px 16px;
       }
       .hero-main-content {
@@ -2336,14 +2364,34 @@ interface PresetAvatar {
       .danger-action-row .btn {
         width: 100%;
       }
+      /* Tablets & phones: tabs become an even grid so every tab stays visible (no hidden sideways scroll) */
       .tab-nav-row {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        flex-wrap: nowrap;
-        padding-bottom: 2px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        overflow: visible;
+        gap: 8px;
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid #e2e8f0;
       }
       .p-tab {
+        margin-bottom: 0;
+        padding: 9px 12px;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        background: #fff;
+        white-space: normal;
+        line-height: 1.4;
+        text-align: left;
+        min-width: 0;
+      }
+      .p-tab i {
         flex-shrink: 0;
+      }
+      .p-tab.active {
+        background: rgba(245, 184, 15, 0.12);
+        border-color: #f5b80f;
+        color: #b45309;
       }
     }
 
@@ -2361,8 +2409,16 @@ interface PresetAvatar {
         flex-wrap: wrap;
         gap: 6px;
       }
+      .tab-nav-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      /* Odd tab out spans the full row so the grid stays even */
+      .p-tab:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
       .p-tab {
-        padding: 8px 12px;
+        padding: 8px 10px;
+        gap: 6px;
         font-size: var(--fs-sm);
       }
       .pref-card {

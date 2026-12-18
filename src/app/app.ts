@@ -38,7 +38,8 @@ export class App {
   }
 
   private updateRouteState(url: string): void {
-    this.isInvitationPage.set(url.includes('/invitation'));
+    // Guest-facing screens render full-screen, without the management sidebar.
+    this.isInvitationPage.set(url.includes('/invitation') || url.includes('/gift-display'));
   }
 
   toggleSidebarMobile(): void {

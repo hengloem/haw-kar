@@ -8,14 +8,16 @@ import { PlanService } from '../../core/services/plan.service';
 import { TemplateService } from '../../core/services/template.service';
 import { GuestWish } from '../../core/models/guest.model';
 import { CeremonyAgendaItem, EventPlan } from '../../core/models/plan.model';
+import { SearchableSelectDirective } from '../../core/directives/searchable-select.directive';
 
 @Component({
   selector: 'app-invitation',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, SearchableSelectDirective],
   template: `
     <div
       class="invitation-viewport"
+      [ngClass]="activeTemplate().themeClass"
       [class.premium-sovereign]="isPremiumSovereign()"
       [class.embedded-mode]="embeddedMode()"
       [ngStyle]="dynamicThemeStyles()"
@@ -62,6 +64,22 @@ import { CeremonyAgendaItem, EventPlan } from '../../core/models/plan.model';
           webkit-playsinline
         ></video>
       </div>
+
+      <!-- Per-theme tint + ambient decoration (above the video, below content) -->
+      <div class="bg-tint" aria-hidden="true" [style.display]="showIntroVideo() ? 'none' : 'block'"></div>
+      @if (!showIntroVideo() && ambientParticles().length > 0) {
+        <div class="ambient-layer" aria-hidden="true">
+          @for (p of ambientParticles(); track $index) {
+            <span
+              class="ambient-particle"
+              [style.left.%]="p.left"
+              [style.animation-delay.s]="p.delay"
+              [style.animation-duration.s]="p.duration"
+              [style.--p-size]="p.size + 'px'"
+            ></span>
+          }
+        </div>
+      }
 
       <div #scrollContainer class="container" (scroll)="onContainerScroll()">
 
@@ -367,13 +385,19 @@ import { CeremonyAgendaItem, EventPlan } from '../../core/models/plan.model';
                 </div>
 
                 <div class="sovereign-gallery-card">
-                  <div class="gallery-featured-stage">
-                    <img
-                      [src]="galleryPhotos()[activeGalleryIndex()]"
-                      alt="រូបភាពអនុស្សាវរីយ៍"
-                      class="gallery-featured-img"
-                      (click)="openGalleryLightbox(activeGalleryIndex())"
-                    />
+                  <div
+                    class="gallery-featured-stage"
+                    (touchstart)="onGalleryTouchStart($event)"
+                    (touchend)="onGalleryTouchEnd($event)"
+                  >
+                    @for (idx of [activeGalleryIndex()]; track idx) {
+                      <img
+                        [src]="galleryPhotos()[idx]"
+                        alt="រូបភាពអនុស្សាវរីយ៍"
+                        class="gallery-featured-img"
+                        (click)="openGalleryLightbox(idx)"
+                      />
+                    }
                     @if (galleryPhotos().length > 1) {
                       <button
                         type="button"
@@ -524,11 +548,26 @@ import { CeremonyAgendaItem, EventPlan } from '../../core/models/plan.model';
 
                 @if (isPremiumSovereign() && (plan().customization.accountName || plan().customization.bankNumber)) {
                   <div class="sovereign-bank-card">
-                    @if (plan().customization.accountName) {
-                      <div class="bank-account-name">{{ plan().customization.accountName }}</div>
-                    }
+                    <div class="bank-card-chip" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></div>
+                    <div class="bank-card-info">
+                      @if (plan().customization.accountName) {
+                        <div class="bank-account-name">{{ plan().customization.accountName }}</div>
+                      }
+                      @if (plan().customization.bankNumber) {
+                        <div class="bank-account-num">{{ plan().customization.bankNumber }}</div>
+                      }
+                    </div>
                     @if (plan().customization.bankNumber) {
-                      <div class="bank-account-num">{{ plan().customization.bankNumber }}</div>
+                      <button
+                        type="button"
+                        class="bank-copy-btn"
+                        [class.copied]="bankNumberCopied()"
+                        (click)="copyBankNumber()"
+                        [attr.aria-label]="bankNumberCopied() ? 'បានចម្លង' : 'ចម្លងលេខគណនី'"
+                      >
+                        <i class="fa-solid" [ngClass]="bankNumberCopied() ? 'fa-check' : 'fa-copy'"></i>
+                        <span>{{ bankNumberCopied() ? 'បានចម្លង' : 'ចម្លង' }}</span>
+                      </button>
                     }
                   </div>
                 }
@@ -787,11 +826,31 @@ import { CeremonyAgendaItem, EventPlan } from '../../core/models/plan.model';
               <button type="button" class="lightbox-close-btn" (click)="closeGalleryLightbox()">
                 <i class="fa-solid fa-xmark"></i>
               </button>
+              @if (galleryPhotos().length > 1) {
+                <button
+                  type="button"
+                  class="lightbox-nav-btn prev"
+                  (click)="$event.stopPropagation(); stepLightbox(-1)"
+                  aria-label="Previous photo"
+                >
+                  <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button
+                  type="button"
+                  class="lightbox-nav-btn next"
+                  (click)="$event.stopPropagation(); stepLightbox(1)"
+                  aria-label="Next photo"
+                >
+                  <i class="fa-solid fa-chevron-right"></i>
+                </button>
+              }
               <img
                 [src]="lightboxPhotoUrl()!"
                 alt="Full Photo"
                 class="lightbox-full-img"
                 (click)="$event.stopPropagation()"
+                (touchstart)="onGalleryTouchStart($event)"
+                (touchend)="onGalleryTouchEnd($event, true)"
               />
             </div>
           }
@@ -2001,12 +2060,68 @@ import { CeremonyAgendaItem, EventPlan } from '../../core/models/plan.model';
     }
 
     .sovereign-bank-card {
-      text-align: center;
-      padding: 10px 18px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid rgba(245, 184, 15, 0.55);
-      color: var(--inv-secondary, #1a2a4f);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 320px;
+      box-sizing: border-box;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1a2a4f 0%, #24396b 55%, #1a2a4f 100%);
+      border: 1px solid color-mix(in srgb, var(--inv-primary, #f5b80f) 70%, transparent);
+      box-shadow: 0 10px 24px rgba(26, 42, 79, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      color: #fdf3d4;
+      text-align: left;
+    }
+
+    .bank-card-chip {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fde68a, var(--inv-primary, #f5b80f) 60%, #b8860b);
+      color: #1a2a4f;
+      font-size: 1rem;
+    }
+
+    .bank-card-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .bank-account-num {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 1.5px;
+      color: var(--inv-primary, #f5b80f);
+    }
+
+    .bank-copy-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--inv-primary, #f5b80f) 70%, transparent);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fdf3d4;
+      font-family: "Kantumruy Regular", sans-serif;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .bank-copy-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .bank-copy-btn.copied {
+      background: var(--inv-primary, #f5b80f);
+      color: #1a2a4f;
     }
 
     .bank-account-name {
@@ -2137,6 +2252,465 @@ import { CeremonyAgendaItem, EventPlan } from '../../core/models/plan.model';
       object-fit: contain;
     }
 
+    .lightbox-nav-btn {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 184, 15, 0.7);
+      background: rgba(26, 42, 79, 0.85);
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2001;
+    }
+
+    .lightbox-nav-btn.prev {
+      left: max(12px, calc(50vw - 240px));
+    }
+
+    .lightbox-nav-btn.next {
+      right: max(12px, calc(50vw - 240px));
+    }
+
+    .gallery-featured-img {
+      animation: gallery-fade 0.45s ease;
+    }
+
+    @keyframes gallery-fade {
+      from { opacity: 0; transform: scale(1.02); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* ============================================================== */
+    /* THEME LAYER: tint over the background video + ambient particles */
+    /* ============================================================== */
+    .bg-tint {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 500px;
+      height: 100dvh;
+      min-height: 100svh;
+      z-index: 0;
+      pointer-events: none;
+      background: transparent;
+    }
+
+    .ambient-layer {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 500px;
+      height: 100dvh;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-particle {
+      position: absolute;
+      top: -20px;
+      width: var(--p-size, 6px);
+      height: var(--p-size, 6px);
+      opacity: 0;
+      animation-name: particle-fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes particle-fall {
+      0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.9; }
+      90% { opacity: 0.8; }
+      100% { transform: translate3d(40px, 105vh, 0) rotate(320deg); opacity: 0; }
+    }
+
+    @keyframes particle-twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.4); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    /* ---------- VIP · Khmer Sovereign Gold ---------- */
+    .theme-sovereign-gold .bg-tint {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(253, 230, 138, 0.28), transparent 60%),
+        linear-gradient(180deg, rgba(255, 250, 235, 0.18), rgba(255, 255, 255, 0) 40%, rgba(26, 42, 79, 0.12));
+    }
+
+    .theme-sovereign-gold .ambient-particle {
+      top: auto;
+      bottom: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffbe8 0%, var(--inv-primary, #f5b80f) 45%, transparent 70%);
+      box-shadow: 0 0 8px var(--inv-primary, #f5b80f);
+      animation-name: sovereign-rise;
+      animation-timing-function: ease-in-out;
+    }
+
+    @keyframes sovereign-rise {
+      0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+      15% { opacity: 1; }
+      50% { transform: translate3d(12px, -50vh, 0) scale(1); opacity: 0.9; }
+      100% { transform: translate3d(-8px, -100vh, 0) scale(0.5); opacity: 0; }
+    }
+
+    /* Animated gold-foil lettering (follows a custom primary colour if set) */
+    .premium-sovereign .ceremony-title,
+    .premium-sovereign .groom-calligraphy,
+    .premium-sovereign .bride-calligraphy,
+    .premium-sovereign .bride-groom-name,
+    .premium-sovereign .main-text,
+    .premium-sovereign .section-title h2 {
+      background: linear-gradient(
+        110deg,
+        color-mix(in srgb, var(--inv-primary, #f5b80f) 65%, #5c3d00) 0%,
+        var(--inv-primary, #f5b80f) 28%,
+        color-mix(in srgb, var(--inv-primary, #f5b80f) 30%, #ffffff) 42%,
+        var(--inv-primary, #f5b80f) 56%,
+        color-mix(in srgb, var(--inv-primary, #f5b80f) 65%, #5c3d00) 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      text-shadow: none;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55));
+      animation: gold-foil 6s linear infinite;
+    }
+
+    @keyframes gold-foil {
+      to { background-position: -220% center; }
+    }
+
+    /* Ornate corner brackets on every glass card */
+    .premium-sovereign .header,
+    .premium-sovereign .section {
+      position: relative;
+    }
+
+    .premium-sovereign .header::before,
+    .premium-sovereign .header::after,
+    .premium-sovereign .section::before,
+    .premium-sovereign .section::after {
+      content: '';
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      border: 2px solid var(--inv-primary, #f5b80f);
+      filter: drop-shadow(0 0 3px color-mix(in srgb, var(--inv-primary, #f5b80f) 60%, transparent));
+    }
+
+    .premium-sovereign .header::before,
+    .premium-sovereign .section::before {
+      top: 8px;
+      left: 8px;
+      border-right: none;
+      border-bottom: none;
+      border-top-left-radius: 14px;
+    }
+
+    .premium-sovereign .header::after,
+    .premium-sovereign .section::after {
+      bottom: 8px;
+      right: 8px;
+      border-left: none;
+      border-top: none;
+      border-bottom-right-radius: 14px;
+    }
+
+    /* Royal countdown tiles */
+    .premium-sovereign .countdown-item {
+      background: linear-gradient(160deg, #1a2a4f, #24396b);
+      border: 1.5px solid var(--inv-primary, #f5b80f);
+      box-shadow: 0 8px 18px rgba(26, 42, 79, 0.3), inset 0 0 12px color-mix(in srgb, var(--inv-primary, #f5b80f) 18%, transparent);
+    }
+
+    .premium-sovereign .countdown-value {
+      font-size: 1.35rem;
+    }
+
+    .premium-sovereign .countdown-label {
+      color: #fdf3d4;
+    }
+
+    /* Navy-and-gold navigation */
+    .premium-sovereign .bottom-nav {
+      background: linear-gradient(180deg, rgba(26, 42, 79, 0.96), rgba(17, 28, 54, 0.98));
+      border-top: 1.5px solid color-mix(in srgb, var(--inv-primary, #f5b80f) 70%, transparent);
+      box-shadow: 0 -8px 24px rgba(26, 42, 79, 0.25);
+    }
+
+    .premium-sovereign .nav-item {
+      color: rgba(253, 243, 212, 0.7);
+    }
+
+    .premium-sovereign .nav-item.active {
+      color: var(--inv-primary, #f5b80f);
+    }
+
+    .premium-sovereign .nav-item.active .nav-icon {
+      filter: drop-shadow(0 0 6px color-mix(in srgb, var(--inv-primary, #f5b80f) 70%, transparent));
+    }
+
+    .premium-sovereign .musci-toggle-btn,
+    .premium-sovereign .scroll-btn {
+      background: #1a2a4f;
+      color: var(--inv-primary, #f5b80f);
+      border: 1px solid var(--inv-primary, #f5b80f);
+    }
+
+    .premium-sovereign .gallery-featured-stage {
+      border-width: 3px;
+      box-shadow: 0 14px 32px rgba(26, 42, 79, 0.22), 0 0 0 6px color-mix(in srgb, var(--inv-primary, #f5b80f) 18%, transparent);
+    }
+
+    .premium-sovereign .message-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.25));
+      border: 1px solid color-mix(in srgb, var(--inv-primary, #f5b80f) 45%, transparent);
+      border-left: 4px solid var(--inv-primary, #f5b80f);
+    }
+
+    /* Cards rise in as the guest scrolls (browsers with scroll-driven animations) */
+    @supports (animation-timeline: view()) {
+      .premium-sovereign .section,
+      .premium-sovereign .event-countdown {
+        animation: sovereign-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 40%;
+      }
+    }
+
+    @keyframes sovereign-reveal {
+      from { opacity: 0; transform: translateY(36px) scale(0.97); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* ---------- Free · Angkor Classic Gold (night temple) ---------- */
+    .theme-angkor-celestial .bg-tint {
+      background:
+        radial-gradient(ellipse at 50% 8%, color-mix(in srgb, var(--inv-primary, #e9b949) 22%, transparent), transparent 55%),
+        linear-gradient(180deg, rgba(7, 13, 30, 0.82) 0%, rgba(11, 20, 42, 0.66) 45%, rgba(7, 13, 30, 0.88) 100%);
+    }
+
+    .theme-angkor-celestial .ambient-particle {
+      top: auto;
+      border-radius: 50%;
+      background: #fff7dc;
+      box-shadow: 0 0 6px #fff7dc;
+      animation-name: particle-twinkle;
+      animation-timing-function: ease-in-out;
+    }
+
+    .theme-angkor-celestial .ambient-particle:nth-child(3n) { top: 6%; }
+    .theme-angkor-celestial .ambient-particle:nth-child(3n + 1) { top: 18%; }
+    .theme-angkor-celestial .ambient-particle:nth-child(3n + 2) { top: 32%; }
+    .theme-angkor-celestial .ambient-particle:nth-child(4n) { top: 48%; }
+
+    .theme-angkor-celestial .header,
+    .theme-angkor-celestial .section {
+      margin: 16px 12px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, rgba(14, 24, 48, 0.55), rgba(9, 16, 34, 0.7));
+      border: 1px solid color-mix(in srgb, var(--inv-primary, #e9b949) 55%, transparent);
+      outline: 1px solid color-mix(in srgb, var(--inv-primary, #e9b949) 25%, transparent);
+      outline-offset: 4px;
+    }
+
+    .theme-angkor-celestial .bride-groom-title,
+    .theme-angkor-celestial .form-label,
+    .theme-angkor-celestial .radio-option,
+    .theme-angkor-celestial .messages-header p,
+    .theme-angkor-celestial .message-name,
+    .theme-angkor-celestial .message-status,
+    .theme-angkor-celestial .message-body p,
+    .theme-angkor-celestial .message-date,
+    .theme-angkor-celestial .messages-count,
+    .theme-angkor-celestial .footer-text,
+    .theme-angkor-celestial .footer-social-text {
+      color: #f1e4c3;
+    }
+
+    .theme-angkor-celestial .countdown-item {
+      background: rgba(9, 16, 34, 0.85);
+      border: 1px solid color-mix(in srgb, var(--inv-primary, #e9b949) 70%, transparent);
+      border-radius: 6px;
+    }
+
+    .theme-angkor-celestial .countdown-label {
+      color: #d9c99f;
+    }
+
+    .theme-angkor-celestial .form-control {
+      background: rgba(255, 255, 255, 0.06);
+      color: #f1e4c3;
+      border-color: color-mix(in srgb, var(--inv-primary, #e9b949) 50%, transparent);
+    }
+
+    .theme-angkor-celestial .form-control option {
+      color: #1a2a4f;
+    }
+
+    .theme-angkor-celestial .message-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: color-mix(in srgb, var(--inv-primary, #e9b949) 35%, transparent);
+    }
+
+    .theme-angkor-celestial .footer-socials a {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--inv-primary, #e9b949);
+    }
+
+    .theme-angkor-celestial .bottom-nav {
+      background: rgba(9, 16, 34, 0.96);
+      border-top: 1px solid color-mix(in srgb, var(--inv-primary, #e9b949) 55%, transparent);
+    }
+
+    .theme-angkor-celestial .nav-item {
+      color: rgba(241, 228, 195, 0.7);
+    }
+
+    .theme-angkor-celestial .nav-item.active {
+      color: var(--inv-primary, #e9b949);
+    }
+
+    .theme-angkor-celestial .musci-toggle-btn,
+    .theme-angkor-celestial .scroll-btn {
+      background: rgba(9, 16, 34, 0.9);
+      color: var(--inv-primary, #e9b949);
+      border: 1px solid color-mix(in srgb, var(--inv-primary, #e9b949) 60%, transparent);
+    }
+
+    /* ---------- Free · Warm Rose Gold (blush & champagne) ---------- */
+    .theme-floral-romance .bg-tint {
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(255, 214, 222, 0.55), transparent 55%),
+        radial-gradient(ellipse at 90% 90%, rgba(247, 218, 190, 0.5), transparent 55%),
+        linear-gradient(180deg, rgba(255, 240, 243, 0.55), rgba(255, 246, 240, 0.35) 50%, rgba(255, 238, 240, 0.6));
+    }
+
+    .theme-floral-romance .ambient-particle {
+      border-radius: 150% 0 150% 0;
+      background: linear-gradient(135deg, #ffd1dc, #f4a7b9);
+      box-shadow: 0 1px 2px rgba(164, 80, 95, 0.2);
+    }
+
+    .theme-floral-romance h1,
+    .theme-floral-romance h2,
+    .theme-floral-romance .subtitle,
+    .theme-floral-romance .phase-sentence,
+    .theme-floral-romance .side-text,
+    .theme-floral-romance .center-text,
+    .theme-floral-romance .top-text,
+    .theme-floral-romance .main-text,
+    .theme-floral-romance .guest-text,
+    .theme-floral-romance .date,
+    .theme-floral-romance .agenda-content h3,
+    .theme-floral-romance .agenda-title,
+    .theme-floral-romance .agenda-desc,
+    .theme-floral-romance .agenda-time-icon,
+    .theme-floral-romance .couple-name-custom {
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 10px rgba(164, 80, 95, 0.18);
+    }
+
+    .theme-floral-romance .header,
+    .theme-floral-romance .section {
+      margin: 16px 12px;
+      border-radius: 28px;
+      background: rgba(255, 250, 251, 0.55);
+      border: 1px solid color-mix(in srgb, var(--inv-primary, #a4505f) 25%, transparent);
+      box-shadow: 0 10px 30px rgba(164, 80, 95, 0.08);
+    }
+
+    .theme-floral-romance .bride-groom-title,
+    .theme-floral-romance .form-label,
+    .theme-floral-romance .radio-option,
+    .theme-floral-romance .message-name,
+    .theme-floral-romance .message-body p,
+    .theme-floral-romance .message-date,
+    .theme-floral-romance .messages-count {
+      color: var(--inv-secondary, #5a1f2b);
+    }
+
+    .theme-floral-romance .countdown-item {
+      background: linear-gradient(160deg, #ffffff, #fff1f3);
+      border: 1px solid color-mix(in srgb, var(--inv-primary, #a4505f) 30%, transparent);
+      border-radius: 999px 999px 18px 18px;
+    }
+
+    .theme-floral-romance .countdown-label {
+      color: color-mix(in srgb, var(--inv-secondary, #5a1f2b) 70%, #ffffff);
+    }
+
+    .theme-floral-romance .khqr-toggle {
+      background: rgba(244, 167, 185, 0.2);
+    }
+
+    .theme-floral-romance #messagesContainer {
+      border-color: color-mix(in srgb, var(--inv-primary, #a4505f) 45%, transparent);
+    }
+
+    .theme-floral-romance .message-card {
+      background: linear-gradient(135deg, rgba(255, 228, 233, 0.7), rgba(255, 255, 255, 0.5));
+      border-color: rgba(244, 167, 185, 0.45);
+    }
+
+    .theme-floral-romance .message-status {
+      background: rgba(244, 167, 185, 0.25);
+      border-color: rgba(244, 167, 185, 0.55);
+      color: var(--inv-secondary, #5a1f2b);
+    }
+
+    .theme-floral-romance .footer-text,
+    .theme-floral-romance .footer-social-text,
+    .theme-floral-romance .footer-socials a {
+      color: var(--inv-secondary, #5a1f2b);
+    }
+
+    .theme-floral-romance .footer-socials a {
+      background: rgba(244, 167, 185, 0.22);
+    }
+
+    .theme-floral-romance .bottom-nav {
+      background: rgba(255, 247, 248, 0.97);
+      border-top: 1px solid rgba(244, 167, 185, 0.5);
+    }
+
+    .theme-floral-romance .nav-item {
+      color: color-mix(in srgb, var(--inv-secondary, #5a1f2b) 75%, #ffffff);
+    }
+
+    .theme-floral-romance .musci-toggle-btn,
+    .theme-floral-romance .scroll-btn {
+      color: var(--inv-primary, #a4505f);
+      border: 1px solid rgba(244, 167, 185, 0.6);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-layer { display: none; }
+      .premium-sovereign .ceremony-title,
+      .premium-sovereign .groom-calligraphy,
+      .premium-sovereign .bride-calligraphy,
+      .premium-sovereign .bride-groom-name,
+      .premium-sovereign .main-text,
+      .premium-sovereign .section-title h2,
+      .premium-sovereign .section,
+      .premium-sovereign .event-countdown,
+      .gallery-featured-img {
+        animation: none;
+      }
+    }
+
     .lightbox-close-btn {
       position: fixed;
       top: 20px;
@@ -2170,6 +2744,17 @@ import { CeremonyAgendaItem, EventPlan } from '../../core/models/plan.model';
       inset: 0;
       top: 0;
       left: 0;
+      transform: none;
+      width: 100%;
+      max-width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .invitation-viewport.embedded-mode .bg-tint,
+    .invitation-viewport.embedded-mode .ambient-layer {
+      position: absolute;
+      inset: 0;
       transform: none;
       width: 100%;
       max-width: 100%;
@@ -2406,6 +2991,17 @@ export class InvitationComponent implements OnInit, AfterViewInit, OnDestroy {
         this.isLetterOpen.set(false);
       }
     });
+
+    // The site-wide title is HawKar's; a guest opening an invitation sees the couple in the tab instead.
+    effect(() => {
+      if (this.embeddedMode()) return; // preview inside Template Studio: leave the editor's title alone
+      const p = this.plan();
+      const couple = [p.groomName, p.brideName].filter(Boolean).join(' & ');
+      // Many event titles already name the couple; only add the names when they're missing.
+      const title = p.title || '';
+      const parts = couple && !(p.groomName && title.includes(p.groomName)) ? [title, couple] : [title];
+      document.title = parts.filter(Boolean).join(' · ') + ' | ហៅការ HawKar';
+    });
   }
 
   readonly plan = computed<EventPlan>(() => {
@@ -2461,6 +3057,30 @@ export class InvitationComponent implements OnInit, AfterViewInit, OnDestroy {
 
   readonly activeGalleryIndex = signal<number>(0);
   readonly lightboxPhotoUrl = signal<string | null>(null);
+  readonly bankNumberCopied = signal<boolean>(false);
+  private bankCopyTimer: ReturnType<typeof setTimeout> | null = null;
+  private galleryTouchStartX: number | null = null;
+
+  /** Decorative particles per theme: gold sparkles (VIP), lotus petals (Rose), star dust (Angkor). */
+  readonly ambientParticles = computed<{ left: number; delay: number; duration: number; size: number }[]>(() => {
+    const id = this.plan().templateId;
+    let count = 0;
+    let baseSize = 6;
+    let baseDuration = 12;
+    if (id === 'khmer-sovereign-gold') { count = 14; baseSize = 4; baseDuration = 5; }
+    else if (id === 'floral-romance') { count = 10; baseSize = 12; baseDuration = 14; }
+    else if (id === 'angkor-celestial') { count = 18; baseSize = 2; baseDuration = 4; }
+    // Deterministic pseudo-random spread so the layout is stable between renders.
+    return Array.from({ length: count }, (_, i) => {
+      const r = (n: number) => ((Math.sin((i + 1) * n) + 1) / 2);
+      return {
+        left: Math.round(r(12.9898) * 96) + 2,
+        delay: Math.round(r(78.233) * baseDuration * 10) / 10,
+        duration: Math.round((baseDuration + r(37.719) * baseDuration * 0.8) * 10) / 10,
+        size: Math.round((baseSize + r(4.581) * baseSize) * 10) / 10
+      };
+    });
+  });
 
   readonly dynamicThemeStyles = computed(() => {
     const tmpl = this.activeTemplate();
@@ -2662,6 +3282,9 @@ export class InvitationComponent implements OnInit, AfterViewInit, OnDestroy {
     }
     if (this.fadeInterval) {
       clearInterval(this.fadeInterval);
+    }
+    if (this.bankCopyTimer) {
+      clearTimeout(this.bankCopyTimer);
     }
     if (typeof window !== 'undefined') {
       window.removeEventListener('scroll', this.onWindowScroll);
@@ -2885,6 +3508,39 @@ export class InvitationComponent implements OnInit, AfterViewInit, OnDestroy {
 
   closeGalleryLightbox(): void {
     this.lightboxPhotoUrl.set(null);
+  }
+
+  stepLightbox(delta: number): void {
+    if (delta < 0) this.prevGalleryPhoto(); else this.nextGalleryPhoto();
+    this.lightboxPhotoUrl.set(this.galleryPhotos()[this.activeGalleryIndex()] || null);
+  }
+
+  onGalleryTouchStart(event: TouchEvent): void {
+    this.galleryTouchStartX = event.changedTouches[0]?.clientX ?? null;
+  }
+
+  onGalleryTouchEnd(event: TouchEvent, inLightbox = false): void {
+    if (this.galleryTouchStartX === null) return;
+    const dx = (event.changedTouches[0]?.clientX ?? this.galleryTouchStartX) - this.galleryTouchStartX;
+    this.galleryTouchStartX = null;
+    if (Math.abs(dx) < 40) return;
+    const delta = dx < 0 ? 1 : -1;
+    if (inLightbox) this.stepLightbox(delta);
+    else if (delta > 0) this.nextGalleryPhoto();
+    else this.prevGalleryPhoto();
+  }
+
+  copyBankNumber(): void {
+    const num = this.plan().customization.bankNumber;
+    if (!num) return;
+    const done = () => {
+      this.bankNumberCopied.set(true);
+      if (this.bankCopyTimer) clearTimeout(this.bankCopyTimer);
+      this.bankCopyTimer = setTimeout(() => this.bankNumberCopied.set(false), 2000);
+    };
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(num.replace(/\s+/g, '')).then(done).catch(() => {});
+    }
   }
 
   addToGoogleCalendar(): void {

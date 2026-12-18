@@ -81,6 +81,13 @@
     cursor: pointer;
   }
 
+  .mobile-brand-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
   .mobile-brand-title {
     display: flex;
     align-items: center;
@@ -143,10 +150,16 @@
     z-index: 200;
     transform: translateX(-100%);
     box-shadow: none;
+    /* Hidden once off-screen: stops the inner sidebar's drop shadow bleeding onto the page edge
+       and keeps off-screen links out of the tab order. The delay lets the slide-out finish. */
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0s linear 0.25s;
 
     &.mobile-open {
       transform: translateX(0);
       box-shadow: 8px 0 32px rgba(0, 0, 0, 0.65);
+      visibility: visible;
+      transition: transform 0.25s ease, visibility 0s;
     }
   }
 

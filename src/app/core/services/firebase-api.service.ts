@@ -17,6 +17,7 @@ import {
   getDoc,
   getDocs,
   getFirestore,
+  onSnapshot,
   query,
   setDoc,
   updateDoc,
@@ -53,6 +54,9 @@ export class FirebaseApiService {
    * so Firestore security rules (`request.auth != null`) succeed.
    */
   async ensureAuthenticated(): Promise<void> {
+    // On page load Firebase restores a saved session asynchronously; wait for it, otherwise an
+    // early write goes out unauthenticated (and a needless new anonymous user gets created).
+    await this.auth.authStateReady();
     if (this.auth.currentUser) return;
     if (!this.authPromise) {
       this.authPromise = signInAnonymously(this.auth)
@@ -378,6 +382,42 @@ export class FirebaseApiService {
     } catch (e) {
       console.warn('Firestore getGifts error:', e);
       return null;
+    }
+  }
+
+  // ---------------------------------------------------------------- Live gift display (second screen)
+
+  /**
+   * Listen to the live guest-screen document of a plan (`gift_displays/{planId}`).
+   * Returns a function that stops listening.
+   */
+  watchGiftDisplay(planId: string, onData: (data: Record<string, any> | null) => void): () => void {
+    let unsubscribe: (() => void) | null = null;
+    let stopped = false;
+    this.ensureAuthenticated().then(() => {
+      if (stopped) return;
+      unsubscribe = onSnapshot(
+        doc(this.db, 'gift_displays', planId),
+        snap => onData(snap.exists() ? snap.data() : null),
+        err => console.warn('Firestore gift display listener error:', err)
+      );
+    });
+    return () => {
+      stopped = true;
+      unsubscribe?.();
+    };
+  }
+
+  /** Merge fields into the live guest-screen document of a plan. */
+  async updateGiftDisplay(planId: string, patch: Record<string, any>): Promise<boolean> {
+    try {
+      await this.ensureAuthenticated();
+      const cleaned = this.cleanUndefined({ ...patch, planId, updatedAt: new Date().toISOString() });
+      await setDoc(doc(this.db, 'gift_displays', planId), cleaned, { merge: true });
+      return true;
+    } catch (e) {
+      console.warn('Firestore gift display update error:', e);
+      return false;
     }
   }
 

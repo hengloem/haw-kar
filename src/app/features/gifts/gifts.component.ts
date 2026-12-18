@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal, OnInit } from '@angular/core';
+import { Component, computed, inject, signal, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GiftService } from '../../core/services/gift.service';
@@ -7,11 +7,21 @@ import { GasApiService } from '../../core/services/gas-api.service';
 import { PaymentMethod, WeddingGift, GuestSide } from '../../core/models/gift.model';
 import { Guest } from '../../core/models/guest.model';
 import { TranslatePipe, TranslationService } from '../../core/services/translation.service';
+import { SearchableSelectDirective } from '../../core/directives/searchable-select.directive';
+import { FirebaseApiService } from '../../core/services/firebase-api.service';
+import { environment } from '../../../environments/environment';
+import {
+  DEFAULT_GIFT_DISPLAY_STATE,
+  REMOTE_HEARTBEAT_MS,
+  GiftDisplayLink,
+  GiftDisplayState,
+  loadGiftDisplayState
+} from '../../core/services/gift-display-link';
 
 @Component({
   selector: 'app-gifts',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [CommonModule, FormsModule, TranslatePipe, SearchableSelectDirective],
   template: `
     <div class="gifts-page">
       <!-- Toast Notification -->
@@ -61,8 +71,8 @@ import { TranslatePipe, TranslationService } from '../../core/services/translati
             <span class="pulse-dot" [class.on]="isRapidMode()"></span>
           </button>
 
-          <button class="btn btn-secondary" (click)="exportCSV()">
-            <i class="fa-solid fa-file-csv"></i> {{ 'common.export_csv' | translate }}
+          <button class="btn btn-secondary" (click)="exportExcel()">
+            <i class="fa-solid fa-file-excel"></i> {{ 'common.export_csv' | translate }}
           </button>
           <button class="btn btn-secondary" (click)="printLedger()">
             <i class="fa-solid fa-print"></i> {{ 'gifts.print_formal' | translate }}
@@ -72,6 +82,58 @@ import { TranslatePipe, TranslationService } from '../../core/services/translati
           </button>
         </div>
       </div>
+
+      <!-- Presenter: controls the guest-facing KHQR screen (second monitor / projector) -->
+      <section class="presenter-bar glass-card no-print" [class.is-live]="displayConnected()">
+        <div class="presenter-main">
+          <span class="presenter-icon"><i class="fa-solid fa-display"></i></span>
+          <div class="presenter-text">
+            <strong>{{ 'gifts.display_title' | translate }}</strong>
+            <span class="presenter-status" [class.on]="displayConnected()">
+              <span class="status-dot"></span>
+              {{ (displayConnected() ? 'gifts.display_connected' : 'gifts.display_not_connected') | translate }}
+            </span>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" (click)="openGuestDisplay()">
+            <i class="fa-solid fa-up-right-from-square"></i>
+            {{ (displayConnected() ? 'gifts.display_focus' : 'gifts.display_open') | translate }}
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" (click)="copyGuestDisplayLink()" [title]="'gifts.display_copy_link_hint' | translate">
+            <i class="fa-solid fa-link"></i>
+            {{ 'gifts.display_copy_link' | translate }}
+          </button>
+        </div>
+
+        <div class="presenter-controls">
+          <div class="seg" role="group" [attr.aria-label]="'gifts.display_screen' | translate">
+            <span class="seg-label">{{ 'gifts.display_screen' | translate }}</span>
+            <button type="button" [class.active]="displayState().screen === 'qr'" (click)="setDisplay({ screen: 'qr' })">
+              <i class="fa-solid fa-qrcode"></i> KHQR
+            </button>
+            <button type="button" [class.active]="displayState().screen === 'welcome'" (click)="setDisplay({ screen: 'welcome' })">
+              <i class="fa-solid fa-hands-holding-circle"></i> {{ 'gifts.display_welcome' | translate }}
+            </button>
+          </div>
+
+          <div class="seg" role="group" [attr.aria-label]="'gifts.display_currency' | translate">
+            <span class="seg-label">{{ 'gifts.display_currency' | translate }}</span>
+            <button type="button" [class.active]="displayState().currency === 'both'" (click)="setDisplay({ currency: 'both' })">USD + KHR</button>
+            <button type="button" [class.active]="displayState().currency === 'USD'" (click)="setDisplay({ currency: 'USD' })">USD</button>
+            <button type="button" [class.active]="displayState().currency === 'KHR'" (click)="setDisplay({ currency: 'KHR' })">KHR</button>
+          </div>
+
+          <label class="switch-row">
+            <input type="checkbox" [checked]="displayState().autoThanks" (change)="setDisplay({ autoThanks: $any($event.target).checked })" />
+            <span class="switch"></span>
+            {{ 'gifts.display_auto_thanks' | translate }}
+          </label>
+          <label class="switch-row">
+            <input type="checkbox" [checked]="displayState().showAmount" (change)="setDisplay({ showAmount: $any($event.target).checked })" />
+            <span class="switch"></span>
+            {{ 'gifts.display_show_amount' | translate }}
+          </label>
+        </div>
+      </section>
 
       <!-- Rapid Mode Banner if Active -->
       @if (isRapidMode()) {
@@ -435,6 +497,13 @@ import { TranslatePipe, TranslationService } from '../../core/services/translati
                           <i class="fa-solid fa-copy"></i>
                         </button>
                         <button
+                          class="btn-icon btn-onscreen"
+                          (click)="showThanksOnDisplay(gift)"
+                          [title]="'gifts.display_send_thanks' | translate"
+                        >
+                          <i class="fa-solid fa-tv"></i>
+                        </button>
+                        <button
                           class="btn-icon btn-receipt"
                           (click)="openReceipt(gift)"
                           [title]="'gifts.print_receipt' | translate"
@@ -515,6 +584,13 @@ import { TranslatePipe, TranslationService } from '../../core/services/translati
                       [title]="'gifts.thank_action' | translate"
                     >
                       <i class="fa-solid fa-copy"></i>
+                    </button>
+                    <button
+                      class="btn-icon btn-onscreen"
+                      (click)="showThanksOnDisplay(gift)"
+                      [title]="'gifts.display_send_thanks' | translate"
+                    >
+                      <i class="fa-solid fa-tv"></i>
                     </button>
                     <button
                       class="btn-icon btn-receipt"
@@ -2495,12 +2571,198 @@ import { TranslatePipe, TranslationService } from '../../core/services/translati
         overflow-y: auto;
       }
     }
+    /* ---------- Presenter bar (guest screen controls) ---------- */
+    .presenter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(245, 184, 15, 0.35);
+      border-left: 4px solid #cbd5e1;
+      border-radius: 14px;
+      background: #fffdf7;
+    }
+
+    .presenter-bar.is-live {
+      border-left-color: #16a34a;
+    }
+
+    .presenter-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .presenter-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #380710, #6b1426);
+      color: #f5b80f;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .presenter-text {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .presenter-text strong {
+      color: #1e293b;
+    }
+
+    .presenter-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .presenter-status .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .presenter-status.on {
+      color: #15803d;
+    }
+
+    .presenter-status.on .status-dot {
+      background: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    }
+
+    .presenter-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px 18px;
+      flex-wrap: wrap;
+    }
+
+    .seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 10px;
+      background: #f1f5f9;
+    }
+
+    .seg-label {
+      padding: 0 8px 0 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .seg button {
+      border: 0;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 13px;
+      color: #475569;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .seg button.active {
+      background: #ffffff;
+      color: #9a3412;
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+
+    .seg button:focus-visible,
+    .switch-row input:focus-visible + .switch {
+      outline: 2px solid #f5b80f;
+      outline-offset: 2px;
+    }
+
+    .switch-row {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #334155;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch-row input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .switch {
+      position: relative;
+      width: 34px;
+      height: 20px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .switch-row input:checked + .switch {
+      background: #16a34a;
+    }
+
+    .switch-row input:checked + .switch::after {
+      transform: translateX(14px);
+    }
+
+    .btn-icon.btn-onscreen {
+      color: #7c3aed;
+    }
+
+    @media (max-width: 600px) {
+      .presenter-main .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .seg {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+    }
+
   `]
 })
-export class GiftsComponent implements OnInit {
+export class GiftsComponent implements OnInit, OnDestroy {
   private readonly giftService = inject(GiftService);
   private readonly planService = inject(PlanService);
   private readonly gasApi = inject(GasApiService);
+  private readonly firebaseApi = inject(FirebaseApiService);
   readonly translationService = inject(TranslationService);
 
   readonly activePlan = this.planService.activePlan;
@@ -2516,6 +2778,16 @@ export class GiftsComponent implements OnInit {
 
   // Rapid Reception Mode
   isRapidMode = signal<boolean>(false);
+
+  // Guest-facing display (second screen) — presenter state
+  readonly displayState = signal<GiftDisplayState>(DEFAULT_GIFT_DISPLAY_STATE);
+  readonly displayConnected = signal<boolean>(false);
+  private displayLink: GiftDisplayLink | null = null;
+  private displayLinkPlanId: string | null = null;
+  private displayWindow: Window | null = null;
+  private lastLocalHello = 0;
+  private lastRemoteHello = 0;
+  private displayWatch: ReturnType<typeof setInterval> | null = null;
 
   // Display Currency in highlight card (USD vs KHR)
   displayCurrencyUSD = signal<boolean>(true);
@@ -2639,6 +2911,7 @@ export class GiftsComponent implements OnInit {
   });
 
   async ngOnInit(): Promise<void> {
+    this.connectDisplayLink();
     try {
       const guests = await this.gasApi.getAllGuests();
       this.invitedGuests.set(guests || []);
@@ -2787,7 +3060,7 @@ export class GiftsComponent implements OnInit {
       this.showToast('បានកែប្រែព័ត៌មានចំណងដៃដោយជោគជ័យ!');
       this.closeModal();
     } else {
-      this.giftService.addGift({
+      const recorded = this.giftService.addGift({
         planId: this.planId(),
         guestId: this.formGuestId || undefined,
         guestTitle: this.formGuestTitle.trim() || undefined,
@@ -2802,6 +3075,9 @@ export class GiftsComponent implements OnInit {
 
       this.playChime();
       this.showToast('បានកត់ត្រាចំណងដៃជោគជ័យ!');
+      if (this.displayState().autoThanks && this.displayConnected()) {
+        this.showThanksOnDisplay(recorded, true);
+      }
 
       if (continueNext || this.isRapidMode()) {
         // Reset inputs for next guest and keep open
@@ -2885,8 +3161,8 @@ export class GiftsComponent implements OnInit {
     }
   }
 
-  exportCSV(): void {
-    this.giftService.exportCSV(this.planId(), this.activePlan().title);
+  exportExcel(): void {
+    this.giftService.exportExcel(this.planId(), this.activePlan().title).catch(err => console.error('Excel export failed', err));
   }
 
   printLedger(): void {
@@ -2921,5 +3197,112 @@ export class GiftsComponent implements OnInit {
       osc.start();
       osc.stop(ctx.currentTime + 0.25);
     } catch (e) {}
+  }
+
+  // ---------------------------------------------------------------- Guest display (presenter)
+
+  private connectDisplayLink(): void {
+    const planId = this.planId();
+    if (this.displayLink && this.displayLinkPlanId === planId) return;
+    this.displayLink?.close();
+    this.displayLinkPlanId = planId;
+    this.displayState.set(loadGiftDisplayState(planId));
+    // Firestore carries the screen to other devices (tablet, TV, phone); skipped on a Sheets-only backend.
+    const remote = environment.dataBackend === 'sheets' ? null : this.firebaseApi;
+    this.displayLink = new GiftDisplayLink(planId, {
+      onHello: via => {
+        const isNew = !this.displayConnected();
+        if (via === 'local') this.lastLocalHello = Date.now();
+        else this.lastRemoteHello = Date.now();
+        this.displayConnected.set(true);
+        // A display that just opened (or reloaded) on this computer gets the current settings straight away.
+        if (isNew && via === 'local') this.displayLink?.publishState(this.displayState());
+      },
+      onBye: () => {
+        this.lastLocalHello = 0;
+        this.refreshDisplayConnected();
+      },
+      // Settings changed from another ledger device (or loaded from Firestore): keep this one in step.
+      onState: state => this.displayState.set(state)
+    }, remote);
+    if (!this.displayWatch) {
+      // No heartbeat for a while: the display was closed or its tab was frozen.
+      this.displayWatch = setInterval(() => this.refreshDisplayConnected(), 2000);
+    }
+  }
+
+  /** Live if a display on this computer spoke in the last 8 s, or one on another device within its heartbeat window. */
+  private refreshDisplayConnected(): void {
+    const now = Date.now();
+    const local = now - this.lastLocalHello < 8000;
+    const remote = now - this.lastRemoteHello < REMOTE_HEARTBEAT_MS * 2.5;
+    this.displayConnected.set(local || remote);
+  }
+
+  /** Link to the guest screen, for opening on another device. */
+  guestDisplayUrl(): string {
+    return `${location.origin}/plans/${encodeURIComponent(this.planId())}/gift-display`;
+  }
+
+  async copyGuestDisplayLink(): Promise<void> {
+    const km = this.translationService.isKhmer();
+    try {
+      await navigator.clipboard.writeText(this.guestDisplayUrl());
+      this.showToast(km ? 'បានចម្លងតំណអេក្រង់ភ្ញៀវ — បើកវានៅលើថេប្លេត ឬទូរស័ព្ទ' : 'Guest screen link copied — open it on the tablet or phone');
+    } catch {
+      window.prompt(km ? 'ចម្លងតំណនេះ' : 'Copy this link', this.guestDisplayUrl());
+    }
+  }
+
+  openGuestDisplay(): void {
+    this.connectDisplayLink();
+    if (this.displayWindow && !this.displayWindow.closed) {
+      this.displayWindow.focus();
+      return;
+    }
+    const url = `/plans/${encodeURIComponent(this.planId())}/gift-display`;
+    this.displayWindow = window.open(url, `haw-kar-gift-display-${this.planId()}`, 'popup,width=1280,height=800');
+    if (!this.displayWindow) {
+      // Popup blocked: fall back to a normal tab.
+      this.displayWindow = window.open(url, '_blank');
+    }
+  }
+
+  setDisplay(patch: Partial<GiftDisplayState>): void {
+    this.connectDisplayLink();
+    const next = { ...this.displayState(), ...patch };
+    this.displayState.set(next);
+    this.displayLink?.publishState(next);
+  }
+
+  showThanksOnDisplay(gift: WeddingGift, silent = false): void {
+    this.connectDisplayLink();
+    this.displayLink?.sendThanks({
+      id: gift.id,
+      guestTitle: gift.guestTitle,
+      guestName: gift.guestName,
+      // The amount only leaves this device when "Show amount" is on.
+      amountText: this.displayState().showAmount ? this.formatGiftAmount(gift) : ''
+    });
+    if (silent) return;
+    const km = this.translationService.isKhmer();
+    if (!this.displayConnected()) {
+      this.showToast(km ? 'សូមបើកអេក្រង់ភ្ញៀវជាមុនសិន' : 'Open the guest screen first');
+    } else {
+      this.showToast(km ? 'បានបង្ហាញការអរគុណលើអេក្រង់ភ្ញៀវ' : 'Thank-you shown on the guest screen');
+    }
+  }
+
+  private formatGiftAmount(gift: WeddingGift): string {
+    const parts: string[] = [];
+    if (gift.amountUSD > 0) parts.push(`$${gift.amountUSD.toLocaleString('en-US')}`);
+    if (gift.amountKHR > 0) parts.push(`${gift.amountKHR.toLocaleString('en-US')} ៛`);
+    return parts.join(' + ');
+  }
+
+  ngOnDestroy(): void {
+    this.displayLink?.close();
+    this.displayLink = null;
+    if (this.displayWatch) clearInterval(this.displayWatch);
   }
 }

@@ -20,7 +20,7 @@ import { Guest } from '../../core/models/guest.model';
       <div class="dash-welcome-card glass-card">
         <div class="welcome-left">
           <div class="tag-row">
-            <span class="welcome-tag"><i class="fa-solid fa-sparkles gold-icon"></i> {{ 'edash.badge' | translate }}</span>
+            <span class="welcome-tag"><i class="fa-solid fa-wand-magic-sparkles gold-icon"></i> {{ 'edash.badge' | translate }}</span>
             <span class="event-type-pill">{{ ('plans.type_' + activePlan().eventType) | translate }}</span>
           </div>
           <h1 class="welcome-title">{{ activePlan().title }}</h1>

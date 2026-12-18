@@ -9,11 +9,12 @@ import { CeremonyAgendaItem, EventPlan, EventType } from '../../core/models/plan
 import { InvitationTemplate } from '../../core/models/template.model';
 import { TranslatePipe } from '../../core/services/translation.service';
 import { InvitationComponent } from '../invitation/invitation.component';
+import { SearchableSelectDirective } from '../../core/directives/searchable-select.directive';
 
 @Component({
   selector: 'app-template-editor',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, TranslatePipe, InvitationComponent],
+  imports: [CommonModule, FormsModule, RouterModule, TranslatePipe, InvitationComponent, SearchableSelectDirective],
   template: `
     <div class="template-editor-page">
       <!-- 1. Top Hero Action Bar -->
