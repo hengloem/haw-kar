@@ -20,7 +20,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
           @if (!collapsed()) {
             <div class="brand-info">
               <span class="brand-couple">{{ activePlan().groomName }} &amp; {{ activePlan().brideName }}</span>
-              <span class="brand-date">{{ activePlan().date }} &bull; {{ activePlan().eventType }}</span>
+              <span class="brand-date">{{ activePlan().date }} &bull; {{ ('plans.type_' + activePlan().eventType) | translate }}</span>
             </div>
           }
         </a>
@@ -395,37 +395,48 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       text-transform: capitalize;
     }
 
+    /* Round tab sitting on the sidebar's right border, level with the logo */
     .collapse-toggle-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      background: rgba(245, 184, 15, 0.12);
-      border: 1px solid rgba(245, 184, 15, 0.3);
+      position: absolute;
+      top: 23px;
+      right: -13px;
+      z-index: 5;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #1f070e;
+      border: 1.5px solid rgba(245, 184, 15, 0.55);
       color: #f5b80f;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 0.75rem;
-      transition: all 0.2s ease;
-      flex-shrink: 0;
+      font-size: 0.65rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
     .collapse-toggle-btn:hover {
-      background: rgba(245, 184, 15, 0.25);
+      background: #f5b80f;
+      color: #380710;
+      transform: scale(1.08);
     }
 
     .mobile-close-btn {
       display: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
       background: rgba(255, 255, 255, 0.1);
-      border: none;
+      border: 1px solid rgba(245, 184, 15, 0.2);
       color: #f5b80f;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       cursor: pointer;
       align-items: center;
       justify-content: center;
+      transition: background 0.2s ease;
+    }
+    .mobile-close-btn:hover {
+      background: rgba(245, 184, 15, 0.2);
     }
 
     /* Event Switcher Section */
@@ -568,7 +579,26 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       flex-direction: column;
       gap: 4px;
       scrollbar-width: thin;
-      scrollbar-color: rgba(245, 184, 15, 0.3) transparent;
+      scrollbar-color: rgba(245, 184, 15, 0.35) transparent;
+
+      &::-webkit-scrollbar {
+        width: 5px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: rgba(245, 184, 15, 0.35);
+        border-radius: 9999px;
+        transition: background 0.2s ease;
+
+        &:hover {
+          background: #f5b80f;
+          box-shadow: 0 0 6px rgba(245, 184, 15, 0.5);
+        }
+      }
     }
 
     .nav-group {
@@ -793,13 +823,13 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     .sidebar-wrapper.is-collapsed {
       .sidebar-header {
         justify-content: center;
-        padding: 14px 8px;
+        padding: 16px 8px;
+      }
+      .brand-link {
+        justify-content: center;
       }
       .brand-rings {
         margin: 0 auto;
-      }
-      .collapse-toggle-btn {
-        margin: 6px auto 0;
       }
       .sidebar-nav-container {
         padding: 10px 6px;

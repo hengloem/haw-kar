@@ -21,7 +21,7 @@ import { Guest } from '../../core/models/guest.model';
         <div class="welcome-left">
           <div class="tag-row">
             <span class="welcome-tag"><i class="fa-solid fa-sparkles gold-icon"></i> {{ 'edash.badge' | translate }}</span>
-            <span class="event-type-pill">{{ activePlan().eventType }}</span>
+            <span class="event-type-pill">{{ ('plans.type_' + activePlan().eventType) | translate }}</span>
           </div>
           <h1 class="welcome-title">{{ activePlan().title }}</h1>
           <p class="welcome-desc">
@@ -47,8 +47,16 @@ import { Guest } from '../../core/models/guest.model';
               />
             </svg>
             <div class="radial-inner">
-              <span class="cd-num">{{ daysRemaining() }}</span>
-              <span class="cd-label">{{ 'edash.days_left' | translate }}</span>
+              @if (isEventPast()) {
+                <span class="cd-num"><i class="fa-solid fa-check"></i></span>
+                <span class="cd-label">{{ 'edash.event_held' | translate }}</span>
+              } @else if (daysRemaining() === 0) {
+                <span class="cd-num"><i class="fa-solid fa-heart"></i></span>
+                <span class="cd-label">{{ 'edash.event_today' | translate }}</span>
+              } @else {
+                <span class="cd-num">{{ daysRemaining() }}</span>
+                <span class="cd-label">{{ 'edash.days_left' | translate }}</span>
+              }
             </div>
           </div>
         </div>
@@ -89,15 +97,15 @@ import { Guest } from '../../core/models/guest.model';
           </div>
           <span class="kpi-label">{{ 'edash.kpi_actual_spent' | translate }}</span>
           <div class="kpi-main-val">
-            <h2 class="kpi-number">\${{ budgetService.totalActual() }}</h2>
+            <h2 class="kpi-number">\${{ budgetService.totalActual() | number:'1.0-0' }}</h2>
             <span class="rate-badge" [ngClass]="budgetService.remainingBudget() >= 0 ? 'badge-green' : 'badge-red'">
               {{ budgetService.utilizationRate() }}%
             </span>
           </div>
           <div class="kpi-footer-stats">
-            <span>{{ 'edash.kpi_budget' | translate }} \${{ budgetService.totalAllocated() }}</span>
+            <span>{{ 'edash.kpi_budget' | translate }} \${{ budgetService.totalAllocated() | number:'1.0-0' }}</span>
             <span [class.text-green]="budgetService.remainingBudget() >= 0" [class.text-red]="budgetService.remainingBudget() < 0">
-              {{ 'edash.kpi_remaining' | translate }} \${{ budgetService.remainingBudget() }}
+              {{ 'edash.kpi_remaining' | translate }} \${{ budgetService.remainingBudget() | number:'1.0-0' }}
             </span>
           </div>
         </div>
@@ -114,11 +122,11 @@ import { Guest } from '../../core/models/guest.model';
           </div>
           <span class="kpi-label">{{ 'edash.kpi_gifts' | translate }}</span>
           <div class="kpi-main-val">
-            <h2 class="kpi-number text-green">\${{ Math.round(giftSummary().combinedTotalUSD) }}</h2>
+            <h2 class="kpi-number text-green">\${{ Math.round(giftSummary().combinedTotalUSD) | number:'1.0-0' }}</h2>
             <span class="rate-badge badge-green">{{ giftSummary().totalGiftsCount }} {{ 'gifts.unit' | translate }}</span>
           </div>
           <div class="kpi-footer-stats">
-            <span>\${{ giftSummary().totalUSD }} USD</span>
+            <span>\${{ giftSummary().totalUSD | number:'1.0-0' }} USD</span>
             <span>{{ (giftSummary().totalKHR).toLocaleString() }} ៛</span>
           </div>
         </div>
@@ -240,7 +248,7 @@ import { Guest } from '../../core/models/guest.model';
         <div class="chart-card glass-card">
           <div class="chart-header">
             <h3><i class="fa-solid fa-chart-column gold-text"></i> {{ 'edash.budget_chart_title' | translate }}</h3>
-            <span class="chart-badge">\${{ budgetService.totalActual() }} / \${{ budgetService.totalAllocated() }}</span>
+            <span class="chart-badge">\${{ budgetService.totalActual() | number:'1.0-0' }} / \${{ budgetService.totalAllocated() | number:'1.0-0' }}</span>
           </div>
 
           <div class="budget-bars-list">
@@ -252,9 +260,9 @@ import { Guest } from '../../core/models/guest.model';
                     <span>{{ translationService.isEnglish() ? cat.nameEn : cat.nameKm }}</span>
                   </div>
                   <div class="bar-values">
-                    <span class="bar-spent">\${{ cat.actualUSD }}</span>
+                    <span class="bar-spent">\${{ cat.actualUSD | number:'1.0-0' }}</span>
                     <span class="bar-sep">/</span>
-                    <span class="bar-alloc">\${{ cat.allocatedUSD }}</span>
+                    <span class="bar-alloc">\${{ cat.allocatedUSD | number:'1.0-0' }}</span>
                     <span class="bar-percent" [class.over]="cat.percent > 100">{{ cat.percent }}%</span>
                   </div>
                 </div>
@@ -298,7 +306,7 @@ import { Guest } from '../../core/models/guest.model';
             <div class="gifts-stat-tiles">
               <div class="stat-tile">
                 <span class="tile-title"><i class="fa-solid fa-qrcode gold-icon"></i> KHQR</span>
-                <strong class="tile-val">\${{ giftSummary().totalUSD }}</strong>
+                <strong class="tile-val">\${{ giftSummary().totalUSD | number:'1.0-0' }}</strong>
                 <small class="tile-sub">{{ giftSummary().khqrCount }} {{ 'gifts.unit' | translate }}</small>
               </div>
               <div class="stat-tile">
@@ -308,8 +316,8 @@ import { Guest } from '../../core/models/guest.model';
               </div>
               <div class="stat-tile tile-highlight">
                 <span class="tile-title"><i class="fa-solid fa-scale-balanced"></i> {{ 'common.all' | translate }}</span>
-                <strong class="tile-val gold-text">\${{ Math.round(giftSummary().combinedTotalUSD) }}</strong>
-                <small class="tile-sub">~ \${{ averageGiftUSD() }}/{{ 'edash.kpi_guests_unit' | translate }}</small>
+                <strong class="tile-val gold-text">\${{ Math.round(giftSummary().combinedTotalUSD) | number:'1.0-0' }}</strong>
+                <small class="tile-sub">~ \${{ averageGiftUSD() | number:'1.0-0' }}/{{ 'edash.kpi_guests_unit' | translate }}</small>
               </div>
             </div>
           </div>
@@ -349,7 +357,7 @@ import { Guest } from '../../core/models/guest.model';
             <div class="pillar-row">
               <div class="pillar-info">
                 <span class="p-name"><i class="fa-solid fa-receipt gold-text"></i> {{ 'edash.pillar_budget' | translate }}</span>
-                <span class="p-val">{{ budgetPaidPercent() }}% (\${{ budgetService.totalPaid() }}/\${{ budgetService.totalActual() }})</span>
+                <span class="p-val">{{ budgetPaidPercent() }}% (\${{ budgetService.totalPaid() | number:'1.0-0' }}/\${{ budgetService.totalActual() | number:'1.0-0' }})</span>
               </div>
               <div class="pillar-track">
                 <div class="pillar-fill bg-gold" [style.width.%]="budgetPaidPercent()"></div>
@@ -471,74 +479,11 @@ import { Guest } from '../../core/models/guest.model';
           </div>
         </div>
       </div>
-
-      <!-- 5. QUICK NAVIGATION ACTIONS -->
-      <div class="quick-nav-panel glass-card">
-        <h3><i class="fa-solid fa-compass gold-icon"></i> {{ 'edash.quick_actions' | translate }}</h3>
-        <div class="quick-links-grid">
-          <a [routerLink]="['/plans', planId(), 'planning']" class="quick-link-item">
-            <div class="q-icon purple"><i class="fa-solid fa-calendar-check"></i></div>
-            <div class="q-text">
-              <strong>{{ 'nav.planning' | translate }}</strong>
-              <small>{{ 'plan.subtitle' | translate }}</small>
-            </div>
-          </a>
-
-          <a [routerLink]="['/plans', planId(), 'budget']" class="quick-link-item">
-            <div class="q-icon gold"><i class="fa-solid fa-wallet"></i></div>
-            <div class="q-text">
-              <strong>{{ 'nav.budget' | translate }}</strong>
-              <small>{{ 'budget.subtitle' | translate }}</small>
-            </div>
-          </a>
-
-          <a [routerLink]="['/plans', planId(), 'template']" class="quick-link-item">
-            <div class="q-icon blue"><i class="fa-solid fa-palette"></i></div>
-            <div class="q-text">
-              <strong>{{ 'nav.template' | translate }}</strong>
-              <small>{{ 'edash.live_invitation_desc' | translate }}</small>
-            </div>
-          </a>
-
-          <a [routerLink]="['/plans', planId(), 'guests']" class="quick-link-item">
-            <div class="q-icon blue"><i class="fa-solid fa-users"></i></div>
-            <div class="q-text">
-              <strong>{{ 'nav.guests' | translate }}</strong>
-              <small>{{ 'dash.subtitle' | translate }}</small>
-            </div>
-          </a>
-
-          <a [routerLink]="['/plans', planId(), 'wishes']" class="quick-link-item">
-            <div class="q-icon red"><i class="fa-solid fa-heart"></i></div>
-            <div class="q-text">
-              <strong>{{ 'nav.wishes' | translate }}</strong>
-              <small>{{ 'wish.subtitle' | translate }}</small>
-            </div>
-          </a>
-
-          <a [routerLink]="['/plans', planId(), 'gifts']" class="quick-link-item">
-            <div class="q-icon green"><i class="fa-solid fa-gift"></i></div>
-            <div class="q-text">
-              <strong>{{ 'nav.gifts' | translate }}</strong>
-              <small>{{ 'gifts.title' | translate }}</small>
-            </div>
-          </a>
-
-          <a [routerLink]="['/plans', planId(), 'invitation']" target="_blank" class="quick-link-item highlight">
-            <div class="q-icon gold"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
-            <div class="q-text">
-              <strong>{{ 'nav.invitation' | translate }}</strong>
-              <small>{{ 'common.preview' | translate }}</small>
-            </div>
-          </a>
-        </div>
-      </div>
     </div>
   `,
   styles: [`
     .event-dash-page {
       width: 100%;
-      max-width: 1560px;
       margin: 0;
       padding: 24px 32px 64px;
     }
@@ -1164,11 +1109,11 @@ import { Guest } from '../../core/models/guest.model';
       gap: 6px;
     }
 
-    /* 4. Bottom Feeds Grid (3 columns) */
+    /* 4. Bottom Feeds Grid (1 column / 1 per row) */
     .bottom-feeds-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 18px;
+      grid-template-columns: 1fr;
+      gap: 20px;
       margin-bottom: 28px;
     }
 
@@ -1177,6 +1122,8 @@ import { Guest } from '../../core/models/guest.model';
       border-radius: 16px;
       display: flex;
       flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
     }
 
     .feed-header {
@@ -1184,6 +1131,7 @@ import { Guest } from '../../core/models/guest.model';
       align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
+      gap: 8px;
     }
 
     .feed-header h3 {
@@ -1194,6 +1142,10 @@ import { Guest } from '../../core/models/guest.model';
       align-items: center;
       gap: 8px;
       margin: 0;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .feed-view-all {
@@ -1201,6 +1153,8 @@ import { Guest } from '../../core/models/guest.model';
       font-weight: 600;
       color: #b45309;
       text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .feed-view-all:hover { text-decoration: underline; }
 
@@ -1214,40 +1168,48 @@ import { Guest } from '../../core/models/guest.model';
     .mini-gift-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px 10px;
+      gap: 12px;
+      padding: 10px 12px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-radius: 10px;
+      border-radius: 12px;
+      transition: background 0.2s ease;
+      min-width: 0;
+    }
+
+    .mini-gift-row:hover {
+      background: #f1f5f9;
     }
 
     .mini-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: #dcfce7;
       color: #16a34a;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       flex-shrink: 0;
     }
 
     .mini-gift-info {
       flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
+      gap: 2px;
     }
 
     .gift-guest-name {
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: #1e293b;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      display: block;
     }
 
     .gift-note {
@@ -1256,6 +1218,7 @@ import { Guest } from '../../core/models/guest.model';
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      display: block;
     }
 
     .mini-gift-amount {
@@ -1264,16 +1227,22 @@ import { Guest } from '../../core/models/guest.model';
       flex-direction: column;
       align-items: flex-end;
       flex-shrink: 0;
+      min-width: 70px;
     }
 
-    .amount-val { font-size: 0.88rem; }
+    .amount-val {
+      font-size: 0.92rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
 
     .badge-method {
-      font-size: 0.68rem;
-      font-weight: 600;
-      padding: 1px 6px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 6px;
       border-radius: 4px;
       margin-top: 2px;
+      white-space: nowrap;
     }
     .badge-khqr { background: #fef3c7; color: #92400e; }
     .badge-cash { background: #f1f5f9; color: #475569; }
@@ -1289,10 +1258,11 @@ import { Guest } from '../../core/models/guest.model';
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 8px 10px;
+      padding: 10px 12px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-radius: 10px;
+      border-radius: 12px;
+      min-width: 0;
     }
 
     .mini-timeline-item.done {
@@ -1301,7 +1271,7 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .mini-time-pill {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: #475569;
       background: #ffffff;
@@ -1309,27 +1279,34 @@ import { Guest } from '../../core/models/guest.model';
       padding: 3px 8px;
       border-radius: 6px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .mini-event-info {
       flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
+      gap: 2px;
     }
 
     .event-title {
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: #1e293b;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      display: block;
     }
 
     .event-lead {
       font-size: 0.74rem;
       color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
     }
 
     .mini-status-badge {
@@ -1341,12 +1318,15 @@ import { Guest } from '../../core/models/guest.model';
     .template-feature-card {
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
     .tmpl-preview-row {
       display: flex;
       gap: 14px;
+      align-items: flex-start;
       margin-top: 4px;
+      min-width: 0;
     }
 
     .mini-tmpl-cover {
@@ -1360,8 +1340,10 @@ import { Guest } from '../../core/models/guest.model';
 
     .tmpl-details-box {
       flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
+      height: 100%;
     }
 
     .tmpl-details-box h4 {
@@ -1369,12 +1351,15 @@ import { Guest } from '../../core/models/guest.model';
       font-weight: 700;
       color: #0f172a;
       margin: 0 0 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .tmpl-details-box p {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: #64748b;
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       line-height: 1.4;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -1386,6 +1371,16 @@ import { Guest } from '../../core/models/guest.model';
       display: flex;
       gap: 8px;
       margin-top: auto;
+      flex-wrap: wrap;
+    }
+
+    .tmpl-action-buttons .btn {
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      flex: 1;
+      min-width: 100px;
+      white-space: nowrap;
+      justify-content: center;
     }
 
     .empty-feed {
@@ -1395,84 +1390,6 @@ import { Guest } from '../../core/models/guest.model';
       font-size: 0.85rem;
     }
 
-    /* 5. Quick Actions Panel */
-    .quick-nav-panel {
-      padding: 22px 24px;
-      border-radius: 16px;
-    }
-
-    .quick-nav-panel h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #1e293b;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 16px;
-    }
-
-    .quick-links-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 12px;
-    }
-
-    .quick-link-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 8px;
-      padding: 14px 10px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .quick-link-item:hover {
-      background: #ffffff;
-      border-color: #f5b80f;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
-    }
-
-    .quick-link-item.highlight {
-      background: rgba(245, 184, 15, 0.08);
-      border-color: rgba(245, 184, 15, 0.35);
-    }
-
-    .q-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      flex-shrink: 0;
-    }
-    .q-icon.blue { background: #e0f2fe; color: #0284c7; }
-    .q-icon.gold { background: rgba(245, 184, 15, 0.18); color: #b45309; }
-    .q-icon.green { background: #dcfce7; color: #16a34a; }
-    .q-icon.purple { background: #ede9fe; color: #7c3aed; }
-    .q-icon.red { background: #fee2e2; color: #dc2626; }
-
-    .q-text strong {
-      font-size: 0.84rem;
-      color: #1e293b;
-      display: block;
-    }
-
-    .q-text small {
-      font-size: 0.72rem;
-      color: #64748b;
-      display: block;
-      margin-top: 2px;
-      line-height: 1.2;
-    }
-
     /* Colors */
     .blue-text { color: #0284c7; }
     .green-text { color: #16a34a; }
@@ -1480,11 +1397,16 @@ import { Guest } from '../../core/models/guest.model';
     .gold-text { color: #b45309; }
 
     /* Responsive Queries */
-    @media (max-width: 1200px) {
+    @media (max-width: 1366px) {
+      .bottom-feeds-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 1100px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .charts-grid { grid-template-columns: 1fr; }
       .bottom-feeds-grid { grid-template-columns: 1fr; }
-      .quick-links-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (max-width: 768px) {
@@ -1497,12 +1419,111 @@ import { Guest } from '../../core/models/guest.model';
       .welcome-title {
         font-size: 1.35rem;
       }
+      .welcome-meta-row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .dash-header-actions {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .dash-header-actions .btn {
+        flex: 1 1 calc(50% - 6px);
+        justify-content: center;
+      }
       .kpi-grid { grid-template-columns: 1fr; }
       .donut-chart-container {
         flex-direction: column;
         align-items: center;
       }
-      .quick-links-grid { grid-template-columns: repeat(2, 1fr); }
+      .donut-legend {
+        width: 100%;
+        max-width: 360px;
+      }
+      .gifts-stat-tiles {
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .tmpl-preview-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+      }
+      .mini-tmpl-cover {
+        width: 100%;
+        max-width: 180px;
+        height: 130px;
+      }
+      .tmpl-details-box {
+        align-items: center;
+        width: 100%;
+      }
+      .tmpl-action-buttons {
+        width: 100%;
+      }
+      .tmpl-action-buttons .btn {
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .event-dash-page {
+        padding: 12px 10px 48px;
+      }
+      .welcome-title {
+        font-size: 1.18rem;
+      }
+      .welcome-couple-badge {
+        font-size: 0.78rem;
+        padding: 4px 10px;
+      }
+      .dash-header-actions .btn {
+        flex: 1 1 100%;
+      }
+      .kpi-card {
+        padding: 12px;
+        gap: 10px;
+      }
+      .kpi-icon-wrap {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+      }
+      .kpi-num {
+        font-size: 1.25rem;
+      }
+      .gifts-stat-tiles {
+        grid-template-columns: 1fr;
+      }
+      .quick-links-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .quick-link-item {
+        padding: 12px 8px;
+      }
+      .q-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+      }
+      .q-text strong {
+        font-size: 0.8rem;
+      }
+      .q-text small {
+        font-size: 0.68rem;
+        -webkit-line-clamp: 1;
+      }
+      .donut-graphic {
+        width: 150px;
+        height: 150px;
+      }
     }
   `]
 })
@@ -1600,7 +1621,17 @@ export class EventDashboardComponent implements OnInit {
     return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
   });
 
+  /** True once the event's calendar day is over */
+  readonly isEventPast = computed(() => {
+    const p = this.activePlan();
+    if (!p || !p.date) return false;
+    const end = new Date(p.date);
+    end.setHours(23, 59, 59, 999);
+    return end.getTime() < Date.now();
+  });
+
   readonly countdownStrokeOffset = computed(() => {
+    if (this.isEventPast()) return 0;
     // 314.15 is circle circumference with r=50
     const days = Math.min(100, this.daysRemaining());
     return 314.15 * (1 - days / 100);

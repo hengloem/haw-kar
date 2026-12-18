@@ -50,13 +50,118 @@
 
   --font-muol: 'Khmer OS Muol Light', 'Khmer OS Muol Pali', serif;
   --font-body: 'Kantumruy Pro', 'Kantumruy Regular', sans-serif;
+
+  /* Scrollbar Theme Variables */
+  --scrollbar-thumb: rgba(245, 184, 15, 0.45);
+  --scrollbar-thumb-hover: #f5b80f;
+  --scrollbar-thumb-active: #d99f05;
+  --scrollbar-track: rgba(0, 0, 0, 0.04);
+  --scrollbar-width: 8px;
 }
 
-/* Base Reset */
+/* Base Reset & Custom Scrollbar Standards */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+/* Global Custom Scrollbar (WebKit / Blink: Chrome, Edge, Safari, Opera) */
+::-webkit-scrollbar {
+  width: var(--scrollbar-width);
+  height: var(--scrollbar-width);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+  border: 1.5px solid transparent;
+  box-shadow: 0 0 10px var(--gold-glow);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--scrollbar-thumb-active);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Scrollbar on Dark Surfaces / Themes */
+.dark-theme,
+.app-sidebar-left,
+.modal-overlay,
+[data-theme='dark'] {
+  scrollbar-color: var(--scrollbar-thumb) rgba(0, 0, 0, 0.2);
+
+  &::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.15);
+  }
+
+  &::-webkit-scrollbar-thumb,
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  &::-webkit-scrollbar-thumb:hover,
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+    box-shadow: 0 0 12px var(--gold-glow);
+  }
+}
+
+/* Scrollbar Helper Classes */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+
+    &:hover {
+      background-color: var(--scrollbar-thumb-hover);
+      box-shadow: 0 0 8px var(--gold-glow);
+    }
+  }
+}
+
+.no-scrollbar,
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
 }
 
 html {
@@ -124,10 +229,10 @@ input, select, textarea {
 .gifts-page,
 .plans-page,
 .editor-page,
+.template-editor-page,
 .wishes-page,
 .profile-page {
   width: 100% !important;
-  max-width: 1560px !important;
   margin: 0 !important;
   padding: 24px 32px 64px !important;
   animation: fadeIn 0.2s ease-out;
@@ -248,6 +353,7 @@ input, select, textarea {
   justify-content: center;
   padding: 16px;
   animation: fadeIn 0.25s ease;
+  overflow-x: hidden;
 }
 
 .modal-card {
@@ -259,7 +365,14 @@ input, select, textarea {
   max-width: 600px;
   max-height: 90vh;
   overflow-y: auto;
+  overflow-x: hidden;
   animation: scaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-body {
+  overflow-x: hidden;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 @keyframes fadeIn {
@@ -287,3 +400,4 @@ input, select, textarea {
     page-break-inside: avoid;
   }
 }
+

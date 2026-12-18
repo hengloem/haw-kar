@@ -71,7 +71,8 @@ Built for the engagement ceremony of:
 * **Icons**: FontAwesome 6
 * **QR Generation**: `qrcode` library
 * **Archiving & Batch Processing**: `jszip`
-* **API Backend**: Google Apps Script with JSONP and POST fetch
+* **API Backend**: Firebase Firestore (+ Auth) and/or Google Apps Script (JSONP and POST fetch). Choose with `dataBackend` in `src/environments/environment.ts`: `'firebase'`, `'sheets'`, or `'both'` (Firestore first, Sheets as fallback, Sheets data backfilled into Firestore)
+* **Firestore Security**: `firestore.rules` and `firestore.indexes.json`, deployed with `firebase deploy --only firestore`
 * **Offline Storage**: LocalStorage with automatic cache fallback
 
 ---

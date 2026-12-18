@@ -1,12 +1,16 @@
-import { Injectable, computed, signal } from '@angular/core';
-import { BudgetCategory, BudgetItem, BudgetSummary } from '../models/budget.model';
+import { Injectable, computed, effect, inject, signal } from '@angular/core';
+import { BudgetCategory, BudgetItem, BudgetSummary, PaymentStatus } from '../models/budget.model';
+import { GasApiService } from './gas-api.service';
+import { PlanService } from './plan.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class BudgetService {
-  private readonly STORAGE_ITEMS_KEY = 'hl_engagement_budget_items';
-  private readonly STORAGE_CATS_KEY = 'hl_engagement_budget_categories';
+  private readonly planService = inject(PlanService);
+  private readonly gasApi = inject(GasApiService);
+  private readonly LEGACY_ITEMS_KEY = 'hl_engagement_budget_items';
+  private readonly LEGACY_CATS_KEY = 'hl_engagement_budget_categories';
   private readonly STORAGE_RATE_KEY = 'hl_engagement_exchange_rate';
 
   readonly defaultCategories: BudgetCategory[] = [
@@ -44,6 +48,43 @@ export class BudgetService {
   readonly items = signal<BudgetItem[]>(this.loadItems());
   readonly exchangeRateKHR = signal<number>(this.loadRate());
   readonly displayCurrency = signal<'USD' | 'KHR'>('USD');
+
+  constructor() {
+    effect(() => {
+      const activeId = this.planService.activePlanId();
+      if (activeId) {
+        this.categories.set(this.loadCategories(activeId));
+        this.items.set(this.loadItems(activeId));
+        this.syncBudgetFromSheet(activeId);
+      }
+    });
+  }
+
+  async syncBudgetFromSheet(planId: string = this.activePlanId): Promise<void> {
+    const remote = await this.gasApi.getBudget(planId);
+    if (remote) {
+      if (remote.items && remote.items.length > 0 && this.activePlanId === planId) {
+        this.items.set(remote.items);
+        this.saveItems(remote.items, planId);
+      }
+      if (remote.categories && remote.categories.length > 0 && this.activePlanId === planId) {
+        this.categories.set(remote.categories);
+        this.saveCategories(remote.categories, planId);
+      }
+    }
+  }
+
+  private get activePlanId(): string {
+    return this.planService.activePlanId() || 'plan_hl_engagement_2026';
+  }
+
+  private getItemsStorageKey(planId: string): string {
+    return `hl_budget_items_${planId}`;
+  }
+
+  private getCatsStorageKey(planId: string): string {
+    return `hl_budget_categories_${planId}`;
+  }
 
   // Computed Summaries
   readonly totalAllocated = computed(() => {
@@ -98,6 +139,7 @@ export class BudgetService {
       this.saveItems(updated);
       return updated;
     });
+    this.gasApi.saveBudgetItem(this.activePlanId, newItem).catch(() => {});
   }
 
   updateItem(updated: BudgetItem): void {
@@ -106,6 +148,7 @@ export class BudgetService {
       this.saveItems(next);
       return next;
     });
+    this.gasApi.saveBudgetItem(this.activePlanId, updated).catch(() => {});
   }
 
   deleteItem(id: string): void {
@@ -114,6 +157,7 @@ export class BudgetService {
       this.saveItems(next);
       return next;
     });
+    this.gasApi.deleteBudgetItemFromSheet(id).catch(() => {});
   }
 
   updateCategory(category: BudgetCategory): void {
@@ -122,6 +166,46 @@ export class BudgetService {
       this.saveCategories(next);
       return next;
     });
+    this.gasApi.saveBudgetCategories(this.activePlanId, [category]).catch(() => {});
+  }
+
+  updateCategoryAllocations(allocations: { id: string; allocatedUSD: number }[]): void {
+    const allocMap = new Map(allocations.map(a => [a.id, a.allocatedUSD]));
+    let nextList: BudgetCategory[] = [];
+    this.categories.update(list => {
+      nextList = list.map(c => allocMap.has(c.id) ? { ...c, allocatedUSD: allocMap.get(c.id)! } : c);
+      this.saveCategories(nextList);
+      return nextList;
+    });
+    this.gasApi.saveBudgetCategories(this.activePlanId, nextList).catch(() => {});
+  }
+
+  recordPayment(itemId: string, additionalAmountUSD: number): void {
+    if (additionalAmountUSD <= 0) return;
+    let updatedItem: BudgetItem | undefined;
+    this.items.update(list => {
+      const next = list.map(item => {
+        if (item.id !== itemId) return item;
+        const newPaid = Math.min(item.actualUSD, (item.paidUSD || 0) + additionalAmountUSD);
+        let newStatus: PaymentStatus = 'pending';
+        if (newPaid >= item.actualUSD) {
+          newStatus = 'paid';
+        } else if (newPaid > 0) {
+          newStatus = 'deposit';
+        }
+        updatedItem = {
+          ...item,
+          paidUSD: newPaid,
+          status: newStatus
+        };
+        return updatedItem;
+      });
+      this.saveItems(next);
+      return next;
+    });
+    if (updatedItem) {
+      this.gasApi.saveBudgetItem(this.activePlanId, updatedItem).catch(() => {});
+    }
   }
 
   toggleCurrency(): void {
@@ -136,16 +220,23 @@ export class BudgetService {
   }
 
   resetToDefaults(): void {
-    this.items.set(this.defaultItems);
-    this.categories.set(this.defaultCategories);
-    this.saveItems(this.defaultItems);
-    this.saveCategories(this.defaultCategories);
+    const isDefault = this.activePlanId === 'plan_hl_engagement_2026';
+    const items = isDefault ? this.defaultItems : [];
+    const categories = isDefault
+      ? this.defaultCategories
+      : this.defaultCategories.map(c => ({ ...c, allocatedUSD: 0 }));
+
+    this.items.set(items);
+    this.categories.set(categories);
+    this.saveItems(items);
+    this.saveCategories(categories);
+    this.gasApi.saveBudgetCategories(this.activePlanId, categories).catch(() => {});
   }
 
   exportCSV(): void {
     const items = this.items();
     const categories = this.categories();
-    const rate = this.exchangeRateKHR();
+    const plan = this.planService.activePlan();
 
     const headers = ['Category', 'Item (Khmer)', 'Item (English)', 'Estimated (USD)', 'Actual (USD)', 'Paid (USD)', 'Due (USD)', 'Status', 'Vendor', 'Notes'];
     const rows = items.map(item => {
@@ -170,12 +261,11 @@ export class BudgetService {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `Engagement-Budget-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `Budget-${plan?.title ? plan.title.replace(/\s+/g, '_') : 'Plan'}-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   }
 
-  // Format Helper
   formatMoney(amountUSD: number, forceCurrency?: 'USD' | 'KHR'): string {
     const curr = forceCurrency || this.displayCurrency();
     if (curr === 'KHR') {
@@ -185,28 +275,52 @@ export class BudgetService {
     return '$' + amountUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
-  private loadItems(): BudgetItem[] {
-    const data = localStorage.getItem(this.STORAGE_ITEMS_KEY);
+  private loadItems(planId: string = this.activePlanId): BudgetItem[] {
+    const key = this.getItemsStorageKey(planId);
+    const data = localStorage.getItem(key);
     if (data) {
       try { return JSON.parse(data); } catch (e) {}
     }
-    return this.defaultItems;
+    if (planId === 'plan_hl_engagement_2026') {
+      const legacy = localStorage.getItem(this.LEGACY_ITEMS_KEY);
+      if (legacy) {
+        try {
+          const parsed = JSON.parse(legacy);
+          this.saveItems(parsed, planId);
+          return parsed;
+        } catch (e) {}
+      }
+      return this.defaultItems;
+    }
+    return [];
   }
 
-  private saveItems(items: BudgetItem[]): void {
-    localStorage.setItem(this.STORAGE_ITEMS_KEY, JSON.stringify(items));
+  private saveItems(items: BudgetItem[], planId: string = this.activePlanId): void {
+    localStorage.setItem(this.getItemsStorageKey(planId), JSON.stringify(items));
   }
 
-  private loadCategories(): BudgetCategory[] {
-    const data = localStorage.getItem(this.STORAGE_CATS_KEY);
+  private loadCategories(planId: string = this.activePlanId): BudgetCategory[] {
+    const key = this.getCatsStorageKey(planId);
+    const data = localStorage.getItem(key);
     if (data) {
       try { return JSON.parse(data); } catch (e) {}
     }
-    return this.defaultCategories;
+    if (planId === 'plan_hl_engagement_2026') {
+      const legacy = localStorage.getItem(this.LEGACY_CATS_KEY);
+      if (legacy) {
+        try {
+          const parsed = JSON.parse(legacy);
+          this.saveCategories(parsed, planId);
+          return parsed;
+        } catch (e) {}
+      }
+      return this.defaultCategories;
+    }
+    return this.defaultCategories.map(c => ({ ...c, allocatedUSD: 0 }));
   }
 
-  private saveCategories(categories: BudgetCategory[]): void {
-    localStorage.setItem(this.STORAGE_CATS_KEY, JSON.stringify(categories));
+  private saveCategories(categories: BudgetCategory[], planId: string = this.activePlanId): void {
+    localStorage.setItem(this.getCatsStorageKey(planId), JSON.stringify(categories));
   }
 
   private loadRate(): number {

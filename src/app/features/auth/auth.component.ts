@@ -1247,11 +1247,31 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       .auth-header h2 {
         font-size: 1.2rem;
       }
+      .tab-btn {
+        padding: 8px 4px;
+        gap: 4px;
+      }
       .tab-btn span {
         font-size: 0.78rem;
       }
       .social-login-group {
         grid-template-columns: 1fr;
+      }
+      .social-modal {
+        max-width: calc(100vw - 24px);
+        padding: 22px 16px 24px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .auth-card {
+        padding: 18px 14px 24px;
+      }
+      .tab-btn i {
+        display: none;
+      }
+      .tab-btn span {
+        font-size: 0.74rem;
       }
     }
   `]

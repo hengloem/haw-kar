@@ -1,5 +1,15 @@
 export type UserTier = 'free' | 'premium';
 export type AuthProvider = 'email' | 'google' | 'telegram';
+export type UserRole = 'groom' | 'bride' | 'host' | 'planner' | 'other';
+
+export interface UserPreferences {
+  language?: 'km' | 'en';
+  currency?: 'USD' | 'KHR';
+  telegramNotif?: boolean;
+  smsNotif?: boolean;
+  soundEffects?: boolean;
+  autoPlayMusic?: boolean;
+}
 
 export interface User {
   id: string;
@@ -13,6 +23,11 @@ export interface User {
   createdAt: string;
   provider?: AuthProvider;
   telegramUsername?: string;
+  bio?: string;
+  role?: UserRole;
+  location?: string;
+  partnerName?: string;
+  preferences?: UserPreferences;
 }
 
 export interface LoginCredentials {
@@ -31,6 +46,12 @@ export interface ProfileUpdateData {
   name: string;
   phone?: string;
   avatarUrl?: string;
+  telegramUsername?: string;
+  bio?: string;
+  role?: UserRole;
+  location?: string;
+  partnerName?: string;
+  preferences?: UserPreferences;
 }
 
 export interface PasswordChangeData {

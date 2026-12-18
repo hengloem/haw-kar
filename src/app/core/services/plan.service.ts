@@ -1,12 +1,14 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { EventPlan, EventType, TemplateCustomization } from '../models/plan.model';
+import { EventPlan, EventType } from '../models/plan.model';
 import { AuthService } from './auth.service';
+import { GasApiService } from './gas-api.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PlanService {
   private readonly authService = inject(AuthService);
+  private readonly gasApi = inject(GasApiService);
   private readonly STORAGE_PLANS_KEY = 'hl_event_plans_db';
   private readonly STORAGE_ACTIVE_PLAN_ID = 'hl_active_plan_id';
 
@@ -35,7 +37,7 @@ export class PlanService {
     templateId: 'khmer-royal-gold',
     customization: {
       primaryColor: '#f5b80f',
-      secondaryColor: '#7a1523',
+      secondaryColor: '#1a2a4f',
       musicUrl: 'assets/music/nisai.mp3',
       musicTitle: 'និស្ស័យស្នេហ៍ (Nisai)',
       introVideoUrl: 'assets/videos/hl-intro.mp4',
@@ -43,10 +45,10 @@ export class PlanService {
       khqrUsdImg: 'assets/images/usd.png',
       khqrKhrImg: 'assets/images/riel.png',
       agendaItems: [
-        { time: '០៨:០០ ព្រឹក', titleKm: 'ជួបជុំភ្ញៀវកិត្តិយស និងញាតិមិត្ត', descKm: 'ជួបជុំរៀបចំហែរជំនូនផ្លែឈើ', icon: 'fa-users' },
-        { time: '០៩:០០ ព្រឹក', titleKm: 'ពិធីភ្ជាប់ពាក្យ និងបំពាក់ចិញ្ចៀន', descKm: 'ពិធីភ្ជាប់ពាក្យផ្លូវការ និងបំពាក់ចិញ្ចៀនមង្គល', icon: 'fa-ring' },
-        { time: '១០:០០ ព្រឹក', titleKm: 'ពិធីសំពះផ្ទឹម សែនចងដៃសិរីសួស្តី', descKm: 'ចងអំបោះក្រហម និងប្រសិទ្ធិពរជ័យ', icon: 'fa-hands-praying' },
-        { time: '១១:០០ ថ្ងៃត្រង់', titleKm: 'ទទួលភ្ញៀវកិត្តិយសពិសាភោជនាហារ', descKm: 'ពិសារអាហារថ្ងៃត្រង់ និងបញ្ចប់កម្មវិធី', icon: 'fa-utensils' }
+        { time: '០៨:០០ នាទីព្រឹក', titleKm: '០៨:០០ នាទីព្រឹក', descKm: 'ជួបជុំភ្ញៀវកិត្តិយស និងញាតិមិត្តដើម្បីរៀបចំហែរជំនូន', icon: 'far fa-clock' },
+        { time: '០៩:០០ នាទីព្រឹក', titleKm: '០៩:០០ នាទីព្រឹក', descKm: 'ពិធីភ្ជាប់ពាក្យ និងបំពាក់ចិញ្ចៀន', icon: 'fas fa-ring' },
+        { time: '១០:០០ នាទីព្រឹក', titleKm: '១០:០០ នាទីព្រឹក', descKm: 'ពិធីសំពៈផ្ទឹម សែនចងដៃ', icon: 'fas fa-praying-hands' },
+        { time: '១១:០០ ថ្ងៃត្រង់', titleKm: '១១:០០ ថ្ងៃត្រង់', descKm: 'ទទួលភ្ញៀវកិត្តិយសពិសាភោជនាហារ និងបញ្ចប់កម្មវិធី', icon: 'fas fa-utensils' }
       ]
     },
 
@@ -77,6 +79,23 @@ export class PlanService {
     return Math.max(0, max - this.eventCount());
   });
 
+  constructor() {
+    this.syncPlansFromSheet();
+  }
+
+  async syncPlansFromSheet(): Promise<void> {
+    const remotePlans = await this.gasApi.getPlans();
+    if (remotePlans && remotePlans.length > 0) {
+      const localMap = new Map(this.plans().map(p => [p.id, p]));
+      for (const rp of remotePlans) {
+        localMap.set(rp.id, rp);
+      }
+      const merged = Array.from(localMap.values());
+      this.plans.set(merged);
+      this.savePlans(merged);
+    }
+  }
+
   createPlan(data: {
     title: string;
     eventType: EventType;
@@ -84,6 +103,7 @@ export class PlanService {
     groomName: string;
     date: string;
     time?: string;
+    lunarDate?: string;
     location: string;
     googleMapsUrl?: string;
     targetBudgetUSD?: number;
@@ -104,7 +124,7 @@ export class PlanService {
       eventType: data.eventType,
       date: data.date,
       time: data.time || '08:00',
-      lunarDate: 'ត្រូវនឹងថ្ងៃមង្គលការ',
+      lunarDate: data.lunarDate?.trim() || 'ត្រូវនឹងថ្ងៃមង្គលការ',
       location: data.location.trim(),
       googleMapsUrl: data.googleMapsUrl?.trim() || '',
       brideName: data.brideName.trim(),
@@ -136,6 +156,7 @@ export class PlanService {
     });
 
     this.setActivePlan(newPlan.id);
+    this.gasApi.savePlan(newPlan).catch(() => {});
     return { success: true, plan: newPlan };
   }
 
@@ -145,6 +166,39 @@ export class PlanService {
       this.savePlans(next);
       return next;
     });
+    this.gasApi.savePlan(updated).catch(() => {});
+  }
+
+  duplicatePlan(planId: string): { success: boolean; plan?: EventPlan; message?: string } {
+    if (!this.canCreatePlan()) {
+      return {
+        success: false,
+        message: 'អ្នកបានបង្កើតគ្រប់ចំនួន ៣ ព្រឹត្តិការណ៍ឥតគិតថ្លៃហើយ។ សូមដំឡើងគណនី Premium ដើម្បីបង្កើតមិនកំណត់!'
+      };
+    }
+    const source = this.getPlanById(planId);
+    if (!source) {
+      return { success: false, message: 'រកមិនឃើញព្រឹត្តិការណ៍ដែលត្រូវចម្លងឡើយ' };
+    }
+
+    const clonedPlan: EventPlan = {
+      ...JSON.parse(JSON.stringify(source)),
+      id: 'plan_' + Date.now(),
+      title: `${source.title} (ចម្លង)`,
+      createdAt: new Date().toISOString()
+    };
+
+    // Deep copy budget and planning data to new plan
+    this.cloneStorageData(source.id, clonedPlan.id);
+
+    this.plans.update(list => {
+      const updated = [...list, clonedPlan];
+      this.savePlans(updated);
+      return updated;
+    });
+
+    this.gasApi.savePlan(clonedPlan).catch(() => {});
+    return { success: true, plan: clonedPlan };
   }
 
   deletePlan(planId: string): boolean {
@@ -152,6 +206,8 @@ export class PlanService {
       alert('មិនអាចលុបព្រឹត្តិការណ៍ចុងក្រោយបានទេ');
       return false;
     }
+
+    this.cleanupStorageData(planId);
 
     this.plans.update(list => {
       const next = list.filter(p => p.id !== planId);
@@ -162,7 +218,48 @@ export class PlanService {
     if (this.activePlanId() === planId) {
       this.setActivePlan(this.plans()[0].id);
     }
+
+    this.gasApi.deletePlanFromSheet(planId).catch(() => {});
     return true;
+  }
+
+  private cloneStorageData(fromPlanId: string, toPlanId: string): void {
+    const prefixes = [
+      'hl_budget_items_',
+      'hl_budget_categories_',
+      'hl_timeline_',
+      'hl_checklist_',
+      'hl_vendors_',
+      'hl_seating_'
+    ];
+    for (const prefix of prefixes) {
+      let val = localStorage.getItem(prefix + fromPlanId);
+      if (!val && fromPlanId === this.defaultPlan.id) {
+        if (prefix === 'hl_budget_items_') val = localStorage.getItem('hl_engagement_budget_items');
+        if (prefix === 'hl_budget_categories_') val = localStorage.getItem('hl_engagement_budget_categories');
+        if (prefix === 'hl_timeline_') val = localStorage.getItem('hl_engagement_timeline');
+        if (prefix === 'hl_checklist_') val = localStorage.getItem('hl_engagement_checklist');
+        if (prefix === 'hl_vendors_') val = localStorage.getItem('hl_engagement_vendors');
+        if (prefix === 'hl_seating_') val = localStorage.getItem('hl_engagement_seating');
+      }
+      if (val) {
+        localStorage.setItem(prefix + toPlanId, val);
+      }
+    }
+  }
+
+  private cleanupStorageData(planId: string): void {
+    const prefixes = [
+      'hl_budget_items_',
+      'hl_budget_categories_',
+      'hl_timeline_',
+      'hl_checklist_',
+      'hl_vendors_',
+      'hl_seating_'
+    ];
+    for (const prefix of prefixes) {
+      localStorage.removeItem(prefix + planId);
+    }
   }
 
   setActivePlan(planId: string): void {

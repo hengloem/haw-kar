@@ -18,6 +18,20 @@ export interface TemplateCustomization {
   khqrUsdImg?: string;
   khqrKhrImg?: string;
   agendaItems?: CeremonyAgendaItem[];
+  dressCode?: string;
+  contactPhone?: string;
+  accountName?: string;
+  bankNumber?: string;
+  welcomeMessage?: string;
+  banquetTime?: string;
+  hashtag?: string;
+  coupleNameDisplay?: 'artwork' | 'calligraphy';
+  galleryPhotos?: string[];
+  mapImageUrl?: string;
+  groomFatherTitle?: string;
+  groomMotherTitle?: string;
+  brideFatherTitle?: string;
+  brideMotherTitle?: string;
 }
 
 export interface EventPlan {

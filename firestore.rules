@@ -1,0 +1,564 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following data structures:
+//
+// 1. Collection: /plans/{planId}
+//    Document ID: planId (string)
+//    Fields:
+//      - id: string (required, immutable, 1..128 chars) - Event plan ID
+//      - userId: string (optional, 1..128 chars) - Creator user ID
+//      - title: string (required, 1..300 chars) - Event title
+//      - eventType: string (required, in ['engagement', 'wedding', 'anniversary', 'ceremony']) - Event category
+//      - date: string (optional, <= 32 chars) - Event date (YYYY-MM-DD)
+//      - time: string (optional, <= 32 chars) - Event start time
+//      - lunarDate: string (optional, <= 300 chars) - Khmer lunar date description
+//      - location: string (optional, <= 500 chars) - Event venue address
+//      - googleMapsUrl: string (optional, <= 1000 chars) - Google Maps link
+//      - brideName: string (optional, <= 200 chars) - Bride full name
+//      - groomName: string (optional, <= 200 chars) - Groom full name
+//      - groomParents: map (optional, keys: ['father', 'mother']) - Groom parents names
+//      - brideParents: map (optional, keys: ['father', 'mother']) - Bride parents names
+//      - templateId: string (optional, <= 100 chars) - Selected template identifier
+//      - customization: map (optional, <= 30 keys) - Theme, media, KHQR, and agenda customization
+//      - targetBudgetUSD: number (optional, >= 0) - Target budget in USD
+//      - createdAt: string or timestamp (optional, immutable) - Creation timestamp
+//      - updatedAt: string or timestamp (optional) - Last modification timestamp
+//
+// 2. Collection: /guests/{gid}
+//    Document ID: gid (string)
+//    Fields:
+//      - gid: string (required, immutable, 1..128 chars) - Guest unique ID
+//      - planId: string (optional, <= 128 chars) - Associated event plan ID
+//      - title: string (optional, <= 100 chars) - Guest honorific title
+//      - name: string (required, 1..200 chars) - Guest full name
+//      - phone: string (optional, <= 50 chars) - Guest phone number
+//      - opened_at: string or timestamp or null (optional) - When invitation was opened
+//      - rsvp: string (optional, <= 32 chars) - Attendance status ('yes', 'no', 'pending')
+//      - pax: number or string (optional) - Number of attendees (0..50)
+//      - note: string (optional, <= 2000 chars) - Guest congratulatory wish
+//      - message: string (optional, <= 5000 chars) - Personalized host invitation message
+//      - url: string (optional, <= 1000 chars) - Personalized invitation URL
+//      - qr_generated: string or bool (optional) - Whether QR ticket was generated
+//      - is_invited: string or bool (optional) - Whether invitation was sent
+//      - generated: bool (optional) - Generation flag
+//      - timestamp: string or timestamp (optional) - RSVP or creation timestamp
+//      - tableId: string (optional, <= 100 chars) - Assigned table ID/name
+//      - side: string (optional, <= 32 chars) - Affiliation ('groom', 'bride', 'mutual', 'both')
+//      - likes: number (optional, >= 0) - Likes count on guest wish
+//
+// 3. Collection: /wishes/{wishId}
+//    Document ID: wishId (string)
+//    Fields:
+//      - id: string (optional, immutable, <= 128 chars) - Wish ID
+//      - gid: string (optional, <= 128 chars) - Guest ID reference
+//      - planId: string (optional, <= 128 chars) - Associated plan ID
+//      - title: string (optional, <= 100 chars) - Guest title
+//      - name: string (required, 1..200 chars) - Guest name
+//      - rsvp: string (optional, <= 32 chars) - RSVP status
+//      - note: string (required, 1..2000 chars) - Congratulatory wish message
+//      - timestamp: string or timestamp (optional) - Submission timestamp
+//      - side: string (optional, <= 32 chars) - Affiliation ('groom', 'bride', 'both', 'mutual')
+//      - likes: number (optional, >= 0) - Number of likes
+//
+// 4. Collection: /gifts/{giftId}
+//    Document ID: giftId (string)
+//    Fields:
+//      - id: string (required, immutable, 1..128 chars) - Gift entry ID
+//      - planId: string (required, 1..128 chars) - Associated plan ID
+//      - guestId: string (optional, <= 128 chars) - Optional linked guest ID
+//      - receiptNo: string (optional, <= 64 chars) - Receipt number (e.g., GFT-001)
+//      - guestTitle: string (optional, <= 100 chars) - Guest honorific title
+//      - guestName: string (required, 1..200 chars) - Guest full name
+//      - side: string (optional, in ['groom', 'bride', 'mutual']) - Guest side affiliation
+//      - amountUSD: number (required, >= 0) - Gift amount in USD
+//      - amountKHR: number (required, >= 0) - Gift amount in KHR
+//      - paymentMethod: string (required, in ['KHQR USD', 'KHQR KHR', 'Cash USD', 'Cash KHR']) - Payment method
+//      - notes: string (optional, <= 1000 chars) - Blessing or ledger notes
+//      - thanked: bool (optional) - Whether thank-you message was sent
+//      - timestamp: string or timestamp (required) - Recorded timestamp
+//
+// 5. Collection: /budget_items/{itemId}
+//    Document ID: itemId (string)
+//    Fields:
+//      - id: string (required, immutable, 1..128 chars) - Budget item ID
+//      - planId: string (optional, <= 128 chars) - Associated plan ID
+//      - categoryId: string (required, 1..128 chars) - Budget category ID
+//      - titleKm: string (required, 1..300 chars) - Item title in Khmer
+//      - titleEn: string (optional, <= 300 chars) - Item title in English
+//      - estimatedUSD: number (required, >= 0) - Estimated cost in USD
+//      - actualUSD: number (required, >= 0) - Actual cost in USD
+//      - paidUSD: number (required, >= 0) - Amount paid in USD
+//      - status: string (required, in ['pending', 'deposit', 'paid']) - Payment status
+//      - vendor: string (optional, <= 200 chars) - Vendor name
+//      - notes: string (optional, <= 1000 chars) - Item notes
+//      - dueDate: string (optional, <= 32 chars) - Payment due date
+//
+// 6. Collection: /budget_categories/{docId}
+//    Document ID: docId (string)
+//    Fields (Single Category Document or Plan Category Bundle):
+//      - id: string (optional, 1..128 chars) - Category ID
+//      - planId: string (optional, 1..128 chars) - Associated plan ID
+//      - nameKm: string (optional, 1..200 chars) - Category name in Khmer
+//      - nameEn: string (optional, <= 200 chars) - Category name in English
+//      - icon: string (optional, <= 100 chars) - FontAwesome icon class
+//      - color: string (optional, <= 32 chars) - Hex/CSS color
+//      - allocatedUSD: number (optional, >= 0) - Allocated budget in USD
+//      - categories: list (optional, <= 50 items) - Array of category objects when stored per-plan
+//      - updatedAt: string or timestamp (optional) - Last updated timestamp
+//
+// 7. Collection: /planning/{planId}
+//    Document ID: planId (string)
+//    Fields:
+//      - planId: string (required, immutable, 1..128 chars) - Associated event plan ID
+//      - timeline: list (optional, <= 100 items) - Ceremony agenda timeline items
+//      - checklist: list (optional, <= 200 items) - Preparation checklist items
+//      - vendors: list (optional, <= 100 items) - Booked/inquired vendor contacts
+//      - seating: list (optional, <= 150 items) - Banquet table seating arrangements
+//      - updatedAt: string or timestamp (optional) - Last updated timestamp
+//
+// 8. Collection: /users/{userId}
+//    Document ID: userId (string)
+//    Fields:
+//      - id: string (required, immutable, 1..128 chars) - User ID
+//      - name: string (required, 1..200 chars) - Display name
+//      - email: string (required, 3..254 chars) - Email address
+//      - phone: string (optional, <= 50 chars) - Phone number
+//      - avatarUrl: string (optional, <= 2000 chars) - Profile avatar URL
+//      - tier: string (optional, in ['free', 'premium']) - Subscription tier
+//      - maxEvents: number (optional, 1..10000) - Maximum allowed events
+//      - joinedDate: string (optional, <= 32 chars) - Date joined
+//      - createdAt: string or timestamp (optional, immutable) - Account creation timestamp
+//      - provider: string (optional, in ['email', 'google', 'telegram']) - Auth provider
+//      - telegramUsername: string (optional, <= 100 chars) - Telegram handle
+//      - bio: string (optional, <= 1000 chars) - User bio
+//      - role: string (optional, in ['groom', 'bride', 'host', 'planner', 'other']) - Wedding role
+//      - location: string (optional, <= 200 chars) - User location
+//      - partnerName: string (optional, <= 200 chars) - Partner full name
+//      - preferences: map (optional, <= 10 keys) - UI & notification preferences
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if user owns the resource (matches Firebase Auth UID)
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if user is owner based on document's uid/userId field
+    function isDocOwner() {
+      return isAuthenticated() &&
+        (('uid' in resource.data && request.auth.uid == resource.data.uid) ||
+         ('userId' in resource.data && request.auth.uid == resource.data.userId));
+    }
+
+    // Verify UID hasn't been tampered with on create
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure uid field is not modified on update
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        !('uid' in resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate that immutable fields have not changed during an update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate required string length
+    function validStringLength(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+        request.resource.data[field].size() >= minLen &&
+        request.resource.data[field].size() <= maxLen;
+    }
+
+    // Validate optional string (if present and non-null, must be string within length)
+    function isValidOptionalString(field, minLen, maxLen) {
+      return !(field in request.resource.data) ||
+        request.resource.data[field] == null ||
+        (request.resource.data[field] is string &&
+         request.resource.data[field].size() >= minLen &&
+         request.resource.data[field].size() <= maxLen);
+    }
+
+    // Validate optional non-negative number
+    function isValidOptionalNonNegativeNumber(field, maxVal) {
+      return !(field in request.resource.data) ||
+        request.resource.data[field] == null ||
+        (request.resource.data[field] is number &&
+         request.resource.data[field] >= 0 &&
+         request.resource.data[field] <= maxVal);
+    }
+
+    // Validate optional boolean
+    function isValidOptionalBool(field) {
+      return !(field in request.resource.data) ||
+        request.resource.data[field] == null ||
+        request.resource.data[field] is bool;
+    }
+
+    // Validate optional timestamp or ISO date string
+    function isValidOptionalTimeOrString(field, maxLen) {
+      return !(field in request.resource.data) ||
+        request.resource.data[field] == null ||
+        request.resource.data[field] is timestamp ||
+        (request.resource.data[field] is string && request.resource.data[field].size() <= maxLen);
+    }
+
+    // Validate that a list is a list and enforces size limits
+    function isValidOptionalList(field, maxSize) {
+      return !(field in request.resource.data) ||
+        request.resource.data[field] == null ||
+        (request.resource.data[field] is list && request.resource.data[field].size() <= maxSize);
+    }
+
+    // Validate email format
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 3 &&
+        email.size() <= 254 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    // 1. /plans/{planId} Validator
+    function isValidPlan(data) {
+      let allowedFields = [
+        'id', 'userId', 'title', 'eventType', 'date', 'time', 'lunarDate',
+        'location', 'googleMapsUrl', 'brideName', 'groomName', 'groomParents',
+        'brideParents', 'templateId', 'customization', 'targetBudgetUSD',
+        'createdAt', 'updatedAt'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+        hasRequiredFields(['id', 'title', 'eventType']) &&
+        validStringLength('id', 1, 128) &&
+        validStringLength('title', 1, 300) &&
+        data.eventType is string &&
+        data.eventType in ['engagement', 'wedding', 'anniversary', 'ceremony'] &&
+        isValidOptionalString('userId', 1, 128) &&
+        isValidOptionalString('date', 0, 32) &&
+        isValidOptionalString('time', 0, 32) &&
+        isValidOptionalString('lunarDate', 0, 300) &&
+        isValidOptionalString('location', 0, 500) &&
+        isValidOptionalString('googleMapsUrl', 0, 1000) &&
+        isValidOptionalString('brideName', 0, 200) &&
+        isValidOptionalString('groomName', 0, 200) &&
+        isValidOptionalString('templateId', 0, 100) &&
+        isValidOptionalNonNegativeNumber('targetBudgetUSD', 100000000) &&
+        isValidOptionalTimeOrString('createdAt', 64) &&
+        isValidOptionalTimeOrString('updatedAt', 64) &&
+        (!('groomParents' in data) || data.groomParents == null ||
+          (data.groomParents is map && data.groomParents.keys().hasOnly(['father', 'mother']))) &&
+        (!('brideParents' in data) || data.brideParents == null ||
+          (data.brideParents is map && data.brideParents.keys().hasOnly(['father', 'mother']))) &&
+        (!('customization' in data) || data.customization == null ||
+          (data.customization is map && data.customization.keys().size() <= 35));
+    }
+
+    // 2. /guests/{gid} Validator
+    function isValidGuest(data) {
+      let allowedFields = [
+        'gid', 'planId', 'title', 'name', 'phone', 'opened_at', 'rsvp',
+        'pax', 'note', 'message', 'url', 'qr_generated', 'is_invited',
+        'generated', 'timestamp', 'tableId', 'side', 'likes'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+        hasRequiredFields(['gid']) &&
+        validStringLength('gid', 1, 128) &&
+        isValidOptionalString('planId', 0, 128) &&
+        isValidOptionalString('title', 0, 100) &&
+        isValidOptionalString('name', 0, 200) &&
+        isValidOptionalString('phone', 0, 50) &&
+        isValidOptionalTimeOrString('opened_at', 64) &&
+        isValidOptionalString('rsvp', 0, 32) &&
+        (!('pax' in data) || data.pax == null ||
+          (data.pax is number && data.pax >= 0 && data.pax <= 100) ||
+          (data.pax is string && data.pax.size() <= 10)) &&
+        isValidOptionalString('note', 0, 2000) &&
+        isValidOptionalString('message', 0, 5000) &&
+        isValidOptionalString('url', 0, 1000) &&
+        (!('qr_generated' in data) || data.qr_generated == null ||
+          data.qr_generated is bool ||
+          (data.qr_generated is string && data.qr_generated.size() <= 16)) &&
+        (!('is_invited' in data) || data.is_invited == null ||
+          data.is_invited is bool ||
+          (data.is_invited is string && data.is_invited.size() <= 16)) &&
+        isValidOptionalBool('generated') &&
+        isValidOptionalTimeOrString('timestamp', 64) &&
+        isValidOptionalString('tableId', 0, 100) &&
+        isValidOptionalString('side', 0, 32) &&
+        isValidOptionalNonNegativeNumber('likes', 1000000);
+    }
+
+    // Public Guest RSVP / Invitation Open / Like Update Validator
+    function isValidPublicGuestRsvpUpdate() {
+      let allowedRsvpUpdateKeys = ['rsvp', 'pax', 'note', 'opened_at', 'likes', 'timestamp', 'side'];
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(allowedRsvpUpdateKeys) &&
+        areImmutableFieldsUnchanged(['gid', 'planId']) &&
+        isValidGuest(request.resource.data);
+    }
+
+    // 3. /wishes/{wishId} Validator
+    function isValidWish(data) {
+      let allowedFields = [
+        'id', 'gid', 'planId', 'title', 'name', 'rsvp',
+        'note', 'timestamp', 'side', 'likes'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+        hasRequiredFields(['name', 'note']) &&
+        validStringLength('name', 1, 200) &&
+        validStringLength('note', 1, 2000) &&
+        isValidOptionalString('id', 1, 128) &&
+        isValidOptionalString('gid', 0, 128) &&
+        isValidOptionalString('planId', 0, 128) &&
+        isValidOptionalString('title', 0, 100) &&
+        isValidOptionalString('rsvp', 0, 32) &&
+        isValidOptionalTimeOrString('timestamp', 64) &&
+        isValidOptionalString('side', 0, 32) &&
+        isValidOptionalNonNegativeNumber('likes', 1000000);
+    }
+
+    // Public Wish Like Update Validator
+    function isValidPublicWishLikeUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes']) &&
+        request.resource.data.likes is number &&
+        request.resource.data.likes >= 0 &&
+        request.resource.data.likes <= 1000000 &&
+        isValidWish(request.resource.data);
+    }
+
+    // 4. /gifts/{giftId} Validator
+    function isValidGift(data) {
+      let allowedFields = [
+        'id', 'planId', 'guestId', 'receiptNo', 'guestTitle', 'guestName',
+        'side', 'amountUSD', 'amountKHR', 'paymentMethod', 'notes',
+        'thanked', 'timestamp'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+        hasRequiredFields(['id', 'planId', 'guestName', 'amountUSD', 'amountKHR', 'paymentMethod', 'timestamp']) &&
+        validStringLength('id', 1, 128) &&
+        validStringLength('planId', 1, 128) &&
+        validStringLength('guestName', 1, 200) &&
+        isValidOptionalString('guestId', 0, 128) &&
+        isValidOptionalString('receiptNo', 0, 64) &&
+        isValidOptionalString('guestTitle', 0, 100) &&
+        isValidOptionalString('side', 0, 32) &&
+        data.amountUSD is number && data.amountUSD >= 0 && data.amountUSD <= 100000000 &&
+        data.amountKHR is number && data.amountKHR >= 0 && data.amountKHR <= 500000000000 &&
+        data.paymentMethod is string &&
+        data.paymentMethod in ['KHQR USD', 'KHQR KHR', 'Cash USD', 'Cash KHR'] &&
+        isValidOptionalString('notes', 0, 1000) &&
+        isValidOptionalBool('thanked') &&
+        isValidOptionalTimeOrString('timestamp', 64);
+    }
+
+    // 5a. /budget_items/{itemId} Validator
+    function isValidBudgetItem(data) {
+      let allowedFields = [
+        'id', 'planId', 'categoryId', 'titleKm', 'titleEn',
+        'estimatedUSD', 'actualUSD', 'paidUSD', 'status',
+        'vendor', 'notes', 'dueDate', 'updatedAt'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+        hasRequiredFields(['id', 'categoryId', 'titleKm', 'estimatedUSD', 'actualUSD', 'paidUSD', 'status']) &&
+        validStringLength('id', 1, 128) &&
+        validStringLength('categoryId', 1, 128) &&
+        validStringLength('titleKm', 1, 300) &&
+        isValidOptionalString('planId', 0, 128) &&
+        isValidOptionalString('titleEn', 0, 300) &&
+        data.estimatedUSD is number && data.estimatedUSD >= 0 && data.estimatedUSD <= 100000000 &&
+        data.actualUSD is number && data.actualUSD >= 0 && data.actualUSD <= 100000000 &&
+        data.paidUSD is number && data.paidUSD >= 0 && data.paidUSD <= 100000000 &&
+        data.status is string && data.status in ['pending', 'deposit', 'paid'] &&
+        isValidOptionalString('vendor', 0, 200) &&
+        isValidOptionalString('notes', 0, 1000) &&
+        isValidOptionalString('dueDate', 0, 32) &&
+        isValidOptionalTimeOrString('updatedAt', 64);
+    }
+
+    // 5b. /budget_categories/{docId} Validator (supports single category doc or per-plan categories list)
+    function isValidBudgetCategoryDoc(data) {
+      let allowedFields = [
+        'id', 'planId', 'nameKm', 'nameEn', 'icon', 'color',
+        'allocatedUSD', 'categories', 'updatedAt'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+        isValidOptionalString('id', 1, 128) &&
+        isValidOptionalString('planId', 1, 128) &&
+        isValidOptionalString('nameKm', 1, 200) &&
+        isValidOptionalString('nameEn', 0, 200) &&
+        isValidOptionalString('icon', 0, 100) &&
+        isValidOptionalString('color', 0, 32) &&
+        isValidOptionalNonNegativeNumber('allocatedUSD', 100000000) &&
+        isValidOptionalList('categories', 50) &&
+        isValidOptionalTimeOrString('updatedAt', 64);
+    }
+
+    // 6. /planning/{planId} Validator
+    function isValidPlanning(data) {
+      let allowedFields = [
+        'planId', 'timeline', 'checklist', 'vendors', 'seating', 'updatedAt'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+        hasRequiredFields(['planId']) &&
+        validStringLength('planId', 1, 128) &&
+        isValidOptionalList('timeline', 100) &&
+        isValidOptionalList('checklist', 200) &&
+        isValidOptionalList('vendors', 100) &&
+        isValidOptionalList('seating', 150) &&
+        isValidOptionalTimeOrString('updatedAt', 64);
+    }
+
+    // 7. /users/{userId} Validator
+    function isValidUser(data) {
+      let allowedFields = [
+        'id', 'name', 'email', 'phone', 'avatarUrl', 'tier', 'maxEvents',
+        'joinedDate', 'createdAt', 'provider', 'telegramUsername', 'bio',
+        'role', 'location', 'partnerName', 'preferences', 'updatedAt'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+        hasRequiredFields(['id', 'name', 'email']) &&
+        validStringLength('id', 1, 128) &&
+        validStringLength('name', 1, 200) &&
+        isValidEmail(data.email) &&
+        isValidOptionalString('phone', 0, 50) &&
+        isValidOptionalString('avatarUrl', 0, 2000) &&
+        (!('tier' in data) || data.tier == null || data.tier in ['free', 'premium']) &&
+        isValidOptionalNonNegativeNumber('maxEvents', 10000) &&
+        isValidOptionalString('joinedDate', 0, 32) &&
+        isValidOptionalTimeOrString('createdAt', 64) &&
+        isValidOptionalTimeOrString('updatedAt', 64) &&
+        (!('provider' in data) || data.provider == null || data.provider in ['email', 'google', 'telegram']) &&
+        isValidOptionalString('telegramUsername', 0, 100) &&
+        isValidOptionalString('bio', 0, 1000) &&
+        (!('role' in data) || data.role == null || data.role in ['groom', 'bride', 'host', 'planner', 'other']) &&
+        isValidOptionalString('location', 0, 200) &&
+        isValidOptionalString('partnerName', 0, 200) &&
+        (!('preferences' in data) || data.preferences == null ||
+          (data.preferences is map && data.preferences.keys().size() <= 15));
+    }
+
+    // ===============================================================
+    // Collection Match Rules
+    // ===============================================================
+
+    // 1. Event Plans: Publicly readable for digital invitations; Authenticated users manage plans
+    match /plans/{planId} {
+      allow read: if true;
+      allow create: if isAuthenticated() && isValidPlan(request.resource.data);
+      allow update: if isAuthenticated() &&
+        isValidPlan(request.resource.data) &&
+        areImmutableFieldsUnchanged(['id', 'createdAt']);
+      allow delete: if isAuthenticated();
+    }
+
+    // 2. Guests: Publicly readable for personalized greeting (`/?gid=...`);
+    //    Guests can submit RSVP/wish/open status; Authenticated users have full CRUD
+    match /guests/{gid} {
+      allow read: if true;
+      // A new guest must carry a name, so opening a link with an unknown gid can't create a stub
+      allow create: if isAuthenticated() && isValidGuest(request.resource.data) &&
+        request.resource.data.name is string && request.resource.data.name.size() > 0;
+      allow update: if (isAuthenticated() && isValidGuest(request.resource.data) && areImmutableFieldsUnchanged(['gid'])) ||
+        isValidPublicGuestRsvpUpdate();
+      allow delete: if isAuthenticated();
+    }
+
+    // 3. Wishes Wall: Publicly readable; Anyone can post valid wishes and increment likes;
+    //    Authenticated users can manage/delete wishes
+    match /wishes/{wishId} {
+      allow read: if true;
+      allow create: if isValidWish(request.resource.data);
+      allow update: if (isAuthenticated() && isValidWish(request.resource.data) && areImmutableFieldsUnchanged(['id'])) ||
+        isValidPublicWishLikeUpdate();
+      allow delete: if isAuthenticated();
+    }
+
+    // 4. Wedding Gifts Ledger: Restricted to authenticated users
+    match /gifts/{giftId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidGift(request.resource.data);
+      allow update: if isAuthenticated() &&
+        isValidGift(request.resource.data) &&
+        areImmutableFieldsUnchanged(['id']);
+      allow delete: if isAuthenticated();
+    }
+
+    // 5a. Budget Items: Restricted to authenticated users
+    match /budget_items/{itemId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidBudgetItem(request.resource.data);
+      allow update: if isAuthenticated() &&
+        isValidBudgetItem(request.resource.data) &&
+        areImmutableFieldsUnchanged(['id']);
+      allow delete: if isAuthenticated();
+    }
+
+    // 5b. Budget Categories: Restricted to authenticated users
+    match /budget_categories/{docId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidBudgetCategoryDoc(request.resource.data);
+      allow update: if isAuthenticated() &&
+        isValidBudgetCategoryDoc(request.resource.data) &&
+        areImmutableFieldsUnchanged(['id']);
+      allow delete: if isAuthenticated();
+    }
+
+    // 6. Ceremony Planning (Timeline, Checklist, Vendors, Seating): Restricted to authenticated users
+    match /planning/{planId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidPlanning(request.resource.data);
+      allow update: if isAuthenticated() &&
+        isValidPlanning(request.resource.data) &&
+        areImmutableFieldsUnchanged(['planId']);
+      allow delete: if isAuthenticated();
+    }
+
+    // 7. User Profiles: Restricted to authenticated users
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidUser(request.resource.data);
+      allow update: if isAuthenticated() &&
+        isValidUser(request.resource.data) &&
+        areImmutableFieldsUnchanged(['id', 'createdAt']);
+      allow delete: if isOwner(userId);
+    }
+
+    // Default Deny: Explicitly reject access to any other collection or document
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

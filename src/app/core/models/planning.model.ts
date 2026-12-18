@@ -9,6 +9,7 @@ export interface TimelineEvent {
   leadPerson?: string;
   completed: boolean;
   notes?: string;
+  tag?: string;
 }
 
 export type ChecklistPhase =
@@ -54,4 +55,5 @@ export interface TableSeating {
   capacity: number;
   assignedGuests: string[]; // List of guest names
   notes?: string;
+  category?: 'vip' | 'groom_family' | 'bride_family' | 'friends' | 'colleagues' | 'general' | string;
 }

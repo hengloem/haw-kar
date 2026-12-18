@@ -20,7 +20,8 @@
   top: 0;
   z-index: 100;
   transition: width 0.25s ease, transform 0.25s ease;
-  overflow: hidden;
+  /* visible so the collapse toggle can sit on the sidebar's right edge */
+  overflow: visible;
 
   &.collapsed {
     width: 74px;
@@ -35,7 +36,7 @@
   display: flex;
   flex-direction: column;
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: #f8fafc;
   color: #1e293b;
 }
@@ -87,9 +88,14 @@
     font-family: var(--font-muol, sans-serif);
     color: #f5b80f;
     font-size: 0.95rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    min-width: 0;
+    flex: 1;
+
+    span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   }
 
   .text-gold {
@@ -100,6 +106,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-shrink: 0;
   }
 
   .mobile-lang-pill {
@@ -132,7 +139,7 @@
     left: 0;
     bottom: 0;
     width: 280px;
-    min-width: 280px;
+    max-width: calc(100vw - 44px);
     z-index: 200;
     transform: translateX(-100%);
     box-shadow: none;
@@ -154,5 +161,38 @@
 
   .app-main-content {
     min-height: calc(100vh - 56px);
+  }
+}
+
+@media (max-width: 480px) {
+  .mobile-top-header {
+    padding: 8px 12px;
+    height: 52px;
+    gap: 8px;
+  }
+
+  .mobile-menu-toggle {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+  }
+
+  .mobile-brand-title {
+    font-size: 0.88rem;
+  }
+
+  .mobile-lang-pill {
+    padding: 4px 8px;
+    font-size: 0.78rem;
+  }
+
+  .mobile-preview-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 0.78rem;
+  }
+
+  .app-main-content {
+    min-height: calc(100vh - 52px);
   }
 }

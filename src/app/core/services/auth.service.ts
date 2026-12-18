@@ -1,10 +1,12 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { AuthProvider, LoginCredentials, PasswordChangeData, ProfileUpdateData, RegisterData, User } from '../models/user.model';
+import { GasApiService } from './gas-api.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
+  private readonly gasApi = inject(GasApiService);
   private readonly STORAGE_USER_KEY = 'hl_auth_current_user';
   private readonly STORAGE_USERS_LIST = 'hl_auth_users_db';
   private readonly STORAGE_PASSWORDS_KEY = 'hl_auth_passwords_db';
@@ -18,7 +20,20 @@ export class AuthService {
     tier: 'free',
     maxEvents: 3,
     joinedDate: '2026-01-15',
-    createdAt: '2026-01-15T08:00:00.000Z'
+    createdAt: '2026-01-15T08:00:00.000Z',
+    role: 'groom',
+    partnerName: 'រី គឹមលី',
+    telegramUsername: 'heng_loem',
+    location: 'រាជធានីភ្នំពេញ',
+    bio: 'រីករាយស្វាគមន៍មកកាន់គេហទំព័រមង្គលការ និងពិធីភ្ជាប់ពាក្យផ្លូវការរបស់យើងខ្ញុំ ❤️',
+    preferences: {
+      language: 'km',
+      currency: 'USD',
+      telegramNotif: true,
+      smsNotif: false,
+      soundEffects: true,
+      autoPlayMusic: true
+    }
   };
 
   readonly currentUser = signal<User | null>(this.loadStoredUser());
@@ -26,6 +41,26 @@ export class AuthService {
 
   constructor() {
     this.ensureDefaultUsers();
+    this.syncUsersFromSheet();
+  }
+
+  async syncUsersFromSheet(): Promise<void> {
+    const remoteUsers = await this.gasApi.getUsers();
+    if (remoteUsers && remoteUsers.length > 0) {
+      const localUsers = this.getUsersDB();
+      const map = new Map(localUsers.map(u => [u.id, u]));
+      for (const ru of remoteUsers) {
+        const existing = map.get(ru.id);
+        map.set(ru.id, { ...existing, ...ru });
+      }
+      const merged = Array.from(map.values());
+      this.saveUsersDB(merged);
+
+      const curr = this.currentUser();
+      if (curr && map.has(curr.id)) {
+        this.setCurrentUser(map.get(curr.id)!);
+      }
+    }
   }
 
   login(credentials: LoginCredentials): { success: boolean; message?: string } {
@@ -75,6 +110,7 @@ export class AuthService {
     this.savePasswordsDB(passwords);
 
     this.setCurrentUser(newUser);
+    this.gasApi.saveUser(newUser).catch(() => {});
     return { success: true };
   }
 
@@ -106,6 +142,7 @@ export class AuthService {
         };
         users.push(existingUser);
         this.saveUsersDB(users);
+        this.gasApi.saveUser(existingUser).catch(() => {});
       }
     } else if (provider === 'telegram') {
       const tgUser = (data.telegramUsername || '').replace(/^@/, '').trim();
@@ -133,6 +170,7 @@ export class AuthService {
         };
         users.push(existingUser);
         this.saveUsersDB(users);
+        this.gasApi.saveUser(existingUser).catch(() => {});
       }
     }
 
@@ -157,7 +195,13 @@ export class AuthService {
       ...current,
       name: data.name.trim() || current.name,
       phone: data.phone !== undefined ? data.phone.trim() : current.phone,
-      avatarUrl: data.avatarUrl !== undefined ? data.avatarUrl : current.avatarUrl
+      avatarUrl: data.avatarUrl !== undefined ? data.avatarUrl : current.avatarUrl,
+      telegramUsername: data.telegramUsername !== undefined ? data.telegramUsername.trim().replace(/^@/, '') : current.telegramUsername,
+      bio: data.bio !== undefined ? data.bio : current.bio,
+      role: data.role !== undefined ? data.role : current.role,
+      location: data.location !== undefined ? data.location : current.location,
+      partnerName: data.partnerName !== undefined ? data.partnerName : current.partnerName,
+      preferences: data.preferences !== undefined ? { ...(current.preferences || {}), ...data.preferences } : current.preferences
     };
 
     // Update in DB
@@ -169,6 +213,7 @@ export class AuthService {
     }
 
     this.setCurrentUser(updated);
+    this.gasApi.saveUser(updated).catch(() => {});
     return true;
   }
 
@@ -225,6 +270,30 @@ export class AuthService {
     this.updateProfile(updated);
   }
 
+  downgradeToFree(): void {
+    const current = this.currentUser();
+    if (!current) return;
+    const updated: User = {
+      ...current,
+      tier: 'free',
+      maxEvents: 3
+    };
+    this.updateProfile(updated);
+  }
+
+  resetDemoData(): void {
+    this.setCurrentUser(this.defaultDemoUser);
+    const users = this.getUsersDB();
+    const idx = users.findIndex(u => u.id === this.defaultDemoUser.id);
+    if (idx >= 0) {
+      users[idx] = this.defaultDemoUser;
+    } else {
+      users.push(this.defaultDemoUser);
+    }
+    this.saveUsersDB(users);
+    this.gasApi.saveUser(this.defaultDemoUser).catch(() => {});
+  }
+
   private setCurrentUser(user: User): void {
     this.currentUser.set(user);
     localStorage.setItem(this.STORAGE_USER_KEY, JSON.stringify(user));
@@ -237,7 +306,6 @@ export class AuthService {
         return JSON.parse(stored);
       } catch (e) {}
     }
-    // Default logged in as demo user for convenient instant testing
     return this.defaultDemoUser;
   }
 
