@@ -1,6 +1,26 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "ng-serve", "runtimeExecutable": "npx", "runtimeArgs": ["ng", "serve", "--port", "4200"], "port": 4200 }
+    {
+      "name": "ng-serve",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "ng",
+        "serve",
+        "--port",
+        "4200"
+      ],
+      "port": 4200
+    },
+    {
+      "name": "public-build",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/Users/HENG/AppData/Local/Temp/claude/s/058093410834/scratchpad/spa-serve.js",
+        "C:/Users/HENG/Dev/haw-kar/dist/haw-kar-public/browser",
+        "4300"
+      ],
+      "port": 4300
+    }
   ]
 }

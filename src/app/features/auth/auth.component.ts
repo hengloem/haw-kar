@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { TranslationService, TranslatePipe } from '../../core/services/translation.service';
 import { AuthProvider } from '../../core/models/user.model';
@@ -38,9 +38,13 @@ export type AuthMode = 'login' | 'register' | 'forgot';
 
         <!-- Brand Emblem & Header -->
         <div class="auth-header">
-          <div class="brand-emblem">
-            <i class="fa-solid fa-ring"></i>
-          </div>
+          @if (activeMode() === 'forgot') {
+            <div class="brand-emblem">
+              <i class="fa-solid fa-key"></i>
+            </div>
+          } @else {
+            <img class="brand-logo" src="assets/images/logo-mark.png" alt="ហៅការ HawKar" width="88" height="88" />
+          }
           <h2>
             @switch (activeMode()) {
               @case ('login') { {{ 'auth.login_title' | translate }} }
@@ -57,7 +61,8 @@ export type AuthMode = 'login' | 'register' | 'forgot';
           </p>
         </div>
 
-        <!-- Mode Segmented Navigation -->
+        <!-- Mode Segmented Navigation (reset password has its own page) -->
+        @if (activeMode() !== 'forgot') {
         <div class="auth-tabs" role="tablist">
           <button
             type="button"
@@ -77,16 +82,8 @@ export type AuthMode = 'login' | 'register' | 'forgot';
             <i class="fa-solid fa-user-plus"></i>
             <span>{{ 'auth.register_tab' | translate }}</span>
           </button>
-          <button
-            type="button"
-            class="tab-btn"
-            [class.active]="activeMode() === 'forgot'"
-            (click)="setMode('forgot')"
-          >
-            <i class="fa-solid fa-key"></i>
-            <span>{{ 'auth.forgot_tab' | translate }}</span>
-          </button>
         </div>
+        }
 
         <!-- Feedback Alert Banner -->
         @if (alertMessage()) {
@@ -148,7 +145,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
                 <button
                   type="button"
                   class="text-link"
-                  (click)="setMode('forgot')"
+                  (click)="goToResetPassword()"
                 >
                   {{ 'auth.forgot_link' | translate }}
                 </button>
@@ -177,16 +174,6 @@ export type AuthMode = 'login' | 'register' | 'forgot';
             <button type="submit" class="btn btn-primary btn-block">
               <i class="fa-solid fa-right-to-bracket"></i>
               <span>{{ 'auth.btn_login' | translate }}</span>
-            </button>
-
-            <!-- Quick Demo Login Button -->
-            <div class="demo-divider">
-              <span>{{ 'auth.demo_divider' | translate }}</span>
-            </div>
-
-            <button type="button" class="btn btn-demo btn-block" (click)="quickDemoLogin()">
-              <i class="fa-solid fa-bolt"></i>
-              <span>{{ 'auth.btn_demo' | translate }}</span>
             </button>
           </form>
         }
@@ -385,7 +372,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
               <span>{{ 'auth.btn_reset' | translate }}</span>
             </button>
 
-            <button type="button" class="btn btn-ghost btn-block" (click)="setMode('login')">
+            <button type="button" class="btn btn-ghost btn-block" (click)="goToLogin()">
               <i class="fa-solid fa-arrow-left"></i>
               <span>{{ 'auth.back_to_login' | translate }}</span>
             </button>
@@ -647,6 +634,16 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       margin-bottom: 22px;
     }
 
+    .brand-logo {
+      display: block;
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      object-fit: contain;
+      box-shadow: 0 8px 24px rgba(245, 184, 15, 0.35);
+    }
+
     .brand-emblem {
       width: 54px;
       height: 54px;
@@ -678,7 +675,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
 
     .auth-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 4px;
       background: #f1f5f9;
       border-radius: 12px;
@@ -974,22 +971,6 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       transform: translateY(-1px);
     }
 
-    .btn-demo {
-      background: #f8fafc;
-      border: 1.5px dashed #cbd5e1;
-      color: #334155;
-    }
-
-    .btn-demo:hover {
-      background: #f1f5f9;
-      border-color: #94a3b8;
-      color: #0f172a;
-    }
-
-    .btn-demo i {
-      color: #f59e0b;
-    }
-
     .btn-ghost {
       background: transparent;
       color: #64748b;
@@ -1011,32 +992,6 @@ export type AuthMode = 'login' | 'register' | 'forgot';
     .btn-telegram-action:hover {
       background: #1b8ec5;
       transform: translateY(-1px);
-    }
-
-    .demo-divider {
-      text-align: center;
-      margin: 6px 0;
-      position: relative;
-    }
-
-    .demo-divider span {
-      position: relative;
-      z-index: 1;
-      background: #ffffff;
-      padding: 0 12px;
-      font-size: var(--fs-sm);
-      color: #94a3b8;
-      font-weight: 500;
-    }
-
-    .demo-divider::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 50%;
-      height: 1px;
-      background: #e2e8f0;
     }
 
     /* Modal Backdrop & Container */
@@ -1244,6 +1199,10 @@ export type AuthMode = 'login' | 'register' | 'forgot';
         height: 48px;
         font-size: var(--fs-lg);
       }
+      .brand-logo {
+        width: 72px;
+        height: 72px;
+      }
       .auth-header h2 {
         font-size: var(--fs-lg);
       }
@@ -1280,6 +1239,7 @@ export class AuthComponent {
   private readonly authService = inject(AuthService);
   private readonly translationService = inject(TranslationService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   readonly isKhmer = this.translationService.isKhmer;
   readonly isEnglish = this.translationService.isEnglish;
@@ -1301,7 +1261,7 @@ export class AuthComponent {
   customTelegramHandle = '';
 
   // Login inputs
-  loginEmail = 'heng@loemheng.com';
+  loginEmail = '';
   loginPassword = '';
 
   // Register inputs
@@ -1315,9 +1275,38 @@ export class AuthComponent {
   forgotNewPassword = '';
   forgotConfirmPassword = '';
 
+  constructor() {
+    // /reset-password reuses this page in 'forgot' mode; ?email= pre-fills the form.
+    const snapshot = this.route.snapshot;
+    const email = snapshot.queryParamMap.get('email') || '';
+    if (snapshot.data['mode'] === 'forgot') {
+      this.activeMode.set('forgot');
+      this.forgotEmail = email;
+    } else {
+      this.loginEmail = email;
+    }
+  }
+
   setMode(mode: AuthMode): void {
     this.activeMode.set(mode);
     this.alertMessage.set(null);
+  }
+
+  goToResetPassword(): void {
+    this.router.navigate(['/reset-password'], { queryParams: this.carryParams(this.loginEmail) });
+  }
+
+  goToLogin(email = ''): void {
+    this.router.navigate(['/auth'], { queryParams: this.carryParams(email) });
+  }
+
+  /** Keeps the typed email and the guard's returnUrl when moving between sign-in and reset. */
+  private carryParams(email: string): Record<string, string> {
+    const params: Record<string, string> = {};
+    if (email.trim()) params['email'] = email.trim();
+    const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+    if (returnUrl) params['returnUrl'] = returnUrl;
+    return params;
   }
 
   toggleLanguage(): void {
@@ -1341,7 +1330,7 @@ export class AuthComponent {
       this.closeSocialModal();
       this.alertType.set('success');
       this.alertMessage.set(this.translationService.t('auth.login_success'));
-      setTimeout(() => this.router.navigate(['/plans']), 600);
+      setTimeout(() => this.goAfterLogin(), 600);
     }
   }
 
@@ -1361,7 +1350,7 @@ export class AuthComponent {
       this.closeSocialModal();
       this.alertType.set('success');
       this.alertMessage.set(this.translationService.t('auth.login_success'));
-      setTimeout(() => this.router.navigate(['/plans']), 600);
+      setTimeout(() => this.goAfterLogin(), 600);
     }
   }
 
@@ -1395,23 +1384,18 @@ export class AuthComponent {
     if (res.success) {
       this.alertType.set('success');
       this.alertMessage.set(this.translationService.t('auth.login_success'));
-      setTimeout(() => this.router.navigate(['/plans']), 600);
+      setTimeout(() => this.goAfterLogin(), 600);
     } else {
       this.alertType.set('error');
       this.alertMessage.set(res.message || 'Error');
     }
   }
 
-  quickDemoLogin(): void {
-    this.loginEmail = 'heng@loemheng.com';
-    this.loginPassword = '123456';
-    const res = this.authService.login({
-      email: this.loginEmail,
-      password: this.loginPassword
-    });
-    if (res.success) {
-      this.router.navigate(['/plans']);
-    }
+  /** Back to the page the guard sent the visitor away from, or the events hub. */
+  private goAfterLogin(): void {
+    const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+    const safe = !!returnUrl && returnUrl.startsWith('/') && !returnUrl.startsWith('//') && !returnUrl.startsWith('/auth');
+    this.router.navigateByUrl(safe ? returnUrl! : '/plans');
   }
 
   onRegister(e: Event): void {
@@ -1440,7 +1424,7 @@ export class AuthComponent {
     if (res.success) {
       this.alertType.set('success');
       this.alertMessage.set(this.translationService.t('auth.register_success'));
-      setTimeout(() => this.router.navigate(['/plans']), 600);
+      setTimeout(() => this.goAfterLogin(), 600);
     } else {
       this.alertType.set('error');
       this.alertMessage.set(res.message || 'Error');
@@ -1474,12 +1458,8 @@ export class AuthComponent {
     if (res.success) {
       this.alertType.set('success');
       this.alertMessage.set(this.translationService.t('auth.reset_success'));
-      // Pre-populate email in login form
-      this.loginEmail = this.forgotEmail;
-      this.loginPassword = '';
-      setTimeout(() => {
-        this.setMode('login');
-      }, 1200);
+      // Back to sign-in with the email pre-filled
+      setTimeout(() => this.goToLogin(this.forgotEmail), 1200);
     } else {
       this.alertType.set('error');
       this.alertMessage.set(res.message || 'Error');

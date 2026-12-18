@@ -306,7 +306,8 @@ export class AuthService {
         return JSON.parse(stored);
       } catch (e) {}
     }
-    return this.defaultDemoUser;
+    // No stored session: the visitor must sign in (no automatic demo login).
+    return null;
   }
 
   private getUsersDB(): User[] {

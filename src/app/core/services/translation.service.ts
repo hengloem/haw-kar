@@ -464,7 +464,6 @@ export class TranslationService {
       // Authentication (Login / Register / Forgot Password)
       'auth.login_tab': 'ចូលគណនី',
       'auth.register_tab': 'ចុះឈ្មោះ',
-      'auth.forgot_tab': 'ភ្លេចពាក្យសម្ងាត់',
       'auth.login_title': 'ចូលប្រើប្រាស់ប្រព័ន្ធ',
       'auth.login_subtitle': 'បញ្ចូលព័ត៌មានគណនីរបស់អ្នកដើម្បីគ្រប់គ្រងកម្មវិធី',
       'auth.register_title': 'បង្កើតគណនីថ្មី',
@@ -488,8 +487,6 @@ export class TranslationService {
       'auth.btn_login': 'ចូលគណនី',
       'auth.btn_register': 'បង្កើតគណនី',
       'auth.btn_reset': 'កំណត់ពាក្យសម្ងាត់ថ្មី',
-      'auth.demo_divider': 'ឬសាកល្បងភ្លាមៗ',
-      'auth.btn_demo': 'ចូលសាកល្បងជា Demo User',
       'auth.quota_note': 'គណនីឥតគិតថ្លៃទទួលបានកូតា ៣ ព្រឹត្តិការណ៍ដោយស្វ័យប្រវត្តិ។',
       'auth.login_success': 'ចូលគណនីជោគជ័យ! កំពុងផ្ទេរ...',
       'auth.register_success': 'បានបង្កើតគណនីដោយជោគជ័យ!',
@@ -1370,7 +1367,6 @@ export class TranslationService {
       // Authentication (Login / Register / Forgot Password)
       'auth.login_tab': 'Sign In',
       'auth.register_tab': 'Register',
-      'auth.forgot_tab': 'Reset Password',
       'auth.login_title': 'Sign in to Account',
       'auth.login_subtitle': 'Enter your credentials to access and manage your events',
       'auth.register_title': 'Create New Account',
@@ -1394,8 +1390,6 @@ export class TranslationService {
       'auth.btn_login': 'Sign In',
       'auth.btn_register': 'Create Account',
       'auth.btn_reset': 'Set New Password',
-      'auth.demo_divider': 'Or test right away',
-      'auth.btn_demo': 'Quick Demo Sign In',
       'auth.quota_note': 'Free tier accounts automatically receive 3 event quotas.',
       'auth.login_success': 'Sign in successful! Redirecting...',
       'auth.register_success': 'Account created successfully!',
