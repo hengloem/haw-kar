@@ -1,6 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { GiftSummary, WeddingGift } from '../models/gift.model';
 import { GasApiService } from './gas-api.service';
+import { exportXlsx } from '../utils/xlsx-export';
 
 @Injectable({
   providedIn: 'root'
@@ -272,43 +273,39 @@ export class GiftService {
     }
   }
 
-  exportCSV(planId: string, eventTitle = 'Engagement'): void {
+  exportExcel(planId: string, eventTitle = 'Engagement'): Promise<void> {
     const list = this.getGiftsByPlan(planId);
-    const headers = [
-      'Receipt No',
-      'Guest Title',
-      'Guest Name',
-      'Affiliation / Side',
-      'Amount (USD)',
-      'Amount (KHR)',
-      'Payment Method',
-      'Thanked Status',
-      'Blessing Notes',
-      'Date & Time'
-    ];
-
     const rows = list.map(g => [
-      `"${g.receiptNo || ''}"`,
-      `"${(g.guestTitle || '').replace(/"/g, '""')}"`,
-      `"${g.guestName.replace(/"/g, '""')}"`,
-      `"${g.side === 'groom' ? 'ខាងកូនកំលោះ (Groom)' : g.side === 'bride' ? 'ខាងកូនក្រមុំ (Bride)' : 'ទាំងសងខាង (Mutual)'}"`,
+      g.receiptNo || '',
+      g.guestTitle || '',
+      g.guestName,
+      g.side === 'groom' ? 'ខាងកូនកំលោះ (Groom)' : g.side === 'bride' ? 'ខាងកូនក្រមុំ (Bride)' : 'ទាំងសងខាង (Mutual)',
       g.amountUSD,
       g.amountKHR,
-      `"${g.paymentMethod}"`,
-      `"${g.thanked ? 'បានថ្លែងអំណរគុណ' : 'មិនទាន់'}"`,
-      `"${(g.notes || '').replace(/"/g, '""')}"`,
-      `"${new Date(g.timestamp).toLocaleString('km-KH')}"`
-    ].join(','));
+      g.paymentMethod,
+      g.thanked ? 'បានថ្លែងអំណរគុណ' : 'មិនទាន់',
+      g.notes || '',
+      g.timestamp && !isNaN(new Date(g.timestamp).getTime()) ? new Date(g.timestamp).toLocaleString('km-KH') : ''
+    ]);
 
-    const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
     const sanitizedTitle = eventTitle.replace(/[^a-zA-Z0-9_\u1780-\u17FF]/g, '_');
-    a.download = `Wedding-Gifts-Ledger-${sanitizedTitle}-${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+    return exportXlsx({
+      filename: `Wedding-Gifts-Ledger-${sanitizedTitle}-${new Date().toISOString().slice(0, 10)}`,
+      sheetName: 'Gifts',
+      columns: [
+        { header: 'Receipt No' },
+        { header: 'Guest Title' },
+        { header: 'Guest Name' },
+        { header: 'Affiliation / Side' },
+        { header: 'Amount (USD)', numberFormat: 'money' },
+        { header: 'Amount (KHR)', numberFormat: 'integer' },
+        { header: 'Payment Method' },
+        { header: 'Thanked Status' },
+        { header: 'Blessing Notes', width: 40 },
+        { header: 'Date & Time' }
+      ],
+      rows
+    });
   }
 
   private loadExchangeRate(): number {

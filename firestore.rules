@@ -120,6 +120,18 @@ rules_version = '2';
 //      - seating: list (optional, <= 150 items) - Banquet table seating arrangements
 //      - updatedAt: string or timestamp (optional) - Last updated timestamp
 //
+// 9. Collection: /gift_displays/{planId}
+//    Document ID: planId (string) - one live guest-screen document per event
+//    Fields:
+//      - planId: string (required, immutable, 1..128 chars) - Event plan ID (matches document ID)
+//      - screen: string (optional, in ['qr', 'welcome']) - What the guest screen shows
+//      - currency: string (optional, in ['USD', 'KHR', 'both']) - Which KHQR codes to show
+//      - autoThanks: bool (optional) - Show a thank-you when a gift is recorded
+//      - showAmount: bool (optional) - Include the amount in the thank-you
+//      - thanks: map (optional, keys: ['key', 'id', 'guestTitle', 'guestName', 'amountText', 'at'])
+//      - displaySeenAt: string (optional, <= 64 chars) - Guest screen heartbeat
+//      - updatedAt: string (optional, <= 64 chars) - Last modification timestamp
+//
 // 8. Collection: /users/{userId}
 //    Document ID: userId (string)
 //    Fields:
@@ -384,6 +396,37 @@ service cloud.firestore {
         isValidOptionalTimeOrString('timestamp', 64);
     }
 
+    // 9. /gift_displays/{planId} Validator (live guest screen for the Gifts Ledger)
+    function isValidGiftDisplay(planId) {
+      let data = request.resource.data;
+      return hasOnlyAllowedFields([
+          'planId', 'screen', 'currency', 'autoThanks', 'showAmount',
+          'thanks', 'displaySeenAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields(['planId']) &&
+        data.planId == planId &&
+        validStringLength('planId', 1, 128) &&
+        (!('screen' in data) || data.screen in ['qr', 'welcome']) &&
+        (!('currency' in data) || data.currency in ['USD', 'KHR', 'both']) &&
+        isValidOptionalBool('autoThanks') &&
+        isValidOptionalBool('showAmount') &&
+        isValidOptionalString('displaySeenAt', 0, 64) &&
+        isValidOptionalString('updatedAt', 0, 64) &&
+        (!('thanks' in data) || isValidGiftDisplayThanks(data.thanks));
+    }
+
+    function isValidGiftDisplayThanks(t) {
+      return t is map &&
+        t.keys().hasOnly(['key', 'id', 'guestTitle', 'guestName', 'amountText', 'at']) &&
+        t.keys().hasAll(['key', 'guestName']) &&
+        t.key is string && t.key.size() <= 64 &&
+        t.guestName is string && t.guestName.size() <= 200 &&
+        (!('id' in t) || (t.id is string && t.id.size() <= 128)) &&
+        (!('guestTitle' in t) || (t.guestTitle is string && t.guestTitle.size() <= 100)) &&
+        (!('amountText' in t) || (t.amountText is string && t.amountText.size() <= 100)) &&
+        (!('at' in t) || (t.at is string && t.at.size() <= 64));
+    }
+
     // 5a. /budget_items/{itemId} Validator
     function isValidBudgetItem(data) {
       let allowedFields = [
@@ -554,6 +597,14 @@ service cloud.firestore {
         isValidUser(request.resource.data) &&
         areImmutableFieldsUnchanged(['id', 'createdAt']);
       allow delete: if isOwner(userId);
+    }
+
+    // 8. Live Gift Display (second screen): the ledger writes settings and thank-yous,
+    //    the guest screen writes its heartbeat. Both sides sign in (anonymously at least).
+    match /gift_displays/{planId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && isValidGiftDisplay(planId);
+      allow delete: if isAuthenticated();
     }
 
     // Default Deny: Explicitly reject access to any other collection or document

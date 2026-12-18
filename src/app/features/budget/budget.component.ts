@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { BudgetService } from '../../core/services/budget.service';
 import { TranslationService, TranslatePipe } from '../../core/services/translation.service';
 import { BudgetCategory, BudgetItem, PaymentStatus } from '../../core/models/budget.model';
+import { SearchableSelectDirective } from '../../core/directives/searchable-select.directive';
 
 interface DonutSegment {
   cat: BudgetCategory;
@@ -24,7 +25,7 @@ interface VendorGroup {
 @Component({
   selector: 'app-budget',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [CommonModule, FormsModule, TranslatePipe, SearchableSelectDirective],
   template: `
     <div class="budget-page">
       <!-- Toast Alert Feedback -->
@@ -66,8 +67,8 @@ interface VendorGroup {
             </button>
 
             <!-- Export & Print -->
-            <button class="btn btn-secondary" (click)="exportCSV()">
-              <i class="fa-solid fa-file-csv"></i>
+            <button class="btn btn-secondary" (click)="exportExcel()">
+              <i class="fa-solid fa-file-excel"></i>
               <span>{{ 'common.export_csv' | translate }}</span>
             </button>
             <button class="btn btn-secondary" (click)="printReport()">
@@ -2804,9 +2805,10 @@ export class BudgetComponent {
     this.budgetService.toggleCurrency();
   }
 
-  exportCSV(): void {
-    this.budgetService.exportCSV();
-    this.showToast(this.translationService.isEnglish() ? 'CSV report exported successfully' : 'បានទាញយកឯកសារ CSV ដោយជោគជ័យ');
+  exportExcel(): void {
+    this.budgetService.exportExcel()
+      .then(() => this.showToast(this.translationService.isEnglish() ? 'Excel report exported successfully' : 'បានទាញយកឯកសារ Excel ដោយជោគជ័យ'))
+      .catch(err => console.error('Excel export failed', err));
   }
 
   printReport(): void {

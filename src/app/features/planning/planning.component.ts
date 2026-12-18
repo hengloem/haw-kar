@@ -6,11 +6,12 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
 import { GasApiService } from '../../core/services/gas-api.service';
 import { ChecklistItem, ChecklistPhase, TableSeating, TimelineEvent, VendorContact } from '../../core/models/planning.model';
 import { Guest } from '../../core/models/guest.model';
+import { SearchableSelectDirective } from '../../core/directives/searchable-select.directive';
 
 @Component({
   selector: 'app-planning',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [CommonModule, FormsModule, TranslatePipe, SearchableSelectDirective],
   template: `
     <div class="planning-page">
       <!-- Toast Alert Notification -->

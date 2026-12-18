@@ -50,48 +50,50 @@ export class TemplateService {
         'ទម្រង់ទូរស័ព្ទ (500px Phone View)',
         'ឈ្មោះគូស្នេហ៍អក្សរមូលមាស Dynamic',
         'សាលរូបភាពអនុស្សាវរីយ៍ (Photo Gallery)',
-        'កាតកញ្ចក់ស៊ុមមាសប្រណីត & KHQR'
+        'កាតកញ្ចក់ស៊ុមមាសប្រណីត & KHQR',
+        'អក្សរមាសភ្លឺចាំងមានចលនា & ផ្កាភ្លើងមាស',
+        'កាតធនាគារ ចុចចម្លងលេខគណនីបាន'
       ]
     },
     {
       id: 'angkor-celestial',
-      nameKm: 'គំរូមាសអង្គរប្រពៃណី (Angkor Classic Gold)',
-      nameEn: 'Angkor Classic Gold',
+      nameKm: 'គំរូមាសអង្គររាត្រី (Angkor Night Gold)',
+      nameEn: 'Angkor Night Gold',
       tier: 'free',
       priceUSD: 0,
       previewImg: 'assets/images/hl-engaged-cover.png',
-      descriptionKm: 'រចនាបថស្រដៀងគំរូដើម ជាមួយពណ៌មាសឆ្អិនឆ្អៅ និងអក្សរមូលខ្មែរបុរាណ សម្រាប់ទូរស័ព្ទដៃ (500px)',
-      descriptionEn: 'Classic Khmer golden kbach styling closely matching the legacy phone layout with warm amber gold tones',
+      descriptionKm: 'រចនាបថប្រាសាទអង្គរពេលរាត្រី (500px)៖ ផ្ទៃខៀវចាស់ ផ្កាយភ្លឺព្រិចៗ កាតថ្មស៊ុមមាសពីរជាន់ និងអក្សរមូលមាសបុរាណ',
+      descriptionEn: 'Angkor-at-night look (500px phone view): deep midnight-navy tint, twinkling stars, stone cards with double gold rules, and antique gold Muol lettering',
       themeClass: 'theme-angkor-celestial',
       palette: {
-        primary: '#eab308',
-        secondary: '#1e293b',
-        background: '#ffffff',
-        cardBg: 'rgba(255, 255, 255, 0.08)',
-        text: '#eab308',
-        accent: '#43652f'
+        primary: '#e9b949',
+        secondary: '#f1e4c3',
+        background: '#0b1428',
+        cardBg: 'rgba(11, 20, 40, 0.72)',
+        text: '#f1e4c3',
+        accent: '#c08a2b'
       },
-      features: ['ទម្រង់ទូរស័ព្ទ (500px Phone View)', 'ក្បាច់ខ្មែរមាសបុរាណ', 'រាប់ថយក្រោយជាលេខខ្មែរ', 'KHQR ដុល្លារ/រៀល']
+      features: ['ទម្រង់ទូរស័ព្ទ (500px Phone View)', 'ផ្ទៃខៀវរាត្រី & ផ្កាយភ្លឺ', 'កាតថ្មស៊ុមមាសពីរជាន់', 'KHQR ដុល្លារ/រៀល']
     },
     {
       id: 'floral-romance',
       nameKm: 'គំរូមាសផ្កាឈូកស្រាល (Warm Rose Gold)',
-      nameEn: 'Traditional Warm Rose Gold',
+      nameEn: 'Warm Rose Gold',
       tier: 'free',
       priceUSD: 0,
       previewImg: 'assets/images/qr-code-cover.png',
-      descriptionKm: 'រក្សាទម្រង់ដើមទាំងស្រុងលើទូរស័ព្ទដៃ (500px) ដោយបន្ថែមពណ៌មាសលាយផ្កាឈូកទន់ភ្លន់',
-      descriptionEn: 'Preserves the exact legacy phone-view layout with warm champagne gold accents',
+      descriptionKm: 'រចនាបថផ្កាឈូកទន់ភ្លន់ (500px)៖ ផ្ទៃពណ៌ផ្កាឈូកស្រាល ផ្កាធ្លាក់រសាត់ៗ កាតមូលទន់ និងអក្សរពណ៌មាសផ្កាឈូក',
+      descriptionEn: 'Soft blush & champagne look (500px phone view): rose-tinted background, drifting petals, rounded soft cards, and rose-gold lettering',
       themeClass: 'theme-floral-romance',
       palette: {
-        primary: '#f59e0b',
-        secondary: '#380710',
-        background: '#ffffff',
-        cardBg: 'rgba(255, 255, 255, 0.08)',
-        text: '#f59e0b',
-        accent: '#43652f'
+        primary: '#a4505f',
+        secondary: '#5a1f2b',
+        background: '#fff5f6',
+        cardBg: 'rgba(255, 250, 251, 0.55)',
+        text: '#5a1f2b',
+        accent: '#e8c39e'
       },
-      features: ['ទម្រង់ទូរស័ព្ទ (500px Phone View)', 'ស៊ុមក្បាច់ខ្មែរដើម', 'ចាក់ភ្លេង & វីដេអូបុរាណ', 'KHQR ដុល្លារ/រៀល']
+      features: ['ទម្រង់ទូរស័ព្ទ (500px Phone View)', 'ផ្ទៃពណ៌ផ្កាឈូក & ផ្ការសាត់', 'កាតមូលទន់ភ្លន់', 'KHQR ដុល្លារ/រៀល']
     }
   ];
 

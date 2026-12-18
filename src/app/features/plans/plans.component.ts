@@ -8,11 +8,12 @@ import { AuthService } from '../../core/services/auth.service';
 import { TemplateService } from '../../core/services/template.service';
 import { EventPlan, EventType } from '../../core/models/plan.model';
 import { TranslationService, TranslatePipe } from '../../core/services/translation.service';
+import { SearchableSelectDirective } from '../../core/directives/searchable-select.directive';
 
 @Component({
   selector: 'app-plans',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, TranslatePipe],
+  imports: [CommonModule, FormsModule, RouterModule, TranslatePipe, SearchableSelectDirective],
   template: `
     <div class="plans-page">
       <!-- 1. PAGE HEADER -->

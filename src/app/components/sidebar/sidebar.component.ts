@@ -14,9 +14,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       <!-- Brand & Event Identity -->
       <div class="sidebar-header">
         <a routerLink="/plans" class="brand-link" (click)="onNavClick()">
-          <div class="brand-rings">
-            <i class="fa-solid fa-ring"></i>
-          </div>
+          <img class="brand-logo" src="assets/images/logo-mark.png" alt="ហៅការ HawKar" width="40" height="40" />
           @if (!collapsed()) {
             <div class="brand-info">
               <span class="brand-couple">{{ activePlan().groomName }} &amp; {{ activePlan().brideName }}</span>
@@ -354,16 +352,11 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       flex: 1;
     }
 
-    .brand-rings {
-      width: 38px;
-      height: 38px;
+    .brand-logo {
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #f5b80f 0%, #b45309 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #380710;
-      font-size: var(--fs-md);
+      object-fit: contain;
       box-shadow: 0 0 12px rgba(245, 184, 15, 0.4);
       flex-shrink: 0;
     }
@@ -828,7 +821,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       .brand-link {
         justify-content: center;
       }
-      .brand-rings {
+      .brand-logo {
         margin: 0 auto;
       }
       .sidebar-nav-container {

@@ -7,11 +7,14 @@ import { QrGeneratorService, BatchProgress } from '../../core/services/qr-genera
 import { TranslationService, TranslatePipe } from '../../core/services/translation.service';
 import { PlanService } from '../../core/services/plan.service';
 import { Guest } from '../../core/models/guest.model';
+import { exportXlsx } from '../../core/utils/xlsx-export';
+import { readXlsxRows } from '../../core/utils/xlsx-import';
+import { SearchableSelectDirective } from '../../core/directives/searchable-select.directive';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, TranslatePipe],
+  imports: [CommonModule, FormsModule, RouterModule, TranslatePipe, SearchableSelectDirective],
   template: `
     <div class="dashboard-page">
       <!-- 1. Header & Event Information -->
@@ -36,8 +39,8 @@ import { Guest } from '../../core/models/guest.model';
           <button class="btn btn-secondary" (click)="openImportModal()">
             <i class="fa-solid fa-file-import"></i> {{ 'dash.btn_import_csv' | translate }}
           </button>
-          <button class="btn btn-outline" (click)="exportCSV()">
-            <i class="fa-solid fa-file-csv"></i> {{ 'dash.btn_export_csv' | translate }}
+          <button class="btn btn-outline" (click)="exportExcel()">
+            <i class="fa-solid fa-file-excel"></i> {{ 'dash.btn_export_csv' | translate }}
           </button>
           <button class="btn btn-outline" (click)="printGuestList()">
             <i class="fa-solid fa-print"></i> {{ 'dash.btn_print_list' | translate }}
@@ -808,13 +811,35 @@ import { Guest } from '../../core/models/guest.model';
               {{ 'dash.import_info' | translate }}
             </p>
 
-            <div class="file-drop-area">
-              <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+            <div
+              class="file-drop-area"
+              [class.is-dragging]="isImportDragging()"
+              (dragover)="onImportDragOver($event)"
+              (dragleave)="isImportDragging.set(false)"
+              (drop)="onImportDrop($event)"
+            >
+              <i class="fa-solid fa-file-excel drop-icon"></i>
               <label for="csvFileInput" class="btn btn-sm btn-outline">
-                <i class="fa-solid fa-folder-open"></i> ជ្រើសរើសឯកសារ CSV
+                <i class="fa-solid fa-folder-open"></i> {{ 'dash.import_choose_file' | translate }}
               </label>
-              <input type="file" id="csvFileInput" accept=".csv,text/csv,text/plain" (change)="onCsvFileSelected($event)" class="file-input-hidden" />
-              <small class="text-muted">គាំទ្រឯកសារ UTF-8 .csv</small>
+              <input
+                type="file"
+                id="csvFileInput"
+                accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.csv,text/csv,text/plain"
+                (change)="onCsvFileSelected($event)"
+                class="file-input-hidden"
+              />
+              @if (importFileStatus()) {
+                <small class="import-file-status" [class.is-error]="importFileStatus()!.error">
+                  <i class="fa-solid" [ngClass]="importFileStatus()!.error ? 'fa-circle-exclamation' : 'fa-circle-check'"></i>
+                  {{ importFileStatus()!.text }}
+                </small>
+              } @else {
+                <small class="text-muted">{{ 'dash.import_drop_hint' | translate }}</small>
+              }
+              <button type="button" class="btn-template-link" (click)="downloadImportTemplate()">
+                <i class="fa-solid fa-download"></i> {{ 'dash.import_template' | translate }}
+              </button>
             </div>
 
             <div class="form-group">
@@ -823,9 +848,9 @@ import { Guest } from '../../core/models/guest.model';
                 [(ngModel)]="importRawText"
                 rows="8"
                 class="import-textarea"
-                placeholder="ឯកឧត្តម, ជា សុផារ៉ា, groom, តុ VIP 1, 2
-កញ្ញា, សុខ គីមហុង, bride, តុ 02, 1
-លោក, ចាន់ សុផល, groom, តុ 03, 1"
+                placeholder="គោរមងារ	ឈ្មោះ	ភាគី	តុ	Pax
+ឯកឧត្តម	ជា សុផារ៉ា	groom	តុ VIP 1	2
+កញ្ញា	សុខ គីមហុង	bride	តុ 02	1"
               ></textarea>
             </div>
           </div>
@@ -1829,6 +1854,18 @@ import { Guest } from '../../core/models/guest.model';
       margin: 0;
     }
 
+    .import-file-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #15803d;
+      font-weight: 600;
+    }
+
+    .import-file-status.is-error {
+      color: #b91c1c;
+    }
+
     .file-drop-area {
       border: 2px dashed #cbd5e1;
       border-radius: 8px;
@@ -1841,16 +1878,52 @@ import { Guest } from '../../core/models/guest.model';
       gap: 8px;
     }
 
-    .drop-icon {
-      font-size: var(--fs-2xl);
-      color: #94a3b8;
+    .file-drop-area.is-dragging {
+      border-color: #16a34a;
+      background: #f0fdf4;
     }
 
+    .drop-icon {
+      font-size: var(--fs-2xl);
+      color: #16a34a;
+    }
+
+    /* Visually hidden but still reachable from the keyboard */
     .file-input-hidden {
-      display: none;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .file-drop-area:focus-within label {
+      outline: 2px solid #f5b80f;
+      outline-offset: 2px;
+    }
+
+    .btn-template-link {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      color: #15803d;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .btn-template-link:hover {
+      color: #166534;
     }
 
     .import-textarea {
+      /* Wide tab stops so tab-separated rows pasted from Excel line up in columns */
+      tab-size: 16;
       width: 100%;
       font-family: monospace;
       font-size: var(--fs-sm);
@@ -2183,8 +2256,10 @@ export class DashboardComponent implements OnInit {
   editIsInvited = 'no';
   editUrl = '';
 
-  // CSV Import State
+  // CSV / Excel Import State
   importRawText = '';
+  readonly importFileStatus = signal<{ text: string; error: boolean } | null>(null);
+  readonly isImportDragging = signal<boolean>(false);
 
   readonly titleSuggestions = ['ឯកឧត្តម', 'លោកជំទាវ', 'លោក', 'លោកស្រី', 'កញ្ញា', 'សម្លាញ់', 'លោកគ្រូ', 'អ្នកគ្រូ'];
 
@@ -2859,6 +2934,7 @@ ${plan.googleMapsUrl ? '📍 ផែនទី Google Map: ' + plan.googleMapsUrl 
   // --- CSV Import & Export ---
   openImportModal(): void {
     this.importRawText = '';
+    this.importFileStatus.set(null);
     this.isImportModalOpen.set(true);
   }
 
@@ -2866,15 +2942,87 @@ ${plan.googleMapsUrl ? '📍 ផែនទី Google Map: ' + plan.googleMapsUrl 
     this.isImportModalOpen.set(false);
   }
 
-  onCsvFileSelected(event: any): void {
-    const file = event.target.files?.[0];
-    if (!file) return;
+  async onCsvFileSelected(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    // Reset so picking the same file again still fires (change).
+    input.value = '';
+    if (file) await this.loadImportFile(file);
+  }
 
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      this.importRawText = (e.target?.result as string) || '';
+  onImportDragOver(event: DragEvent): void {
+    event.preventDefault();
+    if (event.dataTransfer) event.dataTransfer.dropEffect = 'copy';
+    this.isImportDragging.set(true);
+  }
+
+  async onImportDrop(event: DragEvent): Promise<void> {
+    event.preventDefault();
+    this.isImportDragging.set(false);
+    const file = event.dataTransfer?.files?.[0];
+    if (file) await this.loadImportFile(file);
+  }
+
+  /** Excel template with the columns the importer recognises, plus two example rows. */
+  downloadImportTemplate(): void {
+    exportXlsx({
+      filename: 'guest-import-template',
+      sheetName: 'Guests',
+      columns: [
+        { header: 'គោរមងារ (Title)', width: 18 },
+        { header: 'ឈ្មោះ (Name)', width: 28 },
+        { header: 'ទូរស័ព្ទ (Phone)', width: 18 },
+        { header: 'ភាគី (Side)', width: 16 },
+        { header: 'តុ (Table)', width: 14 },
+        { header: 'Pax', width: 8, numberFormat: 'integer' }
+      ],
+      rows: [
+        ['ឯកឧត្តម', 'ជា សុផារ៉ា', '012 345 678', 'groom', 'តុ VIP 1', 2],
+        ['កញ្ញា', 'សុខ គីមហុង', '', 'bride', 'តុ 02', 1]
+      ]
+    }).catch(err => console.error('Template download failed', err));
+  }
+
+  private async loadImportFile(file: File): Promise<void> {
+
+    const isXlsx = /\.xlsx$/i.test(file.name) || file.type === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+    if (/\.xls$/i.test(file.name)) {
+      this.importFileStatus.set({ text: 'ឯកសារ .xls ចាស់មិនគាំទ្រទេ — សូម Save As ជា .xlsx', error: true });
+      return;
+    }
+
+    try {
+      if (isXlsx) {
+        const rows = await readXlsxRows(await file.arrayBuffer());
+        // Tab-separated so names containing commas survive; the preview stays editable.
+        this.importRawText = rows
+          .map(r => r.map(cell => cell.replace(/[\t\r\n]+/g, ' ')).join('\t'))
+          .join('\n');
+        this.importFileStatus.set({ text: `${file.name} — ${rows.length} ជួរ`, error: false });
+      } else {
+        this.importRawText = await file.text();
+        this.importFileStatus.set({ text: file.name, error: false });
+      }
+    } catch (err) {
+      console.error('Import file read failed', err);
+      this.importFileStatus.set({ text: 'មិនអាចអានឯកសារនេះបានទេ', error: true });
+    }
+  }
+
+  /** Maps header cells (English or Khmer) to guest fields; null when the row is not a usable header. */
+  private detectImportHeader(cells: string[]): Record<'title' | 'name' | 'phone' | 'side' | 'table' | 'pax', number> | null {
+    const lower = cells.map(c => c.toLowerCase());
+    const find = (...keys: string[]) => lower.findIndex(c => keys.some(k => c.includes(k)));
+    const name = find('name', 'ឈ្មោះ');
+    if (name < 0) return null;
+    return {
+      title: find('title', 'គោរមងារ'),
+      name,
+      phone: find('phone', 'ទូរស័ព្ទ'),
+      side: find('side', 'ភាគី', 'affiliation'),
+      table: find('table', 'តុ'),
+      pax: find('pax', 'ចំនួន')
     };
-    reader.readAsText(file);
   }
 
   async processImport(): Promise<void> {
@@ -2883,24 +3031,39 @@ ${plan.googleMapsUrl ? '📍 ផែនទី Google Map: ' + plan.googleMapsUrl 
 
     let addedCount = 0;
     const currentMaxNum = this.guests().length;
+    // Excel/Sheets data is tab-separated; only fall back to comma/semicolon when there are no tabs.
+    const splitLine = (line: string) => (line.includes('\t') ? line.split('\t') : line.split(/[,;]/)).map(p => p.trim());
+    const header = this.detectImportHeader(splitLine(lines[0]));
 
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i];
-      // Skip header if detected
-      if (i === 0 && (line.toLowerCase().includes('name') || line.toLowerCase().includes('ឈ្មោះ'))) {
-        continue;
-      }
-
-      const parts = line.split(/[,;\t]/).map(p => p.trim());
-      if (parts.length === 0 || !parts[0]) continue;
+    for (let i = header ? 1 : 0; i < lines.length; i++) {
+      const parts = splitLine(lines[i]);
+      if (parts.length === 0 || parts.every(p => !p)) continue;
 
       let title = '';
       let name = '';
+      let phone = '';
       let side = 'groom';
       let table = '';
       let pax = 1;
+      const parseSide = (v: string) => {
+        const s = v.toLowerCase();
+        if (s.includes('bride') || v.includes('ស្រី') || v.includes('ក្រមុំ')) return 'bride';
+        if (s.includes('mutual') || v.includes('ទាំងសង')) return 'mutual';
+        return 'groom';
+      };
 
-      if (parts.length === 1) {
+      if (header) {
+        const at = (idx: number) => (idx >= 0 ? parts[idx] || '' : '');
+        title = at(header.title);
+        name = at(header.name);
+        phone = at(header.phone);
+        if (at(header.side)) side = parseSide(at(header.side));
+        table = at(header.table);
+        pax = parseInt(at(header.pax), 10) || 1;
+        if (!name) continue;
+      } else if (!parts[0]) {
+        continue;
+      } else if (parts.length === 1) {
         name = parts[0];
       } else if (parts.length === 2) {
         title = parts[0];
@@ -2908,7 +3071,7 @@ ${plan.googleMapsUrl ? '📍 ផែនទី Google Map: ' + plan.googleMapsUrl 
       } else if (parts.length >= 3) {
         title = parts[0];
         name = parts[1];
-        side = parts[2].toLowerCase().includes('bride') || parts[2].includes('ស្រី') ? 'bride' : 'groom';
+        side = parseSide(parts[2]);
         if (parts[3]) table = parts[3];
         if (parts[4]) pax = parseInt(parts[4], 10) || 1;
       }
@@ -2925,6 +3088,7 @@ ${plan.googleMapsUrl ? '📍 ផែនទី Google Map: ' + plan.googleMapsUrl 
         planId,
         title,
         name,
+        ...(phone ? { phone } : {}),
         side,
         tableId: table,
         pax,
@@ -2944,30 +3108,39 @@ ${plan.googleMapsUrl ? '📍 ផែនទី Google Map: ' + plan.googleMapsUrl 
     alert(this.translationService.t('dash.import_success') + ` (${addedCount} ${this.translationService.t('edash.kpi_guests_unit')})`);
   }
 
-  exportCSV(): void {
-    const headers = ['ID', 'Title', 'Name', 'Phone', 'Side', 'Table', 'Pax', 'RSVP', 'Invitation Sent', 'QR Generated', 'URL'];
+  exportExcel(): void {
     const rows = this.guests().map(g => [
-      `"${g.gid}"`,
-      `"${g.title || ''}"`,
-      `"${g.name || ''}"`,
-      `"${g.phone || ''}"`,
-      `"${g.side || 'groom'}"`,
-      `"${g.tableId || ''}"`,
-      `"${g.pax || 1}"`,
-      `"${g.rsvp || 'pending'}"`,
-      `"${g.is_invited === 'yes' ? 'Sent' : 'Not Sent'}"`,
-      `"${g.qr_generated === 'yes' || g.generated ? 'Yes' : 'No'}"`,
-      `"${this.getGuestInvitationUrl(g)}"`
+      g.gid,
+      g.title || '',
+      g.name || '',
+      g.phone || '',
+      g.side || 'groom',
+      g.tableId || '',
+      Number(g.pax) || 1,
+      g.rsvp || 'pending',
+      g.is_invited === 'yes' ? 'Sent' : 'Not Sent',
+      g.qr_generated === 'yes' || g.generated ? 'Yes' : 'No',
+      this.getGuestInvitationUrl(g)
     ]);
 
-    const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\r\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `guests_${this.activePlan().id}_${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+    exportXlsx({
+      filename: `guests_${this.activePlan().id}_${new Date().toISOString().slice(0, 10)}`,
+      sheetName: 'Guests',
+      columns: [
+        { header: 'ID' },
+        { header: 'Title' },
+        { header: 'Name' },
+        { header: 'Phone' },
+        { header: 'Side' },
+        { header: 'Table' },
+        { header: 'Pax', numberFormat: 'integer' },
+        { header: 'RSVP' },
+        { header: 'Invitation Sent' },
+        { header: 'QR Generated' },
+        { header: 'URL', width: 50 }
+      ],
+      rows
+    }).catch(err => console.error('Excel export failed', err));
   }
 
   printGuestList(): void {
