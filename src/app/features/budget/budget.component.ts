@@ -1068,10 +1068,10 @@ interface VendorGroup {
       gap: 10px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
       border: 1px solid rgba(245, 184, 15, 0.5);
-      font-size: 0.92rem;
+      font-size: var(--fs-sm);
       animation: toastSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .toast-banner i { color: #22c55e; font-size: 1.1rem; }
+    .toast-banner i { color: #22c55e; font-size: var(--fs-md); }
     @keyframes toastSlideIn {
       from { transform: translateY(-20px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
@@ -1100,13 +1100,13 @@ interface VendorGroup {
       background: rgba(245, 184, 15, 0.15);
       color: #92400e;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       font-weight: 600;
       margin-bottom: 6px;
     }
 
     .header-title-box h1 {
-      font-size: 1.75rem;
+      font-size: var(--fs-2xl);
       color: #380710;
       line-height: 1.25;
       margin: 0;
@@ -1114,7 +1114,7 @@ interface VendorGroup {
 
     .subtitle {
       color: #64748b;
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       margin-top: 4px;
     }
 
@@ -1139,7 +1139,7 @@ interface VendorGroup {
       border: none;
       border-radius: 0;
       padding: 8px 12px;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
     }
 
     .currency-group .rate-btn {
@@ -1194,7 +1194,7 @@ interface VendorGroup {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
+      font-size: var(--fs-lg);
       flex-shrink: 0;
     }
 
@@ -1214,13 +1214,13 @@ interface VendorGroup {
     }
 
     .stat-label {
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       font-weight: 500;
     }
 
     .stat-value {
-      font-size: 1.3rem;
+      font-size: var(--fs-lg);
       font-weight: 700;
       color: #0f172a;
       line-height: 1.25;
@@ -1236,19 +1236,19 @@ interface VendorGroup {
     }
 
     .stat-sub {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       color: #94a3b8;
     }
 
     .stat-link-btn {
       color: #94a3b8;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       transition: color 0.15s ease;
     }
     .stat-link-btn:hover { color: #d97706; }
 
     .rate-pill {
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       padding: 2px 8px;
       border-radius: 999px;
       font-weight: 600;
@@ -1275,7 +1275,7 @@ interface VendorGroup {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       font-weight: 600;
       margin-bottom: 10px;
     }
@@ -1324,7 +1324,7 @@ interface VendorGroup {
     }
 
     .card-header-line h3 {
-      font-size: 1.05rem;
+      font-size: var(--fs-base);
       color: #1e293b;
       display: flex;
       align-items: center;
@@ -1333,7 +1333,7 @@ interface VendorGroup {
     }
 
     .sub-badge {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       background: #f1f5f9;
       color: #64748b;
       padding: 3px 8px;
@@ -1392,13 +1392,13 @@ interface VendorGroup {
       padding: 8px;
     }
 
-    .donut-center-sub { font-size: 0.7rem; color: #94a3b8; }
-    .donut-center-val { font-size: 1rem; color: #0f172a; font-weight: 700; line-height: 1.2; }
-    .donut-center-foot { font-size: 0.68rem; color: #64748b; }
+    .donut-center-sub { font-size: var(--fs-xs); color: #94a3b8; }
+    .donut-center-val { font-size: var(--fs-base); color: #0f172a; font-weight: 700; line-height: 1.2; }
+    .donut-center-foot { font-size: var(--fs-xs); color: #64748b; }
 
-    .donut-active-cat { font-size: 1.1rem; }
-    .donut-active-amount { font-size: 0.95rem; font-weight: 700; color: #0f172a; }
-    .donut-active-label { font-size: 0.7rem; color: #64748b; max-width: 100px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .donut-active-cat { font-size: var(--fs-md); }
+    .donut-active-amount { font-size: var(--fs-base); font-weight: 700; color: #0f172a; }
+    .donut-active-label { font-size: var(--fs-xs); color: #64748b; max-width: 100px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .donut-legend {
       flex: 1;
@@ -1416,7 +1416,7 @@ interface VendorGroup {
       gap: 8px;
       padding: 6px 8px;
       border-radius: 6px;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       cursor: pointer;
       transition: background 0.15s ease;
     }
@@ -1446,7 +1446,7 @@ interface VendorGroup {
 
     .legend-values {
       color: #64748b;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
     }
 
     .legend-pct {
@@ -1479,7 +1479,7 @@ interface VendorGroup {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       margin-bottom: 4px;
     }
 
@@ -1489,14 +1489,14 @@ interface VendorGroup {
       gap: 8px;
     }
 
-    .cat-bar-icon { font-size: 0.9rem; }
+    .cat-bar-icon { font-size: var(--fs-sm); }
     .cat-bar-name { font-weight: 600; color: #1e293b; }
 
     .cat-bar-figures {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
     }
 
     .cat-bar-spent { font-weight: 700; color: #0f172a; }
@@ -1504,7 +1504,7 @@ interface VendorGroup {
     .cat-bar-alloc { color: #64748b; }
 
     .variance-badge {
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       padding: 1px 6px;
       border-radius: 4px;
       font-weight: 600;
@@ -1558,7 +1558,7 @@ interface VendorGroup {
       gap: 8px;
       padding: 8px 16px;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: #64748b;
       background: #f8fafc;
@@ -1581,7 +1581,7 @@ interface VendorGroup {
     .tab-badge-alert {
       background: #ef4444;
       color: #ffffff;
-      font-size: 0.7rem;
+      font-size: var(--fs-xs);
       padding: 1px 6px;
       border-radius: 999px;
       font-weight: 700;
@@ -1594,7 +1594,7 @@ interface VendorGroup {
     }
 
     .stat-chip {
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       background: #f1f5f9;
       padding: 6px 12px;
@@ -1631,13 +1631,13 @@ interface VendorGroup {
       background: transparent;
       outline: none;
       width: 100%;
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
       color: #1e293b;
     }
 
     .clear-search {
       color: #94a3b8;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
     }
     .clear-search:hover { color: #475569; }
 
@@ -1649,7 +1649,7 @@ interface VendorGroup {
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       padding: 8px 10px;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
     }
 
     .select-box label { color: #64748b; }
@@ -1658,7 +1658,7 @@ interface VendorGroup {
       border: none;
       background: transparent;
       outline: none;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       color: #334155;
       cursor: pointer;
     }
@@ -1675,7 +1675,7 @@ interface VendorGroup {
       min-width: 650px;
       border-collapse: collapse;
       text-align: left;
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
     }
 
     .budget-table th {
@@ -1707,8 +1707,8 @@ interface VendorGroup {
       min-width: 180px;
     }
 
-    .item-km { color: #0f172a; font-size: 0.95rem; }
-    .item-note { color: #94a3b8; font-size: 0.78rem; }
+    .item-km { color: #0f172a; font-size: var(--fs-base); }
+    .item-note { color: #94a3b8; font-size: var(--fs-sm); }
 
     .category-pill {
       display: inline-flex;
@@ -1717,18 +1717,18 @@ interface VendorGroup {
       padding: 4px 10px;
       border: 1px solid;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       background: #ffffff;
       white-space: nowrap;
     }
 
-    .vendor-cell { color: #475569; font-size: 0.88rem; }
+    .vendor-cell { color: #475569; font-size: var(--fs-sm); }
 
     .date-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       padding: 3px 8px;
       border-radius: 6px;
       white-space: nowrap;
@@ -1750,7 +1750,7 @@ interface VendorGroup {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       transition: all 0.15s ease;
     }
 
@@ -1786,7 +1786,7 @@ interface VendorGroup {
     }
 
     .empty-state i {
-      font-size: 2.5rem;
+      font-size: var(--fs-3xl);
       margin-bottom: 12px;
       opacity: 0.6;
     }
@@ -1826,22 +1826,22 @@ interface VendorGroup {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem;
+      font-size: var(--fs-md);
     }
 
     .cat-group-title h4 {
       margin: 0;
-      font-size: 1rem;
+      font-size: var(--fs-base);
       color: #1e293b;
     }
 
     .cat-sub-stat {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       color: #94a3b8;
     }
 
     .cat-group-badge {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       padding: 3px 8px;
       border-radius: 999px;
       font-weight: 600;
@@ -1860,13 +1860,13 @@ interface VendorGroup {
 
     .cat-stat-box .label {
       display: block;
-      font-size: 0.68rem;
+      font-size: var(--fs-xs);
       color: #64748b;
       margin-bottom: 2px;
     }
 
     .cat-stat-box strong {
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
     }
 
     .cat-group-progress {
@@ -1898,7 +1898,7 @@ interface VendorGroup {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       padding: 4px 0;
     }
 
@@ -1908,7 +1908,7 @@ interface VendorGroup {
     }
 
     .item-name { color: #334155; font-weight: 500; }
-    .item-vendor-tag { font-size: 0.72rem; color: #94a3b8; }
+    .item-vendor-tag { font-size: var(--fs-xs); color: #94a3b8; }
 
     .cat-item-actions {
       display: flex;
@@ -1917,7 +1917,7 @@ interface VendorGroup {
     }
 
     .btn-micro-pay {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       padding: 2px 8px;
       background: #dcfce7;
       color: #15803d;
@@ -1943,7 +1943,7 @@ interface VendorGroup {
     .timeline-stat {
       padding: 10px 16px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       display: flex;
       align-items: center;
@@ -1955,7 +1955,7 @@ interface VendorGroup {
     .timeline-stat.normal { background: #f1f5f9; color: #475569; }
 
     .timeline-section-title {
-      font-size: 1rem;
+      font-size: var(--fs-base);
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -1989,11 +1989,11 @@ interface VendorGroup {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
     }
 
     .category-pill-sm {
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       background: #f1f5f9;
       color: #64748b;
       padding: 2px 8px;
@@ -2002,12 +2002,12 @@ interface VendorGroup {
 
     .tc-title {
       margin: 0;
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       color: #0f172a;
     }
 
     .tc-vendor {
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       color: #64748b;
     }
 
@@ -2025,8 +2025,8 @@ interface VendorGroup {
       flex-direction: column;
     }
 
-    .tc-due { font-size: 1.1rem; }
-    .tc-sub { font-size: 0.7rem; color: #94a3b8; }
+    .tc-due { font-size: var(--fs-md); }
+    .tc-sub { font-size: var(--fs-xs); color: #94a3b8; }
 
     /* Vendor Ledger View */
     .vendor-ledger-grid {
@@ -2065,19 +2065,19 @@ interface VendorGroup {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
+      font-size: var(--fs-md);
     }
 
     .vendor-info-box h4 {
       margin: 0;
-      font-size: 1rem;
+      font-size: var(--fs-base);
       color: #1e293b;
     }
 
-    .vendor-items-count { font-size: 0.75rem; color: #94a3b8; }
+    .vendor-items-count { font-size: var(--fs-xs); color: #94a3b8; }
 
     .vendor-due-pill {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       padding: 3px 10px;
       border-radius: 999px;
       font-weight: 600;
@@ -2096,12 +2096,12 @@ interface VendorGroup {
 
     .vm-box .vm-lbl {
       display: block;
-      font-size: 0.68rem;
+      font-size: var(--fs-xs);
       color: #64748b;
       margin-bottom: 2px;
     }
 
-    .vm-box strong { font-size: 0.88rem; }
+    .vm-box strong { font-size: var(--fs-sm); }
 
     .vendor-items-table {
       display: flex;
@@ -2115,7 +2115,7 @@ interface VendorGroup {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       padding: 4px 0;
     }
 
@@ -2162,14 +2162,14 @@ interface VendorGroup {
 
     .modal-header h3 {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: var(--fs-md);
       display: flex;
       align-items: center;
       gap: 8px;
       color: #1e293b;
     }
 
-    .close-btn { font-size: 1.2rem; color: #64748b; }
+    .close-btn { font-size: var(--fs-lg); color: #64748b; }
 
     .modal-body {
       padding: 20px;
@@ -2191,7 +2191,7 @@ interface VendorGroup {
     }
 
     .form-group label {
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: #334155;
     }
@@ -2200,7 +2200,7 @@ interface VendorGroup {
       padding: 9px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
       outline: none;
       width: 100%;
       max-width: 100%;
@@ -2238,8 +2238,8 @@ interface VendorGroup {
       border: 1px solid #e2e8f0;
     }
 
-    .payment-item-summary h4 { margin: 0 0 4px; font-size: 1rem; color: #0f172a; }
-    .vendor-tag { font-size: 0.78rem; color: #64748b; }
+    .payment-item-summary h4 { margin: 0 0 4px; font-size: var(--fs-base); color: #0f172a; }
+    .vendor-tag { font-size: var(--fs-sm); color: #64748b; }
 
     .pay-stats-box {
       margin-top: 8px;
@@ -2248,7 +2248,7 @@ interface VendorGroup {
       display: flex;
       flex-direction: column;
       gap: 4px;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
     }
 
     .ps-row { display: flex; justify-content: space-between; }
@@ -2268,7 +2268,7 @@ interface VendorGroup {
       padding: 12px 16px;
       background: #fafaf9;
       border-radius: 8px;
-      font-size: 1rem;
+      font-size: var(--fs-base);
       font-weight: 600;
       border: 1px solid rgba(245, 184, 15, 0.3);
     }
@@ -2299,8 +2299,8 @@ interface VendorGroup {
       gap: 8px;
     }
 
-    .alloc-icon { font-size: 1rem; }
-    .alloc-title { font-size: 0.85rem; font-weight: 600; color: #1e293b; }
+    .alloc-icon { font-size: var(--fs-base); }
+    .alloc-title { font-size: var(--fs-sm); font-weight: 600; color: #1e293b; }
 
     .alloc-input-field {
       position: relative;
@@ -2313,21 +2313,21 @@ interface VendorGroup {
       top: 50%;
       transform: translateY(-50%);
       color: #94a3b8;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       pointer-events: none;
     }
 
     .alloc-input-field input {
       width: 100%;
       padding: 6px 8px 6px 20px;
-      font-size: 0.88rem;
+      font-size: var(--fs-sm);
       border: 1px solid #cbd5e1;
       border-radius: 6px;
       text-align: right;
     }
 
     /* Exchange Rate presets */
-    .rate-hint { font-size: 0.85rem; color: #64748b; margin-bottom: 4px; }
+    .rate-hint { font-size: var(--fs-sm); color: #64748b; margin-bottom: 4px; }
     .rate-presets {
       display: flex;
       gap: 8px;
@@ -2338,7 +2338,7 @@ interface VendorGroup {
       background: #f1f5f9;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       color: #475569;
     }
     .preset-btn:hover { background: #e2e8f0; }
@@ -2391,7 +2391,7 @@ interface VendorGroup {
       .header-actions .btn {
         flex: 1 1 calc(50% - 8px);
         justify-content: center;
-        font-size: 0.82rem;
+        font-size: var(--fs-sm);
       }
       .header-actions .btn-primary {
         flex: 1 1 100%;

@@ -1114,7 +1114,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
     }
 
     .header-title-row h1 {
-      font-size: 1.6rem;
+      font-size: var(--fs-xl);
       font-weight: 800;
       color: #380710;
       margin: 0;
@@ -1125,7 +1125,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
     }
 
     .event-type-chip {
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       padding: 4px 12px;
       border-radius: 999px;
@@ -1138,7 +1138,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
     }
 
     .subtitle {
-      font-size: 0.92rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       margin: 0;
     }
@@ -1170,7 +1170,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
     }
 
     .progress-text {
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       color: #334155;
       display: flex;
@@ -1191,7 +1191,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       border: 1px solid #86efac;
       padding: 7px 14px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       animation: fadeIn 0.3s ease;
       display: flex;
@@ -1205,7 +1205,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       border: 1px solid #fde68a;
       padding: 7px 12px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       display: flex;
       align-items: center;
@@ -1224,7 +1224,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       background: none;
       border: none;
       padding: 12px 20px;
-      font-size: 0.98rem;
+      font-size: var(--fs-base);
       font-weight: 700;
       color: #64748b;
       cursor: pointer;
@@ -1259,7 +1259,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       color: #475569;
       padding: 2px 7px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
     }
 
@@ -1330,7 +1330,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       border: none;
       padding: 6px 12px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: #64748b;
       cursor: pointer;
@@ -1371,7 +1371,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
     }
 
     .section-title h3 {
-      font-size: 1.15rem;
+      font-size: var(--fs-md);
       font-weight: 700;
       color: #380710;
       margin: 0;
@@ -1411,13 +1411,13 @@ import { InvitationComponent } from '../invitation/invitation.component';
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       transition: all 0.2s ease;
     }
 
     .type-choice-btn i {
-      font-size: 1.25rem;
+      font-size: var(--fs-lg);
       color: #94a3b8;
       transition: color 0.2s ease;
     }
@@ -1455,7 +1455,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
     }
 
     .form-group label {
-      font-size: 0.84rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       color: #334155;
     }
@@ -1471,7 +1471,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       border: 1px solid #cbd5e1;
       background: #ffffff;
       color: #1e293b;
-      font-size: 0.92rem;
+      font-size: var(--fs-sm);
       font-family: inherit;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
@@ -1488,7 +1488,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       background: none;
       border: none;
       color: #b45309;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -1503,7 +1503,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
     }
 
     .test-map-link {
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       color: #0284c7;
       text-decoration: none;
       font-weight: 600;
@@ -1546,7 +1546,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       z-index: 2;
       background: #ffffff;
       padding: 0 12px;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       color: #94a3b8;
       text-transform: uppercase;
@@ -1596,7 +1596,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.65rem;
+      font-size: var(--fs-xs);
       color: #64748b;
       cursor: pointer;
     }
@@ -1608,7 +1608,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
 
     .agenda-icon-select select {
       padding: 6px 8px;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       border-radius: 6px;
       border: 1px solid #cbd5e1;
       background: #ffffff;
@@ -1617,7 +1617,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
     .agenda-time-input input {
       width: 105px;
       padding: 6px 8px;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       border-radius: 6px;
       border: 1px solid #cbd5e1;
     }
@@ -1649,7 +1649,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
 
     .agenda-text-inputs input {
       padding: 5px 8px;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       border-radius: 6px;
       border: 1px solid #cbd5e1;
     }
@@ -1658,7 +1658,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       background: none;
       border: none;
       color: #ef4444;
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       cursor: pointer;
       padding: 6px;
       border-radius: 6px;
@@ -1698,7 +1698,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
     }
 
     .colors-title {
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       color: #380710;
       display: flex;
@@ -1745,7 +1745,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
     .color-picker-input input[type="text"] {
       flex: 1;
       padding: 8px 10px;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       font-family: monospace;
     }
 
@@ -1753,7 +1753,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       background: rgba(245, 184, 15, 0.12);
       border: 1px solid rgba(245, 184, 15, 0.4);
       color: #b45309;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 6px;
@@ -1829,7 +1829,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       border: none;
       padding: 6px 12px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       color: #64748b;
       cursor: pointer;
@@ -1862,7 +1862,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       border: none;
       background: #ffffff;
       color: #380710;
-      font-size: 0.7rem;
+      font-size: var(--fs-xs);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1882,7 +1882,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
     }
 
     .height-readout {
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
       color: #475569;
       padding: 0 4px;
@@ -1908,7 +1908,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       border-radius: 8px;
       background: #380710;
       color: #f5b80f;
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -1923,7 +1923,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       padding: 6px 10px;
       border-radius: 8px;
       border: 1px solid #e2e8f0;
-      font-size: 0.76rem;
+      font-size: var(--fs-xs);
     }
 
     .sim-label {
@@ -1940,7 +1940,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       border: 1px solid #cbd5e1;
       border-radius: 6px;
       padding: 4px 8px;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       background: #ffffff;
       color: #1e293b;
       outline: none;
@@ -1974,7 +1974,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       justify-content: space-between;
       align-items: center;
       color: #cbd5e1;
-      font-size: 0.7rem;
+      font-size: var(--fs-xs);
       font-weight: 600;
       user-select: none;
       position: relative;
@@ -2032,7 +2032,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       display: flex;
       align-items: center;
       gap: 5px;
-      font-size: 0.65rem;
+      font-size: var(--fs-xs);
     }
 
     /* Phone Screen Viewport Canvas (Full Real Invitation Embedded) */
@@ -2645,7 +2645,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       right: 4px;
       background: rgba(16, 185, 129, 0.9);
       color: #ffffff;
-      font-size: 0.65rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
       text-align: center;
       padding: 2px;
@@ -2666,7 +2666,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
     }
 
     .tier-pill {
-      font-size: 0.7rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
@@ -2675,26 +2675,26 @@ import { InvitationComponent } from '../invitation/invitation.component';
     .tier-pill.premium { background: #fef3c7; color: #b45309; }
 
     .spotlight-label {
-      font-size: 0.76rem;
+      font-size: var(--fs-xs);
       font-weight: 600;
       color: #94a3b8;
     }
 
     .spotlight-title {
-      font-size: 1.25rem;
+      font-size: var(--fs-lg);
       color: #380710;
       margin: 0;
       font-family: var(--font-muol);
     }
 
     .spotlight-subtitle {
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       margin: 0;
     }
 
     .spotlight-desc {
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       color: #475569;
       margin: 0;
     }
@@ -2704,7 +2704,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       align-items: center;
       gap: 8px;
       margin-top: 4px;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
     }
 
     .palette-swatches {
@@ -2748,7 +2748,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       border: 1px solid #cbd5e1;
       padding: 7px 14px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: #475569;
       cursor: pointer;
@@ -2773,7 +2773,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       padding: 8px 32px 8px 34px;
       border-radius: 8px;
       border: 1px solid #cbd5e1;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       outline: none;
     }
     .search-box input:focus { border-color: #f5b80f; }
@@ -2784,7 +2784,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       top: 50%;
       transform: translateY(-50%);
       color: #94a3b8;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
     }
 
     .clear-search-btn {
@@ -2848,7 +2848,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       left: 10px;
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
       z-index: 2;
     }
@@ -2865,7 +2865,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
     .sel-tag {
       background: #f5b80f;
       color: #380710;
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       font-weight: 800;
       padding: 3px 10px;
       border-radius: 999px;
@@ -2903,7 +2903,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
     }
 
     .tmpl-name {
-      font-size: 1.05rem;
+      font-size: var(--fs-base);
       font-weight: 700;
       color: #380710;
       margin: 0;
@@ -2911,13 +2911,13 @@ import { InvitationComponent } from '../invitation/invitation.component';
     }
 
     .tmpl-en {
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       margin: 0;
     }
 
     .tmpl-desc {
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       color: #475569;
       line-height: 1.4;
       margin: 0;
@@ -2927,7 +2927,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       color: #64748b;
     }
 
@@ -2951,7 +2951,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
     }
 
     .feat-pill {
-      font-size: 0.7rem;
+      font-size: var(--fs-xs);
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       padding: 2px 7px;
@@ -2969,7 +2969,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
     .tmpl-actions .btn {
       flex: 1;
       justify-content: center;
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
     }
 
     /* Modals */
@@ -3006,7 +3006,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       border-bottom: 1px solid #e2e8f0;
     }
     .modal-header h3 {
-      font-size: 1rem;
+      font-size: var(--fs-base);
       color: #380710;
       margin: 0;
       display: flex;
@@ -3024,7 +3024,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
     .close-btn {
       background: none;
       border: none;
-      font-size: 1.1rem;
+      font-size: var(--fs-md);
       color: #94a3b8;
       cursor: pointer;
     }
@@ -3096,14 +3096,14 @@ import { InvitationComponent } from '../invitation/invitation.component';
     }
 
     .p-title {
-      font-size: 1.2rem;
+      font-size: var(--fs-lg);
       color: #380710;
       margin: 0;
       font-family: var(--font-muol);
     }
 
     .p-desc {
-      font-size: 0.88rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       margin: 0;
     }
@@ -3116,11 +3116,11 @@ import { InvitationComponent } from '../invitation/invitation.component';
       justify-content: center;
       align-items: center;
       gap: 10px;
-      font-size: 1rem;
+      font-size: var(--fs-base);
     }
 
     .p-price {
-      font-size: 1.5rem;
+      font-size: var(--fs-xl);
       color: #b45309;
     }
 
@@ -3129,7 +3129,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       background: #f8fafc;
       padding: 12px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
     }
     .p-features ul {
       margin-top: 6px;
@@ -3163,7 +3163,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
     .btn {
       padding: 8px 16px;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -3174,7 +3174,7 @@ import { InvitationComponent } from '../invitation/invitation.component';
       transition: all 0.2s ease;
     }
 
-    .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+    .btn-sm { padding: 6px 12px; font-size: var(--fs-sm); }
 
     .btn-primary {
       background: #380710;

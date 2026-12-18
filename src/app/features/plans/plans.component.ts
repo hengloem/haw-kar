@@ -968,7 +968,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .header-left h1 {
-      font-size: 1.65rem;
+      font-size: var(--fs-xl);
       color: #380710;
       display: flex;
       align-items: center;
@@ -983,13 +983,13 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       border: 1px solid rgba(245, 184, 15, 0.4);
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
     }
 
     .subtitle {
       color: #64748b;
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       margin-top: 4px;
     }
 
@@ -1005,7 +1005,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       border: 1.5px solid #e2e8f0;
       padding: 8px 16px;
       border-radius: var(--radius-full);
-      font-size: 0.88rem;
+      font-size: var(--fs-sm);
       color: #334155;
       display: flex;
       align-items: center;
@@ -1050,7 +1050,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
+      font-size: var(--fs-lg);
       flex-shrink: 0;
     }
 
@@ -1067,7 +1067,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .kpi-label {
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       font-weight: 600;
       text-transform: uppercase;
@@ -1081,13 +1081,13 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .kpi-number {
-      font-size: 1.4rem;
+      font-size: var(--fs-xl);
       color: #0f172a;
       line-height: 1.2;
     }
 
     .kpi-sub-text {
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       font-weight: 500;
     }
@@ -1116,7 +1116,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       background: #f5b80f;
       color: #380710;
       font-weight: 800;
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       padding: 2px 7px;
     }
 
@@ -1124,12 +1124,12 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       background: #e2e8f0;
       color: #475569;
       font-weight: 600;
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       padding: 2px 7px;
     }
 
     .kpi-plan-name {
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       color: #0f172a;
       white-space: nowrap;
       overflow: hidden;
@@ -1138,7 +1138,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .kpi-active-couple {
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       color: #b45309;
       display: flex;
       align-items: center;
@@ -1157,7 +1157,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       transition: all 0.2s ease;
       flex-shrink: 0;
     }
@@ -1167,7 +1167,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .kpi-mini-note {
-      font-size: 0.76rem;
+      font-size: var(--fs-xs);
       color: #64748b;
       margin-top: 2px;
     }
@@ -1194,7 +1194,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       padding: 9px 36px 9px 36px;
       border: 1.5px solid #cbd5e1;
       border-radius: var(--radius-sm);
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
       background: #ffffff;
       outline: none;
       transition: all 0.2s ease;
@@ -1211,7 +1211,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       top: 50%;
       transform: translateY(-50%);
       color: #94a3b8;
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
     }
 
     .clear-search-btn {
@@ -1220,7 +1220,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       top: 50%;
       transform: translateY(-50%);
       color: #94a3b8;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       padding: 4px;
     }
 
@@ -1241,7 +1241,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       background: #f1f5f9;
       border: 1px solid #e2e8f0;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: #475569;
       transition: all 0.2s ease;
@@ -1259,7 +1259,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .chip-count {
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       background: rgba(0, 0, 0, 0.08);
       padding: 1px 6px;
       border-radius: 999px;
@@ -1282,7 +1282,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
 
     .segment-btn {
       padding: 5px 10px;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: #64748b;
       border-radius: 6px;
@@ -1307,13 +1307,13 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
 
     .sort-label {
       color: #64748b;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
     }
 
     .sort-select {
       border: none;
       background: transparent;
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: #334155;
       outline: none;
@@ -1331,7 +1331,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       padding: 7px 11px;
       background: #ffffff;
       color: #64748b;
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
       transition: all 0.2s ease;
     }
 
@@ -1404,7 +1404,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       gap: 6px;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
     }
     .event-type-badge.engagement { background: #fef3c7; color: #b45309; }
@@ -1413,7 +1413,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     .event-type-badge.ceremony { background: #dcfce7; color: #15803d; }
 
     .countdown-status-pill {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       padding: 3px 9px;
       border-radius: 999px;
       font-weight: 600;
@@ -1450,12 +1450,12 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       background: var(--gold-gradient);
       color: #380710;
       font-weight: 800;
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       box-shadow: 0 2px 8px rgba(245, 184, 15, 0.4);
     }
 
     .btn-make-active {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       font-weight: 600;
       color: #64748b;
       background: #f1f5f9;
@@ -1474,7 +1474,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .plan-title {
-      font-size: 1.15rem;
+      font-size: var(--fs-md);
       color: #0f172a;
       line-height: 1.35;
       margin-bottom: 8px;
@@ -1485,13 +1485,13 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       align-items: center;
       gap: 8px;
       font-family: var(--font-muol);
-      font-size: 1rem;
+      font-size: var(--fs-base);
       color: #b45309;
       margin-bottom: 10px;
     }
 
     .meta-row {
-      font-size: 0.84rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       display: flex;
       align-items: center;
@@ -1501,7 +1501,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
 
     .meta-row.event-lunar {
       color: #78716c;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
     }
 
     .loc-text {
@@ -1513,7 +1513,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
 
     .map-link-pin {
       color: #0284c7;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       margin-left: 4px;
       transition: color 0.2s ease;
     }
@@ -1532,7 +1532,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       border: 1px solid #e2e8f0;
       padding: 4px 10px;
       border-radius: 6px;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       display: flex;
       align-items: center;
       gap: 6px;
@@ -1576,7 +1576,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       transition: all 0.2s ease;
     }
 
@@ -1613,7 +1613,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       width: 100%;
       border-collapse: collapse;
       text-align: left;
-      font-size: 0.88rem;
+      font-size: var(--fs-sm);
     }
 
     .events-list-table th {
@@ -1621,7 +1621,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       padding: 12px 16px;
       font-weight: 700;
       color: #475569;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       text-transform: uppercase;
       letter-spacing: 0.5px;
       border-bottom: 1.5px solid #e2e8f0;
@@ -1649,21 +1649,21 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
 
     .list-plan-title {
       color: #0f172a;
-      font-size: 0.92rem;
+      font-size: var(--fs-sm);
     }
 
     .list-couple-sub {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       color: #b45309;
     }
 
     .badge-active-pill {
       background: #f5b80f;
       color: #380710;
-      font-size: 0.68rem;
+      font-size: var(--fs-xs);
       font-weight: 800;
       padding: 1px 6px;
       border-radius: 4px;
@@ -1677,7 +1677,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .list-cd-tag {
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       font-weight: 600;
     }
     .list-cd-tag.cd-today { color: #16a34a; }
@@ -1692,13 +1692,13 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .list-template-name {
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       color: #475569;
     }
 
     .list-budget-val {
       color: #166534;
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
     }
 
     .list-actions-cell {
@@ -1729,11 +1729,11 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.8rem;
+      font-size: var(--fs-2xl);
     }
 
     .empty-results-card h3 {
-      font-size: 1.25rem;
+      font-size: var(--fs-lg);
       color: #1e293b;
       margin: 0;
     }
@@ -1741,7 +1741,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     .empty-desc {
       color: #64748b;
       max-width: 440px;
-      font-size: 0.92rem;
+      font-size: var(--fs-sm);
     }
 
     .empty-actions {
@@ -1766,7 +1766,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .modal-header h3 {
-      font-size: 1.25rem;
+      font-size: var(--fs-lg);
       color: #380710;
       display: flex;
       align-items: center;
@@ -1776,7 +1776,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
 
     .close-btn {
       color: #94a3b8;
-      font-size: 1.2rem;
+      font-size: var(--fs-lg);
       padding: 4px;
       transition: color 0.2s ease;
     }
@@ -1806,7 +1806,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.88rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: #334155;
       background: #ffffff;
@@ -1826,7 +1826,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .form-group label {
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       color: #334155;
     }
@@ -1835,7 +1835,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       padding: 9px 12px;
       border: 1.5px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
       outline: none;
       transition: all 0.2s ease;
     }
@@ -1866,14 +1866,14 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .qr-plan-title {
-      font-size: 1.05rem;
+      font-size: var(--fs-base);
       color: #0f172a;
       margin-bottom: 4px;
     }
 
     .qr-couple-sub {
       color: #b45309;
-      font-size: 0.88rem;
+      font-size: var(--fs-sm);
       margin-bottom: 16px;
       display: flex;
       align-items: center;
@@ -1902,12 +1902,12 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .qr-loading {
-      font-size: 2rem;
+      font-size: var(--fs-2xl);
       color: #f5b80f;
     }
 
     .qr-scan-instruction {
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       margin-bottom: 10px;
     }
@@ -1917,7 +1917,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       border: 1px solid #e2e8f0;
       padding: 6px 12px;
       border-radius: 6px;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       color: #475569;
       margin-bottom: 18px;
       overflow: hidden;
@@ -1944,7 +1944,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       border-radius: 50%;
       background: #fee2e2;
       color: #ef4444;
-      font-size: 1.8rem;
+      font-size: var(--fs-2xl);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1952,20 +1952,20 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .delete-confirm-modal h3 {
-      font-size: 1.25rem;
+      font-size: var(--fs-lg);
       color: #0f172a;
       margin-bottom: 6px;
     }
 
     .delete-plan-name {
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       font-weight: 700;
       color: #b91c1c;
       margin-bottom: 8px;
     }
 
     .delete-warning-desc {
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       line-height: 1.45;
       margin-bottom: 20px;
@@ -1990,7 +1990,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       border-radius: 50%;
       background: rgba(245, 184, 15, 0.2);
       color: #b45309;
-      font-size: 1.8rem;
+      font-size: var(--fs-2xl);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -2019,7 +2019,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       cursor: pointer;
       animation: slideInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -2104,7 +2104,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
         padding: 14px 10px 48px;
       }
       .page-title {
-        font-size: 1.35rem;
+        font-size: var(--fs-lg);
       }
       .kpi-metric-card {
         padding: 14px 16px;

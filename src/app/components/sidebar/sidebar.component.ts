@@ -363,7 +363,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       align-items: center;
       justify-content: center;
       color: #380710;
-      font-size: 1.1rem;
+      font-size: var(--fs-md);
       box-shadow: 0 0 12px rgba(245, 184, 15, 0.4);
       flex-shrink: 0;
     }
@@ -377,7 +377,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
 
     .brand-couple {
       font-family: var(--font-muol, sans-serif);
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       color: #f5b80f;
       letter-spacing: 0.5px;
       line-height: 1.2;
@@ -387,7 +387,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .brand-date {
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       color: #cbd5e1;
       white-space: nowrap;
       overflow: hidden;
@@ -411,7 +411,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 0.65rem;
+      font-size: var(--fs-xs);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
       transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
@@ -429,7 +429,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(245, 184, 15, 0.2);
       color: #f5b80f;
-      font-size: 1.15rem;
+      font-size: var(--fs-md);
       cursor: pointer;
       align-items: center;
       justify-content: center;
@@ -455,7 +455,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       gap: 10px;
       cursor: pointer;
       color: #f5b80f;
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       transition: all 0.2s ease;
     }
     .event-switcher-pill:hover {
@@ -472,7 +472,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .switcher-arrow {
-      font-size: 0.7rem;
+      font-size: var(--fs-xs);
     }
 
     .plans-dropdown-menu {
@@ -493,7 +493,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       justify-content: space-between;
       align-items: center;
       padding: 6px 10px;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       color: #94a3b8;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
@@ -538,7 +538,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .item-title {
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       color: #f8fafc;
       white-space: nowrap;
       overflow: hidden;
@@ -546,7 +546,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .item-sub {
-      font-size: 0.7rem;
+      font-size: var(--fs-xs);
       color: #94a3b8;
     }
 
@@ -565,7 +565,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       border-radius: 6px;
       background: rgba(245, 184, 15, 0.2);
       color: #f5b80f;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       text-decoration: none;
     }
@@ -608,7 +608,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .group-label {
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
       text-transform: uppercase;
       color: #94a3b8;
@@ -623,7 +623,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       padding: 9px 12px;
       border-radius: 10px;
       color: #cbd5e1;
-      font-size: 0.88rem;
+      font-size: var(--fs-sm);
       font-weight: 500;
       text-decoration: none;
       transition: all 0.2s ease;
@@ -635,7 +635,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      font-size: var(--fs-base);
       color: #f5b80f;
       flex-shrink: 0;
     }
@@ -672,7 +672,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .live-pill {
-      font-size: 0.65rem;
+      font-size: var(--fs-xs);
       font-weight: 800;
       background: rgba(56, 189, 248, 0.25);
       color: #38bdf8;
@@ -723,7 +723,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       padding: 7px 12px;
       border-radius: 8px;
       color: #f8fafc;
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -734,7 +734,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .lang-flag {
-      font-size: 1.1rem;
+      font-size: var(--fs-md);
       line-height: 1;
     }
 
@@ -745,7 +745,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .lang-switch-icon {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       color: #cbd5e1;
     }
 
@@ -762,7 +762,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
       background: #f5b80f;
       color: #380710;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: var(--fs-sm);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -784,7 +784,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .user-name {
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       color: #f8fafc;
       white-space: nowrap;
       overflow: hidden;
@@ -799,7 +799,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .tier-badge {
-      font-size: 0.65rem;
+      font-size: var(--fs-xs);
       font-weight: 800;
       padding: 1px 5px;
       border-radius: 4px;
@@ -815,7 +815,7 @@ import { TranslationService, TranslatePipe } from '../../core/services/translati
     }
 
     .quota-text {
-      font-size: 0.7rem;
+      font-size: var(--fs-xs);
       color: #94a3b8;
     }
 

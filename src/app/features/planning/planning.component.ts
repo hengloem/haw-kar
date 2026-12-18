@@ -1105,7 +1105,7 @@ import { Guest } from '../../core/models/guest.model';
       background: rgba(245, 184, 15, 0.15);
       border: 1px solid rgba(245, 184, 15, 0.3);
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       color: #b45309;
       margin-bottom: 8px;
@@ -1126,14 +1126,14 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .title-box h1 {
-      font-size: 1.65rem;
+      font-size: var(--fs-xl);
       color: #380710;
       line-height: 1.25;
     }
 
     .subtitle {
       color: #64748b;
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       margin-top: 4px;
     }
 
@@ -1176,7 +1176,7 @@ import { Guest } from '../../core/models/guest.model';
       gap: 10px;
       padding: 10px 14px;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
       color: #334155;
       text-align: left;
       transition: background 0.15s ease;
@@ -1231,7 +1231,7 @@ import { Guest } from '../../core/models/guest.model';
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      font-size: var(--fs-lg);
       flex-shrink: 0;
     }
 
@@ -1248,7 +1248,7 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .kpi-mini-label {
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       font-weight: 600;
     }
@@ -1262,13 +1262,13 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .kpi-mini-val {
-      font-size: 1.15rem;
+      font-size: var(--fs-md);
       font-weight: 700;
       color: #1e293b;
     }
 
     .kpi-mini-tag {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
       padding: 2px 6px;
       border-radius: 6px;
@@ -1295,7 +1295,7 @@ import { Guest } from '../../core/models/guest.model';
       align-items: center;
       gap: 8px;
       padding: 10px 18px;
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       font-weight: 600;
       color: #475569;
       border-radius: 8px 8px 0 0;
@@ -1320,7 +1320,7 @@ import { Guest } from '../../core/models/guest.model';
       color: #334155;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
     }
 
     .nav-tab.active .tab-badge {
@@ -1351,7 +1351,7 @@ import { Guest } from '../../core/models/guest.model';
       padding: 9px 36px 9px 36px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
       outline: none;
       background: #ffffff;
       transition: border-color 0.2s ease;
@@ -1368,7 +1368,7 @@ import { Guest } from '../../core/models/guest.model';
       top: 50%;
       transform: translateY(-50%);
       color: #94a3b8;
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
     }
 
     .clear-search {
@@ -1399,7 +1399,7 @@ import { Guest } from '../../core/models/guest.model';
 
     .filter-pill {
       padding: 6px 12px;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       border-radius: 6px;
       color: #64748b;
@@ -1419,7 +1419,7 @@ import { Guest } from '../../core/models/guest.model';
       padding: 8px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       color: #334155;
       background: #ffffff;
       outline: none;
@@ -1440,7 +1440,7 @@ import { Guest } from '../../core/models/guest.model';
       display: inline-block;
       background: rgba(245, 184, 15, 0.2);
       color: #b45309;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       padding: 4px 12px;
       border-radius: 999px;
@@ -1453,13 +1453,13 @@ import { Guest } from '../../core/models/guest.model';
 
     .stats-number {
       display: block;
-      font-size: 1.8rem;
+      font-size: var(--fs-2xl);
       font-weight: 700;
       color: #f5b80f;
     }
 
     .stats-label {
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       color: #64748b;
     }
 
@@ -1503,7 +1503,7 @@ import { Guest } from '../../core/models/guest.model';
       cursor: pointer;
       box-shadow: 0 4px 10px rgba(245, 184, 15, 0.35);
       border: none;
-      font-size: 1rem;
+      font-size: var(--fs-base);
       transition: transform 0.2s ease;
     }
 
@@ -1557,7 +1557,7 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .event-time {
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       color: #b45309;
       background: #fef3c7;
@@ -1566,7 +1566,7 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .lead-badge {
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       color: #475569;
       background: #f1f5f9;
       padding: 3px 10px;
@@ -1574,7 +1574,7 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .badge-done-pill {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
       color: #15803d;
       background: #dcfce7;
@@ -1583,27 +1583,27 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .event-title {
-      font-size: 1.15rem;
+      font-size: var(--fs-md);
       color: #1e293b;
       margin-bottom: 2px;
     }
 
     .event-alt-title {
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       margin-bottom: 6px;
       font-style: italic;
     }
 
     .event-desc {
-      font-size: 0.92rem;
+      font-size: var(--fs-sm);
       color: #334155;
       line-height: 1.5;
     }
 
     .event-note {
       margin-top: 8px;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       color: #0369a1;
       background: #e0f2fe;
       padding: 6px 12px;
@@ -1628,7 +1628,7 @@ import { Guest } from '../../core/models/guest.model';
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       padding: 7px 12px;
       background: #f1f5f9;
       border-radius: 6px;
@@ -1692,13 +1692,13 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .progress-title-row h3 {
-      font-size: 1.15rem;
+      font-size: var(--fs-md);
       color: #1e293b;
     }
 
     .progress-sub-text {
       color: #64748b;
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
       margin-top: 4px;
     }
 
@@ -1725,7 +1725,7 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .progress-percent {
-      font-size: 1.1rem;
+      font-size: var(--fs-md);
       font-weight: 700;
       color: #1e293b;
     }
@@ -1762,7 +1762,7 @@ import { Guest } from '../../core/models/guest.model';
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
+      font-size: var(--fs-md);
     }
 
     .phase-name-box {
@@ -1771,14 +1771,14 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .phase-km {
-      font-size: 1.1rem;
+      font-size: var(--fs-md);
       font-weight: 700;
       color: #1e293b;
     }
 
     .phase-en {
       color: #64748b;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
     }
 
     .phase-header-actions {
@@ -1792,7 +1792,7 @@ import { Guest } from '../../core/models/guest.model';
       color: #334155;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
     }
 
@@ -1887,18 +1887,18 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .task-text-km {
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       color: #1e293b;
       font-weight: 500;
     }
 
     .task-text-en {
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       color: #64748b;
     }
 
     .task-notes-sub {
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       color: #0369a1;
       margin-top: 2px;
     }
@@ -1911,7 +1911,7 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .priority-badge {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       padding: 3px 8px;
       border-radius: 4px;
       font-weight: 700;
@@ -1922,7 +1922,7 @@ import { Guest } from '../../core/models/guest.model';
     .priority-badge.low { background: #e0f2fe; color: #0369a1; }
 
     .assigned-badge {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       color: #475569;
       background: #e2e8f0;
       padding: 3px 8px;
@@ -1933,7 +1933,7 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .due-badge {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       color: #64748b;
       background: #f1f5f9;
       padding: 3px 8px;
@@ -1962,18 +1962,18 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .v-kpi-label {
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       font-weight: 600;
     }
 
     .v-kpi-val {
-      font-size: 1.4rem;
+      font-size: var(--fs-xl);
       font-weight: 700;
     }
 
     .v-kpi-sub {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       color: #94a3b8;
     }
 
@@ -1997,7 +1997,7 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .vendor-category {
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       color: #92400e;
       background: rgba(245, 184, 15, 0.15);
       padding: 4px 10px;
@@ -2010,20 +2010,20 @@ import { Guest } from '../../core/models/guest.model';
     .badge-warning { background: #fef3c7; color: #b45309; }
 
     .badge {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 999px;
     }
 
     .vendor-name {
-      font-size: 1.25rem;
+      font-size: var(--fs-lg);
       color: #0f172a;
       line-height: 1.3;
     }
 
     .vendor-person {
-      font-size: 0.88rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       display: flex;
       align-items: center;
@@ -2042,7 +2042,7 @@ import { Guest } from '../../core/models/guest.model';
       gap: 6px;
       padding: 6px 12px;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       text-decoration: none;
       font-weight: 600;
       transition: opacity 0.2s ease;
@@ -2069,17 +2069,17 @@ import { Guest } from '../../core/models/guest.model';
       padding: 10px 12px;
       border-radius: 8px;
       text-align: center;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
     }
 
     .price-label {
       display: block;
       color: #64748b;
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
     }
 
     .vendor-notes {
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       color: #475569;
       background: #fafaf9;
       padding: 8px 12px;
@@ -2112,13 +2112,13 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .s-label {
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       font-weight: 600;
     }
 
     .s-val {
-      font-size: 1.4rem;
+      font-size: var(--fs-xl);
       font-weight: 700;
       color: #1e293b;
     }
@@ -2143,7 +2143,7 @@ import { Guest } from '../../core/models/guest.model';
       align-items: center;
       gap: 8px;
       color: #92400e;
-      font-size: 1rem;
+      font-size: var(--fs-base);
     }
 
     .close-tray-btn {
@@ -2151,7 +2151,7 @@ import { Guest } from '../../core/models/guest.model';
       background: none;
       border: none;
       cursor: pointer;
-      font-size: 1rem;
+      font-size: var(--fs-base);
     }
 
     .unassigned-chips {
@@ -2169,12 +2169,12 @@ import { Guest } from '../../core/models/guest.model';
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       color: #78350f;
     }
 
     .quick-table-select {
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       padding: 2px 6px;
       border-radius: 4px;
       border: 1px solid #d97706;
@@ -2212,7 +2212,7 @@ import { Guest } from '../../core/models/guest.model';
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      font-size: var(--fs-lg);
       flex-shrink: 0;
     }
 
@@ -2221,13 +2221,13 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .table-title-area h3 {
-      font-size: 1.05rem;
+      font-size: var(--fs-base);
       color: #1e293b;
     }
 
     .table-cat-badge {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       color: #b45309;
       background: rgba(245, 184, 15, 0.12);
       padding: 2px 6px;
@@ -2236,7 +2236,7 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .capacity-pill {
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       padding: 4px 10px;
       background: #f1f5f9;
@@ -2273,7 +2273,7 @@ import { Guest } from '../../core/models/guest.model';
     .bg-red { background: #ef4444; }
 
     .table-notes-text {
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       color: #64748b;
     }
 
@@ -2284,7 +2284,7 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .section-sub {
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: #475569;
     }
@@ -2304,13 +2304,13 @@ import { Guest } from '../../core/models/guest.model';
       border: 1px solid #e2e8f0;
       padding: 4px 10px;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       color: #1e293b;
     }
 
     .tag-remove-btn {
       color: #94a3b8;
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       background: none;
       border: none;
       cursor: pointer;
@@ -2329,7 +2329,7 @@ import { Guest } from '../../core/models/guest.model';
       padding: 8px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       outline: none;
     }
 
@@ -2348,7 +2348,7 @@ import { Guest } from '../../core/models/guest.model';
 
     .btn-xs {
       padding: 4px 10px;
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       border-radius: 4px;
     }
 
@@ -2388,7 +2388,7 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .modal-header h3 {
-      font-size: 1.25rem;
+      font-size: var(--fs-lg);
       color: #1e293b;
       display: flex;
       align-items: center;
@@ -2399,7 +2399,7 @@ import { Guest } from '../../core/models/guest.model';
       color: #94a3b8;
       background: none;
       border: none;
-      font-size: 1.2rem;
+      font-size: var(--fs-lg);
       cursor: pointer;
     }
 
@@ -2426,13 +2426,13 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .form-group label {
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: #334155;
     }
 
     .capacity-hint-text {
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       color: #b45309;
       line-height: 1.35;
       margin-top: 2px;
@@ -2442,7 +2442,7 @@ import { Guest } from '../../core/models/guest.model';
       padding: 9px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
       width: 100%;
@@ -2496,7 +2496,7 @@ import { Guest } from '../../core/models/guest.model';
     }
 
     .empty-icon {
-      font-size: 3rem;
+      font-size: var(--fs-4xl);
       color: #cbd5e1;
     }
 
@@ -2551,7 +2551,7 @@ import { Guest } from '../../core/models/guest.model';
       .header-actions .btn {
         flex: 1 1 calc(50% - 8px);
         justify-content: center;
-        font-size: 0.85rem;
+        font-size: var(--fs-sm);
       }
       .planning-kpi-ribbon {
         grid-template-columns: 1fr 1fr;
@@ -2652,7 +2652,7 @@ import { Guest } from '../../core/models/guest.model';
       }
       .nav-tab {
         padding: 8px 12px;
-        font-size: 0.84rem;
+        font-size: var(--fs-sm);
       }
       .vendor-pricing {
         grid-template-columns: 1fr;

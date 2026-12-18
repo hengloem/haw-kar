@@ -51,6 +51,18 @@
   --font-muol: 'Khmer OS Muol Light', 'Khmer OS Muol Pali', serif;
   --font-body: 'Kantumruy Pro', 'Kantumruy Regular', sans-serif;
 
+  /* Type scale (rem, so it respects the user's browser font setting).
+     12px is the floor: Khmer script needs room for stacked vowels/subscripts. */
+  --fs-xs: 0.75rem;    /* 12px  badges, captions, meta */
+  --fs-sm: 0.875rem;   /* 14px  secondary text, labels, table cells */
+  --fs-base: 1rem;     /* 16px  body text, inputs, buttons */
+  --fs-md: 1.125rem;   /* 18px  card titles */
+  --fs-lg: 1.25rem;    /* 20px  section headings */
+  --fs-xl: 1.5rem;     /* 24px  page headings, stat values */
+  --fs-2xl: 1.875rem;  /* 30px  hero numbers */
+  --fs-3xl: 2.25rem;   /* 36px  display / large icons */
+  --fs-4xl: 3rem;      /* 48px  empty-state icons */
+
   /* Scrollbar Theme Variables */
   --scrollbar-thumb: rgba(245, 184, 15, 0.45);
   --scrollbar-thumb-hover: #f5b80f;
@@ -166,7 +178,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
+  font-size: 100%; /* = 16px by default, but honours the user's browser setting */
 }
 
 body {
@@ -196,6 +208,11 @@ button {
 
 input, select, textarea {
   font-family: inherit;
+}
+
+/* Browser default for <small> is "smaller" (≈83%), which lands off-scale. */
+small {
+  font-size: var(--fs-xs);
 }
 
 /* Modern App Container */
@@ -253,7 +270,7 @@ input, select, textarea {
   justify-content: center;
   gap: 8px;
   padding: 10px 20px;
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   font-weight: 600;
   border-radius: var(--radius-sm);
   transition: all 0.2s ease;
@@ -302,7 +319,7 @@ input, select, textarea {
 
 .btn-sm {
   padding: 6px 12px;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   border-radius: 6px;
 }
 
@@ -312,7 +329,7 @@ input, select, textarea {
   align-items: center;
   gap: 5px;
   padding: 4px 10px;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   border-radius: var(--radius-full);
 }
