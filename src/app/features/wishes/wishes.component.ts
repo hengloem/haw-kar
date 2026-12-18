@@ -515,7 +515,7 @@ interface ConfettiParticle {
     }
 
     .rings-decor {
-      font-size: 2.2rem;
+      font-size: var(--fs-3xl);
     }
 
     .heart-pulse {
@@ -539,13 +539,13 @@ interface ConfettiParticle {
       border-radius: 999px;
       background: rgba(245, 184, 15, 0.15);
       color: #92400e;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       letter-spacing: 0.3px;
     }
 
     .page-title {
-      font-size: 2.3rem;
+      font-size: var(--fs-3xl);
       color: #380710;
       margin-bottom: 8px;
       line-height: 1.3;
@@ -553,7 +553,7 @@ interface ConfettiParticle {
 
     .page-subtitle {
       color: #64748b;
-      font-size: 1.05rem;
+      font-size: var(--fs-base);
       max-width: 680px;
       margin: 0 auto 24px;
       line-height: 1.6;
@@ -573,7 +573,7 @@ interface ConfettiParticle {
       gap: 8px;
       padding: 10px 20px;
       border-radius: var(--radius-md, 14px);
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -648,7 +648,7 @@ interface ConfettiParticle {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
+      font-size: var(--fs-lg);
       flex-shrink: 0;
     }
 
@@ -669,14 +669,14 @@ interface ConfettiParticle {
     }
 
     .stat-num {
-      font-size: 1.6rem;
+      font-size: var(--fs-xl);
       font-weight: 700;
       color: #0f172a;
       line-height: 1.1;
     }
 
     .stat-label {
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       font-weight: 500;
     }
@@ -706,7 +706,7 @@ interface ConfettiParticle {
       position: absolute;
       left: 12px;
       color: #94a3b8;
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
       pointer-events: none;
     }
 
@@ -716,7 +716,7 @@ interface ConfettiParticle {
       border-radius: 10px;
       border: 1px solid #cbd5e1;
       background: #f8fafc;
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
       outline: none;
       transition: all 0.2s ease;
     }
@@ -731,7 +731,7 @@ interface ConfettiParticle {
       position: absolute;
       right: 10px;
       color: #94a3b8;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       padding: 4px;
       cursor: pointer;
     }
@@ -752,7 +752,7 @@ interface ConfettiParticle {
       border-radius: 999px;
       background: #f1f5f9;
       color: #475569;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       border: 1px solid #e2e8f0;
       cursor: pointer;
@@ -784,7 +784,7 @@ interface ConfettiParticle {
       position: absolute;
       left: 10px;
       color: #64748b;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       pointer-events: none;
     }
 
@@ -794,7 +794,7 @@ interface ConfettiParticle {
       border: 1px solid #cbd5e1;
       background: #ffffff;
       color: #334155;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       font-weight: 500;
       outline: none;
       cursor: pointer;
@@ -847,7 +847,7 @@ interface ConfettiParticle {
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: var(--fs-md);
       flex-shrink: 0;
     }
 
@@ -885,7 +885,7 @@ interface ConfettiParticle {
     }
 
     .guest-name {
-      font-size: 1.05rem;
+      font-size: var(--fs-base);
       font-weight: 700;
       color: #0f172a;
       overflow: hidden;
@@ -894,7 +894,7 @@ interface ConfettiParticle {
     }
 
     .side-badge {
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       padding: 2px 7px;
       border-radius: 999px;
       font-weight: 600;
@@ -914,7 +914,7 @@ interface ConfettiParticle {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       padding: 2px 8px;
       border-radius: 999px;
       font-weight: 600;
@@ -949,14 +949,14 @@ interface ConfettiParticle {
     }
 
     .quote-icon {
-      font-size: 1.1rem;
+      font-size: var(--fs-md);
       color: rgba(245, 184, 15, 0.5);
       margin-bottom: 6px;
       display: block;
     }
 
     .wish-quote {
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       color: #334155;
       line-height: 1.65;
       font-style: italic;
@@ -973,7 +973,7 @@ interface ConfettiParticle {
     }
 
     .wish-time {
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       color: #94a3b8;
       display: flex;
       align-items: center;
@@ -992,7 +992,7 @@ interface ConfettiParticle {
       gap: 4px;
       padding: 5px 8px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -1096,12 +1096,12 @@ interface ConfettiParticle {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.2rem;
+      font-size: var(--fs-3xl);
       margin-bottom: 6px;
     }
 
     .empty-title {
-      font-size: 1.25rem;
+      font-size: var(--fs-lg);
       color: #1e293b;
       margin: 0;
     }
@@ -1172,18 +1172,18 @@ interface ConfettiParticle {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
+      font-size: var(--fs-lg);
       flex-shrink: 0;
     }
 
     .modal-title {
-      font-size: 1.2rem;
+      font-size: var(--fs-lg);
       color: #380710;
       margin-bottom: 2px;
     }
 
     .modal-subtitle {
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       color: #64748b;
     }
 
@@ -1197,7 +1197,7 @@ interface ConfettiParticle {
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 1rem;
+      font-size: var(--fs-base);
       transition: all 0.15s ease;
     }
 
@@ -1226,7 +1226,7 @@ interface ConfettiParticle {
     }
 
     .form-label {
-      font-size: 0.88rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: #334155;
     }
@@ -1238,7 +1238,7 @@ interface ConfettiParticle {
     }
 
     .char-count {
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       color: #94a3b8;
     }
 
@@ -1248,7 +1248,7 @@ interface ConfettiParticle {
       border-radius: 10px;
       border: 1px solid #cbd5e1;
       background: #f8fafc;
-      font-size: 0.92rem;
+      font-size: var(--fs-sm);
       outline: none;
       transition: all 0.2s ease;
     }
@@ -1280,7 +1280,7 @@ interface ConfettiParticle {
       border-radius: 10px;
       border: 1.5px solid #e2e8f0;
       background: #f8fafc;
-      font-size: 0.84rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: #475569;
       cursor: pointer;
@@ -1309,7 +1309,7 @@ interface ConfettiParticle {
     }
 
     .presets-label {
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: #92400e;
       display: flex;
@@ -1329,7 +1329,7 @@ interface ConfettiParticle {
       background: #ffffff;
       border: 1px solid #fde68a;
       color: #78350f;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       cursor: pointer;
       transition: all 0.15s ease;
       text-align: left;
@@ -1409,7 +1409,7 @@ interface ConfettiParticle {
       border-radius: 999px;
       background: #0f172a;
       color: #ffffff;
-      font-size: 0.92rem;
+      font-size: var(--fs-sm);
       font-weight: 500;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
       border: 1px solid rgba(245, 184, 15, 0.4);
@@ -1418,7 +1418,7 @@ interface ConfettiParticle {
 
     .toast-icon {
       color: #10b981;
-      font-size: 1.1rem;
+      font-size: var(--fs-md);
     }
 
     @keyframes toastIn {
@@ -1447,7 +1447,7 @@ interface ConfettiParticle {
         padding: 20px 16px 80px;
       }
       .page-title {
-        font-size: 1.8rem;
+        font-size: var(--fs-2xl);
       }
       .wishes-toolbar {
         flex-direction: column;
@@ -1500,10 +1500,10 @@ interface ConfettiParticle {
         padding: 24px 16px 20px;
       }
       .page-title {
-        font-size: 1.45rem;
+        font-size: var(--fs-xl);
       }
       .page-subtitle {
-        font-size: 0.88rem;
+        font-size: var(--fs-sm);
         margin-bottom: 16px;
       }
       .stats-grid {
@@ -1517,13 +1517,13 @@ interface ConfettiParticle {
       .stat-icon-box {
         width: 36px;
         height: 36px;
-        font-size: 1rem;
+        font-size: var(--fs-base);
       }
       .stat-num {
-        font-size: 1.25rem;
+        font-size: var(--fs-lg);
       }
       .stat-label {
-        font-size: 0.72rem;
+        font-size: var(--fs-xs);
       }
       .modal-card {
         max-height: 94vh;

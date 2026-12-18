@@ -955,7 +955,7 @@ interface PresetAvatar {
       backdrop-filter: blur(8px);
       border: 1px solid rgba(245, 184, 15, 0.4);
       color: #fff;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       padding: 4px 12px;
       border-radius: 20px;
@@ -968,7 +968,7 @@ interface PresetAvatar {
       background: rgba(0, 0, 0, 0.3);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #f1f5f9;
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       padding: 4px 10px;
       border-radius: 20px;
       cursor: pointer;
@@ -1034,13 +1034,13 @@ interface PresetAvatar {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.2rem;
+      font-size: var(--fs-3xl);
       color: #ffffff;
     }
 
     .avatar-initials {
       font-family: var(--font-muol);
-      font-size: 2.2rem;
+      font-size: var(--fs-3xl);
       color: #380710;
     }
 
@@ -1057,7 +1057,7 @@ interface PresetAvatar {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
       transition: transform 0.2s ease, background 0.2s ease;
@@ -1082,7 +1082,7 @@ interface PresetAvatar {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       transition: all 0.2s ease;
     }
     .btn-avatar-control:hover {
@@ -1115,7 +1115,7 @@ interface PresetAvatar {
     }
 
     .btn-close-sm {
-      font-size: 1.2rem;
+      font-size: var(--fs-lg);
       color: #94a3b8;
       line-height: 1;
     }
@@ -1137,7 +1137,7 @@ interface PresetAvatar {
       gap: 6px;
       cursor: pointer;
       transition: all 0.2s ease;
-      font-size: 1.3rem;
+      font-size: var(--fs-lg);
     }
     .preset-item-btn:hover {
       transform: translateY(-2px);
@@ -1148,7 +1148,7 @@ interface PresetAvatar {
       box-shadow: 0 0 0 3px rgba(245, 184, 15, 0.4);
     }
     .preset-label {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       font-weight: 600;
     }
 
@@ -1169,7 +1169,7 @@ interface PresetAvatar {
     }
 
     .user-display-name {
-      font-size: 1.7rem;
+      font-size: var(--fs-2xl);
       color: #1e293b;
       display: inline-flex;
       align-items: center;
@@ -1178,14 +1178,14 @@ interface PresetAvatar {
 
     .verified-icon {
       color: #0284c7;
-      font-size: 1.1rem;
+      font-size: var(--fs-md);
     }
 
     .role-badge {
       background: rgba(56, 7, 16, 0.08);
       color: #7a1523;
       border: 1px solid rgba(122, 21, 35, 0.2);
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 20px;
@@ -1195,7 +1195,7 @@ interface PresetAvatar {
     }
 
     .tier-badge {
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       padding: 4px 12px;
       border-radius: 20px;
@@ -1216,7 +1216,7 @@ interface PresetAvatar {
     }
 
     .user-bio {
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       color: #475569;
       line-height: 1.5;
       font-style: italic;
@@ -1236,7 +1236,7 @@ interface PresetAvatar {
     }
 
     .meta-chip {
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -1336,7 +1336,7 @@ interface PresetAvatar {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      font-size: var(--fs-lg);
       flex-shrink: 0;
     }
 
@@ -1353,7 +1353,7 @@ interface PresetAvatar {
     }
 
     .m-label {
-      font-size: 0.76rem;
+      font-size: var(--fs-xs);
       color: #64748b;
       white-space: nowrap;
       overflow: hidden;
@@ -1361,7 +1361,7 @@ interface PresetAvatar {
     }
 
     .m-value {
-      font-size: 0.98rem;
+      font-size: var(--fs-base);
       color: #0f172a;
     }
 
@@ -1412,7 +1412,7 @@ interface PresetAvatar {
       margin-bottom: -2px;
       white-space: nowrap;
       transition: all 0.2s ease;
-      font-size: 0.92rem;
+      font-size: var(--fs-sm);
     }
 
     .p-tab:hover {
@@ -1432,7 +1432,7 @@ interface PresetAvatar {
       align-items: center;
       gap: 12px;
       margin-bottom: 20px;
-      font-size: 0.92rem;
+      font-size: var(--fs-sm);
       animation: fadeIn 0.2s ease-out;
     }
 
@@ -1475,7 +1475,7 @@ interface PresetAvatar {
     }
 
     .form-group label {
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: #334155;
       display: flex;
@@ -1489,7 +1489,7 @@ interface PresetAvatar {
       padding: 10px 14px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       outline: none;
       background: #ffffff;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -1543,7 +1543,7 @@ interface PresetAvatar {
       right: 12px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       color: #16a34a;
       display: inline-flex;
       align-items: center;
@@ -1551,7 +1551,7 @@ interface PresetAvatar {
     }
 
     .hint {
-      font-size: 0.76rem;
+      font-size: var(--fs-xs);
       color: #94a3b8;
     }
 
@@ -1564,7 +1564,7 @@ interface PresetAvatar {
     }
 
     .preview-title {
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
       color: #334155;
       margin-bottom: 16px;
       display: flex;
@@ -1607,13 +1607,13 @@ interface PresetAvatar {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
+      font-size: var(--fs-xl);
       color: #fff;
     }
 
     .avatar-initials-sm {
       font-family: var(--font-muol);
-      font-size: 1.3rem;
+      font-size: var(--fs-lg);
       color: #380710;
     }
 
@@ -1632,12 +1632,12 @@ interface PresetAvatar {
     }
 
     .host-name {
-      font-size: 1.1rem;
+      font-size: var(--fs-md);
       color: #1e293b;
     }
 
     .host-role-pill {
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       background: #f1f5f9;
       color: #475569;
       padding: 2px 8px;
@@ -1645,12 +1645,12 @@ interface PresetAvatar {
     }
 
     .host-partner, .host-location {
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       color: #64748b;
     }
 
     .host-bio-preview {
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       color: #334155;
       font-style: italic;
       margin-top: 6px;
@@ -1692,7 +1692,7 @@ interface PresetAvatar {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -1700,12 +1700,12 @@ interface PresetAvatar {
     }
 
     .plan-headline {
-      font-size: 1.3rem;
+      font-size: var(--fs-lg);
       margin-bottom: 6px;
     }
 
     .plan-subline {
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       max-width: 650px;
     }
@@ -1723,7 +1723,7 @@ interface PresetAvatar {
       border: 1px solid rgba(74, 222, 128, 0.4);
       padding: 6px 14px;
       border-radius: 20px;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
     }
 
@@ -1736,7 +1736,7 @@ interface PresetAvatar {
     }
 
     .features-title {
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       color: #1e293b;
       margin-bottom: 14px;
       display: flex;
@@ -1754,7 +1754,7 @@ interface PresetAvatar {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.88rem;
+      font-size: var(--fs-sm);
       color: #94a3b8;
     }
     .feature-item.active {
@@ -1777,7 +1777,7 @@ interface PresetAvatar {
       align-items: center;
     }
     .section-title-row h4 {
-      font-size: 1.05rem;
+      font-size: var(--fs-base);
       color: #1e293b;
       display: flex;
       align-items: center;
@@ -1816,7 +1816,7 @@ interface PresetAvatar {
     }
 
     .event-type-pill {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       font-weight: 600;
       color: #7a1523;
       background: #fee2e2;
@@ -1828,7 +1828,7 @@ interface PresetAvatar {
     }
 
     .active-badge {
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       color: #16a34a;
       font-weight: 600;
       display: inline-flex;
@@ -1837,7 +1837,7 @@ interface PresetAvatar {
     }
 
     .event-mini-title {
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       color: #1e293b;
       line-height: 1.4;
     }
@@ -1846,7 +1846,7 @@ interface PresetAvatar {
       display: flex;
       flex-direction: column;
       gap: 4px;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       color: #64748b;
     }
     .truncate-line {
@@ -1881,7 +1881,7 @@ interface PresetAvatar {
     }
 
     .card-inner-title {
-      font-size: 0.98rem;
+      font-size: var(--fs-base);
       color: #1e293b;
       margin-bottom: 16px;
       display: flex;
@@ -1902,7 +1902,7 @@ interface PresetAvatar {
       position: absolute;
       right: 12px;
       color: #94a3b8;
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
     }
     .btn-toggle-eye:hover { color: #334155; }
 
@@ -1924,7 +1924,7 @@ interface PresetAvatar {
       transition: width 0.3s ease;
     }
     .strength-label {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       font-weight: 600;
     }
 
@@ -1951,7 +1951,7 @@ interface PresetAvatar {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
+      font-size: var(--fs-md);
     }
     .email-icon { background: #fee2e2; color: #dc2626; }
     .google-icon { background: #fef3c7; color: #d97706; }
@@ -1962,11 +1962,11 @@ interface PresetAvatar {
       display: flex;
       flex-direction: column;
     }
-    .acc-info strong { font-size: 0.88rem; color: #1e293b; }
-    .acc-info small { font-size: 0.78rem; color: #64748b; }
+    .acc-info strong { font-size: var(--fs-sm); color: #1e293b; }
+    .acc-info small { font-size: var(--fs-sm); color: #64748b; }
 
     .badge-connected {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       color: #16a34a;
       background: #dcfce7;
       padding: 4px 10px;
@@ -1984,7 +1984,7 @@ interface PresetAvatar {
       border: 1px solid #e2e8f0;
     }
     .session-icon {
-      font-size: 1.2rem;
+      font-size: var(--fs-lg);
       color: #64748b;
     }
     .session-info {
@@ -1992,11 +1992,11 @@ interface PresetAvatar {
       display: flex;
       flex-direction: column;
     }
-    .session-info strong { font-size: 0.88rem; color: #1e293b; }
-    .session-info small { font-size: 0.75rem; color: #64748b; }
+    .session-info strong { font-size: var(--fs-sm); color: #1e293b; }
+    .session-info small { font-size: var(--fs-xs); color: #64748b; }
 
     .session-active-pill {
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       color: #16a34a;
       display: inline-flex;
       align-items: center;
@@ -2037,7 +2037,7 @@ interface PresetAvatar {
       gap: 4px;
     }
     .pref-info label {
-      font-size: 0.92rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: #1e293b;
       display: flex;
@@ -2045,7 +2045,7 @@ interface PresetAvatar {
       gap: 8px;
     }
     .pref-info small {
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       color: #64748b;
     }
 
@@ -2059,7 +2059,7 @@ interface PresetAvatar {
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       background: #ffffff;
-      font-size: 0.88rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: #475569;
       display: inline-flex;
@@ -2160,7 +2160,7 @@ interface PresetAvatar {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       background: #fff;
       border: 2px solid #e2e8f0;
       position: absolute;
@@ -2185,9 +2185,9 @@ interface PresetAvatar {
       align-items: center;
       margin-bottom: 4px;
     }
-    .timeline-title { font-size: 0.88rem; color: #1e293b; }
-    .timeline-time { font-size: 0.72rem; color: #94a3b8; }
-    .timeline-desc { font-size: 0.8rem; color: #64748b; }
+    .timeline-title { font-size: var(--fs-sm); color: #1e293b; }
+    .timeline-time { font-size: var(--fs-xs); color: #94a3b8; }
+    .timeline-desc { font-size: var(--fs-sm); color: #64748b; }
 
     /* Data Management & Danger Zone */
     .data-management-column {
@@ -2216,11 +2216,11 @@ interface PresetAvatar {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
+      font-size: var(--fs-xl);
     }
 
-    .backup-text h4 { font-size: 1rem; color: #1e293b; margin-bottom: 4px; }
-    .backup-text p { font-size: 0.82rem; color: #64748b; }
+    .backup-text h4 { font-size: var(--fs-base); color: #1e293b; margin-bottom: 4px; }
+    .backup-text p { font-size: var(--fs-sm); color: #64748b; }
 
     .danger-zone-card {
       background: #fff5f5;
@@ -2233,7 +2233,7 @@ interface PresetAvatar {
     }
 
     .danger-title {
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       color: #991b1b;
       display: flex;
       align-items: center;
@@ -2249,8 +2249,8 @@ interface PresetAvatar {
       border-top: 1px solid #fee2e2;
     }
 
-    .danger-text strong { display: block; font-size: 0.88rem; color: #1e293b; }
-    .danger-text small { font-size: 0.75rem; color: #64748b; }
+    .danger-text strong { display: block; font-size: var(--fs-sm); color: #1e293b; }
+    .danger-text small { font-size: var(--fs-xs); color: #64748b; }
 
     /* Generic Utility Classes */
     .text-gold { color: #b45309; }
@@ -2355,7 +2355,7 @@ interface PresetAvatar {
         padding: 16px 12px;
       }
       .user-display-name {
-        font-size: 1.25rem;
+        font-size: var(--fs-lg);
       }
       .name-tier-row {
         flex-wrap: wrap;
@@ -2363,7 +2363,7 @@ interface PresetAvatar {
       }
       .p-tab {
         padding: 8px 12px;
-        font-size: 0.82rem;
+        font-size: var(--fs-sm);
       }
       .pref-card {
         flex-direction: column;

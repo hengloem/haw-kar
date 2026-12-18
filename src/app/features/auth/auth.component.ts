@@ -602,7 +602,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: #64748b;
       text-decoration: none;
@@ -624,7 +624,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 9999px;
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       color: #334155;
       cursor: pointer;
@@ -638,7 +638,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
     }
 
     .flag-icon {
-      font-size: 1rem;
+      font-size: var(--fs-base);
       line-height: 1;
     }
 
@@ -656,13 +656,13 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
+      font-size: var(--fs-xl);
       margin: 0 auto 14px;
       box-shadow: 0 8px 20px rgba(245, 184, 15, 0.35);
     }
 
     .auth-header h2 {
-      font-size: 1.35rem;
+      font-size: var(--fs-lg);
       font-weight: 700;
       color: #0f172a;
       margin: 0 0 6px;
@@ -670,7 +670,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
     }
 
     .auth-subtitle {
-      font-size: 0.88rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       margin: 0;
       line-height: 1.5;
@@ -692,7 +692,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       justify-content: center;
       gap: 6px;
       padding: 9px 8px;
-      font-size: 0.84rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       border: none;
       border-radius: 8px;
@@ -704,7 +704,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
     }
 
     .tab-btn i {
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
     }
 
     .tab-btn:hover {
@@ -734,7 +734,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       height: 42px;
       padding: 0 12px;
       border-radius: 10px;
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -772,7 +772,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
     }
 
     .btn-telegram i {
-      font-size: 1.05rem;
+      font-size: var(--fs-base);
     }
 
     .divider-line {
@@ -786,7 +786,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       z-index: 1;
       background: #ffffff;
       padding: 0 12px;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       color: #94a3b8;
       font-weight: 500;
     }
@@ -807,14 +807,14 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       gap: 10px;
       padding: 12px 14px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: var(--fs-sm);
       line-height: 1.45;
       margin-bottom: 18px;
     }
 
     .alert-box i {
       margin-top: 2px;
-      font-size: 1rem;
+      font-size: var(--fs-base);
       flex-shrink: 0;
     }
 
@@ -849,7 +849,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
     }
 
     .form-group label {
-      font-size: 0.84rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: #334155;
       display: inline-flex;
@@ -859,14 +859,14 @@ export type AuthMode = 'login' | 'register' | 'forgot';
 
     .form-group label i {
       color: #d97706;
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
     }
 
     .text-link {
       background: none;
       border: none;
       padding: 0;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: #b45309;
       cursor: pointer;
@@ -890,7 +890,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       padding: 0 14px;
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: var(--fs-sm);
       color: #0f172a;
       background: #ffffff;
       outline: none;
@@ -914,7 +914,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       background: none;
       border: none;
       padding: 6px;
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       color: #94a3b8;
       cursor: pointer;
       display: inline-flex;
@@ -935,14 +935,14 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       background: #eff6ff;
       border: 1px solid #dbeafe;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       color: #1e40af;
       line-height: 1.4;
     }
 
     .quota-note i {
       color: #3b82f6;
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
       flex-shrink: 0;
     }
 
@@ -953,7 +953,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-size: 0.94rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       border-radius: 10px;
       cursor: pointer;
@@ -1024,7 +1024,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       z-index: 1;
       background: #ffffff;
       padding: 0 12px;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       color: #94a3b8;
       font-weight: 500;
     }
@@ -1088,7 +1088,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       transition: all 0.2s ease;
     }
 
@@ -1121,19 +1121,19 @@ export type AuthMode = 'login' | 'register' | 'forgot';
     .tg-avatar {
       background: #24A1DE;
       color: #ffffff;
-      font-size: 1.6rem;
+      font-size: var(--fs-xl);
       box-shadow: 0 6px 16px rgba(36, 161, 222, 0.35);
     }
 
     .modal-header h3 {
-      font-size: 1.2rem;
+      font-size: var(--fs-lg);
       font-weight: 700;
       color: #0f172a;
       margin: 0 0 6px;
     }
 
     .modal-header p {
-      font-size: 0.84rem;
+      font-size: var(--fs-sm);
       color: #64748b;
       margin: 0;
       line-height: 1.45;
@@ -1147,7 +1147,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
     }
 
     .quick-title {
-      font-size: 0.76rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
       color: #64748b;
       text-transform: uppercase;
@@ -1184,7 +1184,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
       flex-shrink: 0;
     }
 
@@ -1194,7 +1194,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
 
     .acc-avatar-tg {
       background: #24A1DE;
-      font-size: 1.1rem;
+      font-size: var(--fs-md);
     }
 
     .acc-text {
@@ -1204,18 +1204,18 @@ export type AuthMode = 'login' | 'register' | 'forgot';
     }
 
     .acc-name {
-      font-size: 0.88rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       color: #1e293b;
     }
 
     .acc-sub {
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       color: #64748b;
     }
 
     .account-row i {
-      font-size: 0.88rem;
+      font-size: var(--fs-sm);
       color: #94a3b8;
     }
 
@@ -1242,17 +1242,17 @@ export type AuthMode = 'login' | 'register' | 'forgot';
       .brand-emblem {
         width: 48px;
         height: 48px;
-        font-size: 1.25rem;
+        font-size: var(--fs-lg);
       }
       .auth-header h2 {
-        font-size: 1.2rem;
+        font-size: var(--fs-lg);
       }
       .tab-btn {
         padding: 8px 4px;
         gap: 4px;
       }
       .tab-btn span {
-        font-size: 0.78rem;
+        font-size: var(--fs-sm);
       }
       .social-login-group {
         grid-template-columns: 1fr;
@@ -1271,7 +1271,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
         display: none;
       }
       .tab-btn span {
-        font-size: 0.74rem;
+        font-size: var(--fs-xs);
       }
     }
   `]
