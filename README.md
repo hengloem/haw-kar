@@ -1,5 +1,8 @@
 # 💍 H&L Engagement & Wedding Planning System (2026)
 
+> **Haw-Kar** — this is the actively developed project: [hengloem/haw-kar](https://github.com/hengloem/haw-kar).
+> The original legacy version stays at [hengloem/e-engagement-invitation](https://github.com/hengloem/e-engagement-invitation).
+
 A modern, mobile-first **Khmer Engagement Invitation, Guest Management & Planning System** built with **Angular 20 (Standalone Components & Signals)**.
 
 Features a royal Khmer aesthetic, personalized QR code generation, a full-fledged **Budget Planner**, ceremony **Timeline & Run-of-Show**, phased **Wedding Checklist**, **Vendor Directory**, and **Table Seating Planner**.

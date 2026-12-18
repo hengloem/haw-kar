@@ -14,7 +14,7 @@ import { TranslationService } from './core/services/translation.service';
   styleUrl: './app.scss'
 })
 export class App {
-  protected title = 'e-engagement-invitation';
+  protected title = 'haw-kar';
 
   private readonly router = inject(Router);
   readonly planService = inject(PlanService);

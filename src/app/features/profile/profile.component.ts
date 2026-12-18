@@ -2791,7 +2791,7 @@ export class ProfileComponent implements OnInit {
     const plans = this.planService.plans();
     const backup = {
       exportedAt: new Date().toISOString(),
-      platform: 'e-engagement-invitation',
+      platform: 'haw-kar',
       profile: user,
       plans
     };
